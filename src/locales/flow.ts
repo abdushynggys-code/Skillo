@@ -51,5 +51,17 @@ const translations: Record<string, readonly [string,string,string]> = {
   'Your lessons and progress, all in one place.':['Deine Lektionen und Fortschritte an einem Ort.','Твои уроки и прогресс в одном месте.','Сабақтарың мен жетістіктерің бір жерде.'],
   'Choose how you will use Skillo to continue.':['Wähle, wie du Skillo nutzen möchtest.','Выбери, как будешь пользоваться Skillo.','Жалғастыру үшін Skillo қолдану мақсатыңды таңда.'],
   'Create your account to get started. Tutor access requires approval.':['Erstelle dein Konto. Der Tutor-Zugang muss freigeschaltet werden.','Создай аккаунт. Доступ репетитора требует одобрения.','Аккаунт жаса. Репетитор рұқсаты мақұлдауды қажет етеді.'],
+  'Build skills you can use.':['Baue Fähigkeiten auf, die du nutzen kannst.','Развивай навыки, которые пригодятся.','Пайдаңа жарайтын дағдыларды дамыт.'],
+  'A LITTLE PROGRESS, EVERY DAY':['JEDEN TAG EIN KLEINER FORTSCHRITT','НЕМНОГО ПРОГРЕССА КАЖДЫЙ ДЕНЬ','КҮН САЙЫН ШАҒЫН ІЛГЕРІЛЕУ'],
+  'Start with English. Build one useful skill at a time. Come back tomorrow knowing exactly what to do next.':['Starte mit Englisch. Baue Schritt für Schritt eine nützliche Fähigkeit auf. Morgen weißt du genau, wie es weitergeht.','Начни с английского. Развивай по одному полезному навыку и завтра сразу знай, что делать дальше.','Ағылшын тілінен баста. Бір уақытта бір пайдалы дағдыны дамыт. Ертең не істеу керегін бірден біл.'],
+  'Build my skill plan':['Meinen Lernplan erstellen','Создать мой план навыков','Дағдылар жоспарын жасау'],
+  'Learn one useful skill':['Eine nützliche Fähigkeit lernen','Освой один полезный навык','Бір пайдалы дағдыны үйрен'],
+  'Short lessons, real situations, and focused practice.':['Kurze Lektionen, echte Situationen und gezielte Übungen.','Короткие уроки, реальные ситуации и целевая практика.','Қысқа сабақтар, нақты жағдайлар және мақсатты жаттығу.'],
+  'ONE SKILL AT A TIME':['EINE FÄHIGKEIT NACH DER ANDEREN','ПО ОДНОМУ НАВЫКУ ЗА РАЗ','БІР УАҚЫТТА БІР ДАҒДЫ'],
+  'English, ready now':['Englisch, jetzt verfügbar','Английский уже доступен','Ағылшын тілі қазір қолжетімді'],
+  'Build communication from first words to confident expression.':['Von ersten Wörtern bis zum sicheren Ausdruck.','От первых слов до уверенного выражения мыслей.','Алғашқы сөздерден ойды сенімді жеткізуге дейін.'],
+  'More skills, same habit':['Mehr Fähigkeiten, dieselbe Gewohnheit','Больше навыков, одна привычка','Көбірек дағды, бір әдет'],
+  'One account and one learning rhythm, designed to grow with you.':['Ein Konto und ein Lernrhythmus, die mit dir wachsen.','Один аккаунт и единый ритм обучения, которые растут вместе с тобой.','Сенімен бірге дамитын бір аккаунт және бір оқу ырғағы.'],
+  'I want to build my skills':['Ich möchte meine Fähigkeiten ausbauen','Хочу развивать свои навыки','Дағдыларымды дамытқым келеді'],
 };
 export const flowPhrases = Object.fromEntries(Object.entries(translations).map(([key,value])=>[key,[key,...value]]));

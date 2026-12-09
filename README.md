@@ -1,6 +1,6 @@
 # Skillo
 
-An English learning app for independent learners and tutor-led classes, from first words to advanced communication.
+Skillo is a skill-building platform for independent learners and tutor-led classes. English communication is the first complete skill track, with the product structure designed to support more tracks over time.
 Built with **Vite, React 18, TypeScript, wouter, and Supabase**, with Vercel routing already configured.
 
 ## Run locally

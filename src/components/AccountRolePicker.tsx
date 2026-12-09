@@ -12,7 +12,7 @@ export function AccountRolePicker({ onChange }: {
       <button className="role-choice" key={role} onClick={() => onChange(role)}>
         <Icon name={role === 'student' ? 'book' : 'tutor'} size={26} />
         <span><strong>{t(role === 'student' ? 'Student' : 'Teacher')}</strong>
-        <small>{t(role === 'student' ? 'I want to learn English' : 'I help students learn')}</small></span>
+        <small>{t(role === 'student' ? 'I want to build my skills' : 'I help students learn')}</small></span>
       </button>
     ))}</div>
   </section>;
