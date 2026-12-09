@@ -1,0 +1,48 @@
+import type { Workshop } from "./types";
+
+export const c1Workshops: Workshop[] = [
+  {
+    title: "Interrupt a misleading claim tactfully",
+    goal: "Correct a conclusion in a meeting while keeping a colleague engaged.",
+    brief: "A slide reads 'Support solved 92% of all requests on day one.' The footnote excludes requests transferred to specialists. Transfers were 30% of requests. The chair wants to repeat the headline at an all-staff meeting.",
+    reading: { prompt: "Which missing information prevents the headline from being applied to all requests?", answer: "The same-day outcome for transferred requests", alternatives: ["The names of the specialists", "Whether the remaining requests were exactly 70% of the total"], explanation: "The 92% pertains only to the retained group. The transfer fraction is known, but its outcome is not." },
+    recording: "Could we move on? The chart is clear enough for the minutes. If there really is an issue with the wording, give me a replacement I can use today.",
+    listening: { prompt: "What kind of intervention does the chair leave room for?", answer: "A concise correction with immediately usable wording", alternatives: ["A demand to abandon the minutes", "A promise to explain the issue next month"], explanation: "The chair signals impatience but explicitly requests replacement wording." },
+    task: "Write what you would actually say before the chair moves on. Acknowledge the result and correct its scope.",
+    criteria: ["Use a face-saving opening.", "Supply accurate replacement wording.", "Separate the missing transfer result from the reported result."],
+    model: "Could I suggest one small change for the minutes? 'Support closed 92% of the requests it retained on day one' captures a strong result. We would need the specialist outcomes to extend it to all requests.",
+  },
+  {
+    title: "Explain why a comparison changed",
+    goal: "Explain a shift in group composition to a non-specialist.",
+    brief: "Housing office log: In March, 20 of 25 emergency cases and 30 of 75 routine cases closed within a week. In April, 60 of 75 emergency cases and 10 of 25 routine cases did. The monthly bulletin claims 'Both teams got faster.'",
+    reading: { prompt: "Which comparison explains the rise from 50 to 70 quick closures?", answer: "A larger share of April's cases belonged to the faster category.", alternatives: ["The routine team doubled its closure rate.", "The emergency team's rate increased by twenty percentage points."], explanation: "Emergency cases stayed at 80% and routine cases at 40%. The mix of cases changed." },
+    recording: "Please don't put four fractions in the opening sentence. Our readers need to know whether to expect a shorter wait for their particular kind of request.",
+    listening: { prompt: "Which opening best serves the reader's actual question?", answer: "Within each type of request, the share closed within a week stayed the same.", alternatives: ["April set a record, so residents should expect faster service.", "Twenty-five is both a numerator and a denominator in these figures."], explanation: "A reader's case type matters more than the combined total." },
+    task: "Correct the bulletin in three sentences for residents. Explain the apparently better overall figure.",
+    criteria: ["Lead with the practical interpretation.", "Give the within-category comparison.", "Explain the different case mix without assigning blame."],
+    model: "A resident with the same kind of request saw no change in the share resolved within a week. That share remained 80% for emergencies and 40% for routine cases. April's overall figure rose because emergencies made up more of the workload.",
+  },
+  {
+    title: "Translate an internal note for visitors",
+    goal: "Change register while preserving a narrow exception.",
+    brief: "Internal note: 'Suspend walk-in processing pending reinstallation. Authorised pre-booked collections remain exempt until 15:00. Direct other enquiries to the staffed kiosk on Level 1.' Visitors have mistaken this for a full closure.",
+    reading: { prompt: "Which visitor can still collect an item at the desk?", answer: "Someone with an authorised booking arriving at 14:30", alternatives: ["An unbooked visitor arriving before 15:00", "Someone with a booking arriving at 16:00"], explanation: "The exception requires an authorised advance booking and arrival before three." },
+    recording: "When we say Level 1 people look for the lift. The kiosk is just inside the street entrance; mention that landmark if you can.",
+    listening: { prompt: "What change does the colleague suggest?", answer: "Adding a physical landmark to the directions", alternatives: ["Moving all collections to the entrance", "Extending the collection window"], explanation: "The colleague is clarifying navigation, not changing the service rules." },
+    task: "Write a notice a hurried visitor can act on. Preserve both conditions of the exception.",
+    criteria: ["Name the affected walk-in service in plain English.", "Keep the booking and time conditions.", "Give actionable kiosk directions."],
+    model: "Walk-in service is paused while we reinstall our equipment. If your collection was booked and confirmed in advance, you can still collect here before 3 pm. For other enquiries, visit the staffed kiosk just inside the street entrance.",
+  },
+  {
+    title: "Negotiate a rehearsal with a quiet neighbour",
+    goal: "Convert competing positions into verifiable conditions.",
+    brief: "A theatre has the hall on Friday until 9 pm. The adjacent recording studio needs silence from 7:30 until 8:10. The cast needs one uninterrupted 45-minute sound check. Lighting can be tested silently. The hall opens at 6:30.",
+    reading: { prompt: "Which sequence preserves all stated requirements?", answer: "Sound check 6:40–7:25, then silent lighting during the recording", alternatives: ["Sound check 7:00–7:45, then lighting", "Three 15-minute sound checks in gaps"], explanation: "The first option gives 45 continuous minutes and ends before the studio's quiet interval." },
+    recording: "Our singer may need another take. I can't claim the hall after eight ten under our agreement, but could someone text me before the speakers come back on?",
+    listening: { prompt: "Which interpretation respects the studio's wording?", answer: "It requests a warning without claiming an extended right to silence.", alternatives: ["It cancels the agreed sound check.", "It requires quiet indefinitely until the singer releases the hall."], explanation: "The speaker expressly distinguishes their contractual window from a courtesy request." },
+    task: "Send both teams a short agreement with the schedule, the courtesy request, and who signals the restart.",
+    criteria: ["State the uninterrupted sound-check window.", "Preserve the end of guaranteed silence.", "Assign responsibility for the restart message."],
+    model: "The cast will run sound from 6:40 to 7:25 and switch to silent lighting during the studio's 7:30–8:10 booking. Our stage manager will text the studio before restarting the speakers after 8:10. Any extra quiet time will need both teams' agreement.",
+  },
+];

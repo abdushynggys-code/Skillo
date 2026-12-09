@@ -8,7 +8,7 @@ export function PageLoading() {
       <div className="page-loading-panel">
         <div className="page-loading-mark" aria-hidden="true"><BrandMark size={58} /></div>
         <div className="page-loading-copy">
-          <strong>EnglishBoost<span>.</span></strong>
+          <strong>Skillo<span>.</span></strong>
           <p>{t('Opening your workspace…')}</p>
         </div>
         <div className="page-loading-progress" aria-hidden="true"><i /><i /><i /></div>

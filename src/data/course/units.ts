@@ -1,4 +1,7 @@
 import { moduleGuides } from "./moduleGuides";
+import { getWorkshop, workshopQuestion } from "./workshops";
+import { variedPractice } from "./variedPractice";
+import { transferTasks } from "./transferTasks";
 import { balancedAssessment, quickPractice } from "./quickPractice";
 import type { CourseInterest, CourseLevel, CourseQuestion, CourseUnit } from "../../lib/course/types";
 import { buildQuestionBank, shuffled } from "./questionBank";
@@ -29,13 +32,15 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
   const units: CourseUnit[] = moduleTopics[number - 1].map((title, index) => {
     const prefix = `${level}-${interest}-unit${index + 1}`;
     const guide = moduleGuides[level][index];
+    const workshop = getWorkshop(level, index + 1);
+    const writingTask = transferTasks[level]?.[index];
     const pool = bank
       .filter((q) => Math.floor(Number(q.id.match(/\d+$/)?.[0]) / 25) === index)
       .map((q) => ({ ...q, id: `${prefix}-${q.id.split("-bank-")[1]}` }));
     return {
       id: prefix,
       title,
-      description: "Real situations. Useful language. Practice that connects.",
+      description: workshop?.goal ?? "Real situations. Useful language. Practice that connects.",
       level,
       lessons: kinds.map((kind, day) => {
         const assessment = kind === "checkpoint";
@@ -51,7 +56,7 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
         const questions: CourseQuestion[] =
           day === 4
             ? []
-            : selected.slice(0, count).map((original, i) => {
+            : (workshop && !assessment ? variedPractice(selected) : selected).slice(0, count).map((original, i) => {
                 const q = assessment || (stretch && i >= 20) ? original : quickPractice(original);
                 if (assessment && q.skill === "grammar") return { ...q, type: "blank", options: [] };
                 if (day !== 2 || q.skill !== "grammar" || i >= (stretch ? 6 : 3)) return q;
@@ -66,9 +71,13 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
                 };
               });
 
+        if (workshop && (kind === "story" || kind === "listening")) {
+          const skill = kind === "story" ? "reading" : "listening";
+          questions[0] = workshopQuestion(workshop, level, prefix, skill);
+        }
         return {
           id: `${prefix}-day${day + 1}`,
-          title: stretch ? "Stretch your skills" : titles[day],
+          title: (kind === "story" && workshop?.title) || (kind === "writing" && writingTask?.[0]) || (stretch ? "Stretch your skills" : titles[day]),
           kind,
           difficulty: assessment ? "assessment" : stretch ? "stretch" : "quick",
           description: assessment
@@ -81,13 +90,13 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
           questions,
           ...(day === 0 || day === 1
             ? {
-                text: `${title}\n\n${day === 0 ? guide[0] : guide[1]}\n\nOriginal practice material. Read once for meaning, then look for the details.`,
-                source_url: "https://learnenglish.britishcouncil.org/free-resources/grammar",
+                text: day === 0 && workshop ? workshop.brief : `${title}\n\n${day === 0 ? guide[0] : guide[1]}\n\nOriginal practice material. Read once for meaning, then look for the details.`,
+                ...(day === 1 ? { source_url: "https://learnenglish.britishcouncil.org/free-resources/grammar" } : {}),
               }
             : {}),
           ...(day === 4
             ? {
-                writing_prompt: `${guide[2]} ${applications[interest]} ${number <= 2 ? "Write 2–3 short sentences." : "Write 3–4 connected sentences. Give one clear reason or example."}`,
+                writing_prompt: writingTask?.[1] ?? `${guide[2]} ${applications[interest]} ${number <= 2 ? "Write 2–3 short sentences." : "Write 3–4 connected sentences. Give one clear reason or example."}`,
                 speaking_prompt: "Read your answer aloud. Then explain the same idea without looking.",
               }
             : {}),

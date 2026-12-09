@@ -1,4 +1,4 @@
-# EnglishBoost
+# Skillo
 
 An English learning app for independent learners and tutor-led classes, from first words to advanced communication.
 Built with **Vite, React 18, TypeScript, wouter, and Supabase**, with Vercel routing already configured.
@@ -67,7 +67,7 @@ Keep `.env` out of Git. Never use a service-role key in the frontend.
 This project uses the existing Supabase client in `src/lib/supabase.ts`.
 
 Schema and access policies are in `supabase/migrations/`.
-The EnglishBoost migrations have been applied to the linked project.
+The Skillo migrations have been applied to the linked project.
 For a fresh checkout, run these commands yourself if login/link is needed:
 
 ```powershell

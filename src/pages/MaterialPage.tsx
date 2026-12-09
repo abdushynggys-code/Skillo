@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { getWorkshop } from "../data/course/workshops";
+import { WorkshopPractice } from "../components/course/WorkshopPractice";
 import { courseLevels, levelNumber } from "../lib/course/levels";
 import { buildCourseUnits } from "../data/course/units";
 import { shuffled } from "../data/course/questionBank";
@@ -12,6 +14,8 @@ export function MaterialPage({ params }: { params: { level: string; module: stri
   const [seed] = useState(() => crypto.randomUUID());
   const [answers, setAnswers] = useState<boolean[]>([]);
   const level = courseLevels.find((l) => l === params.level);
+  const search = useSearch();
+  const workshop = level && getWorkshop(level, Number(params.module));
   const unit = level ? buildCourseUnits(level, "everyday")[Number(params.module) - 1] : null;
   if (!unit)
     return (
@@ -20,6 +24,8 @@ export function MaterialPage({ params }: { params: { level: string; module: stri
         <Link href="/course">{t("Back to my path")}</Link>
       </section>
     );
+  if (level && workshop && new URLSearchParams(search).get("practice") === "workshop")
+    return <WorkshopPractice key={unit.id} workshop={workshop} level={level} moduleNumber={Number(params.module)} />;
   const pool = shuffled(unit.lessons[0].questions, seed);
   const question = pool[answers.length];
   return (
@@ -36,6 +42,7 @@ export function MaterialPage({ params }: { params: { level: string; module: stri
           {unit.lessons[0].text}
         </p>
         <p lang="en">{unit.lessons[4].writing_prompt}</p>
+        {workshop && <Link className="text-link spaced" href={`/materials/${level}/${params.module}?practice=workshop`}>{t("Extra practice")} · {workshop.title}</Link>}
       </section>
       <section className="card">
         <h2>

@@ -49,7 +49,7 @@ const translations: Record<string, readonly [string,string,string]> = {
   'I help students learn':['Ich unterstütze Lernende','Помогаю ученикам учиться','Оқушыларға білім алуға көмектесемін'],
   'Tutor tools are available to approved tutor accounts.':['Tutor-Funktionen sind für freigeschaltete Tutor-Konten verfügbar.','Инструменты репетитора доступны одобренным аккаунтам репетиторов.','Репетитор құралдары мақұлданған репетитор аккаунттарына қолжетімді.'],
   'Your lessons and progress, all in one place.':['Deine Lektionen und Fortschritte an einem Ort.','Твои уроки и прогресс в одном месте.','Сабақтарың мен жетістіктерің бір жерде.'],
-  'Choose how you will use EnglishBoost to continue.':['Wähle, wie du EnglishBoost nutzen möchtest.','Выбери, как будешь пользоваться EnglishBoost.','Жалғастыру үшін EnglishBoost қолдану мақсатыңды таңда.'],
+  'Choose how you will use Skillo to continue.':['Wähle, wie du Skillo nutzen möchtest.','Выбери, как будешь пользоваться Skillo.','Жалғастыру үшін Skillo қолдану мақсатыңды таңда.'],
   'Create your account to get started. Tutor access requires approval.':['Erstelle dein Konto. Der Tutor-Zugang muss freigeschaltet werden.','Создай аккаунт. Доступ репетитора требует одобрения.','Аккаунт жаса. Репетитор рұқсаты мақұлдауды қажет етеді.'],
 };
 export const flowPhrases = Object.fromEntries(Object.entries(translations).map(([key,value])=>[key,[key,...value]]));

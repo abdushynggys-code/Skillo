@@ -3,6 +3,7 @@
 .course-page .next-lesson-card { margin-block: 30px 38px; }
 .course-layout { margin-top: 34px; gap: 36px; }
 .course-path { display: grid; gap: 30px; }
+.course-workshop-link { padding: 0 24px 22px; }
 .course-unit { border-radius: 24px; box-shadow: 0 10px 34px rgba(39, 51, 44, .06); }
 .course-unit > summary { padding: 30px 76px 28px 30px; }
 .course-unit > summary::after { top: 34px; }
@@ -37,7 +38,7 @@
 .course-option-key { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border: 1px solid var(--theme-border); border-radius: 10px; color: var(--theme-soft); background: var(--theme-surface-soft); font-size: 13px; font-weight: 750; }
 .course-option-label { flex: 1; }
 .course-option.selected .course-option-key { color: var(--theme-accent); border-color: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border)); background: color-mix(in srgb, var(--theme-accent) 10%, var(--theme-surface)); }
-.course-session-card .course-feedback { margin: 25px -48px -48px; padding: 24px 48px 28px; border: 0; border-top: 1px solid var(--theme-border); border-radius: 0; }
+.course-session-card .course-feedback { margin: 24px 0 0; padding: 18px 20px; border-inline-start: 3px solid; border-radius: 12px; }
 .course-feedback strong { font-size: 18px; }
 .course-feedback p { font-size: 14px; line-height: 1.7; }
 .course-answer-actions { justify-content: flex-end; margin-top: 30px; }
@@ -45,12 +46,18 @@
 .course-answer-actions.has-feedback { margin-top: 24px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .course-session-card { animation: lesson-card-in 280ms cubic-bezier(.2,.8,.2,1); }
+  .course-question { animation: lesson-card-in 220ms cubic-bezier(.2,.8,.2,1); }
+  .result-passed .course-result-symbol { position: relative; }
+  .result-passed .course-result-symbol::after {
+    content: ''; position: absolute; inset: 0; border: 3px solid currentColor; border-radius: 50%;
+    animation: lesson-ripple 650ms ease-out both; pointer-events: none;
+  }
+  @keyframes lesson-ripple { from { opacity: .65; transform: scale(.9); } to { opacity: 0; transform: scale(1.55); } }
   .course-option { transition: transform 140ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
   .course-option:hover:not(:disabled) { transform: translateY(-2px); }
   .course-option.selected { animation: answer-pick 180ms cubic-bezier(.2,.8,.2,1); }
   .course-feedback { animation: feedback-rise 240ms cubic-bezier(.2,.8,.2,1); }
-  .lesson-next { animation: next-step-glow 2.6s ease-in-out infinite; }
+  .lesson-next { animation: next-step-glow 1.2s ease-in-out; }
   @keyframes lesson-card-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
   @keyframes answer-pick { 50% { transform: scale(.985); } }
   @keyframes feedback-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -71,6 +78,6 @@
   .course-session-card, .course-reading, .course-round-break, .course-result { padding: 24px 19px; border-radius: 20px; }
   .course-question h2 { margin-bottom: 23px; font-size: 23px; }
   .course-option { min-height: 62px; padding: 13px; }
-  .course-session-card .course-feedback { margin: 22px -19px -24px; padding: 21px 19px 24px; }
+  .course-session-card .course-feedback { padding: 16px; }
   .course-answer-actions > button:first-child { width: 100%; }
 }

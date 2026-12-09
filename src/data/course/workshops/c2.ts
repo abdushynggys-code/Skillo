@@ -1,0 +1,48 @@
+import type { Workshop } from "./types";
+
+export const c2Workshops: Workshop[] = [
+  {
+    title: "Read the silence in a reference",
+    goal: "Separate a conversational implication from an assertion.",
+    brief: "Asked whether a candidate could lead an independent investigation, a referee replied, 'During the period I supervised her, she attended every briefing and filed every log on time.' The job panel recorded 'Referee doubts her independence.'",
+    reading: { prompt: "Which inference is justified without access to the referee's motives?", answer: "The reply supports reliability and leaves independence unresolved.", alternatives: ["The referee privately doubts the applicant's ability.", "The referee has positively endorsed independent work."], explanation: "An omission can invite an inference without entailing the speaker's private belief." },
+    recording: "I only saw the applicant on the night shift, when investigations were always assigned in pairs. I would be reluctant to comment beyond what I observed.",
+    listening: { prompt: "How does the second statement affect the panel's note?", answer: "It supplies an alternative explanation for the omission.", alternatives: ["It establishes the candidate cannot work alone.", "It confirms the candidate has led an investigation."], explanation: "The limited observation explains restraint without resolving the candidate's ability." },
+    task: "Redraft the panel's note and propose a follow-up that does not presuppose a negative assessment.",
+    criteria: ["Attribute only what the referee observed.", "Keep the missing evidence visible.", "Ask a neutral question about another source of evidence."],
+    model: "The referee attests to reliable attendance and reporting on paired night shifts. Independent investigations fell outside their observations. Could the candidate identify a project or supervisor able to speak to that requirement?",
+  },
+  {
+    title: "Reconcile two forecasts with different clocks",
+    goal: "Resolve apparent disagreement without averaging incompatible claims.",
+    brief: "Model A assigns a 70% chance that the reservoir ever falls below its target during August. Model B puts the probability of being below target on 31 August at 30%. A draft states that the models disagree by forty percentage points.",
+    reading: { prompt: "What would allow both forecasts to describe the same month coherently?", answer: "The level can dip and then recover before the final day.", alternatives: ["The average of the forecasts must be 50%.", "The models must use identical data to be compatible."], explanation: "A low reading on the final day implies a dip during the month. The reverse implication need not hold." },
+    recording: "Our emergency pumps are hired as soon as the level first crosses the threshold. Whether they're still running on the last day matters for a different budget.",
+    listening: { prompt: "Which question should the hiring estimate answer?", answer: "How likely is any crossing that triggers the hire?", alternatives: ["What is the probability of a low reading only on the last day?", "What is the midpoint between the two published figures?"], explanation: "The hire is triggered at first crossing, so the relevant event spans the month." },
+    task: "Brief the budget officer. Distinguish the two events, identify which estimate informs hiring, and state what neither figure measures.",
+    criteria: ["Define the time window for both events.", "Connect the trigger to the appropriate estimate.", "Distinguish probability from duration or cost."],
+    model: "The 70% forecast concerns at least one threshold crossing and is relevant to initiating a hire. The 30% forecast concerns the final day alone; recovery could separate those outcomes. Neither probability tells us how many days of pumping to fund.",
+  },
+  {
+    title: "Unpack a false choice at a hearing",
+    goal: "Preserve a speaker's value claim while challenging the inference.",
+    brief: "A witness says, 'We can either keep our archives open every night or admit that public memory has no value.' A volunteer group favours Saturday hours. The budget funds two extra shifts, and no one has yet compared demand by time of day.",
+    reading: { prompt: "What unstated premise makes the witness's conclusion appear to follow?", answer: "Only nightly opening can demonstrate that public memory is valued.", alternatives: ["Every visitor already prefers Saturdays.", "The current budget could never change."], explanation: "The argument treats a single operating schedule as the exclusive expression of a shared value." },
+    recording: "I wasn't saying Saturdays are worthless. I worry that asking for another study is how the committee lets this disappear for a year.",
+    listening: { prompt: "Which reply addresses the concern behind the clarification?", answer: "Offer a time-limited comparison with a scheduled decision.", alternatives: ["Repeat that Saturdays are an alternative.", "Agree that the study must last a full year."], explanation: "The concern has shifted to indefinite delay. A decision date addresses that directly." },
+    task: "Respond as the chair in three sentences. Name the common value, open up the choice, and propose a test with an endpoint.",
+    criteria: ["Treat the stated concern fairly.", "Separate purpose from the proposed opening pattern.", "Give the comparison a decision date."],
+    model: "We agree the archive should be accessible beyond office hours. Evening and Saturday shifts are both plausible ways of achieving that. Let us trial one of each for six weeks and vote at the July meeting using attendance and visitor feedback.",
+  },
+  {
+    title: "Write minutes both sides can sign",
+    goal: "Record a narrow agreement without inventing consensus.",
+    brief: "Station manager: 'The lift met its uptime target in June.' Access group: 'Three wheelchair users missed connections during outages.' Both agree to share logs. Neither accepts the other's proposed definition of a successful journey.",
+    reading: { prompt: "Which statement could the minutes safely record as joint agreement?", answer: "The parties agreed to exchange logs.", alternatives: ["The parties agreed the lift service was adequate.", "The parties adopted missed connections as their sole measure."], explanation: "Only the exchange of logs was mutually accepted. The claims use different measures." },
+    recording: "We can align timestamps. Please don't write 'verify the complaints'; that implies one side's account requires validation and the other's is the benchmark.",
+    listening: { prompt: "Which revision best captures the procedural request?", answer: "Compare the timestamps in the outage and journey records.", alternatives: ["Use the uptime log to judge whether the complaints are genuine.", "Treat the journey log as definitive and discard the uptime report."], explanation: "A symmetrical verb describes the agreed operation without granting either source priority." },
+    task: "Draft a minute with each claim attributed, the agreed action, and one question left open.",
+    criteria: ["Identify the metric attached to each claim.", "Describe the data exchange neutrally.", "Leave the definition of success unresolved."],
+    model: "Management reported meeting June's lift uptime target; the access group reported three missed connections during outages. Both will share logs and compare timestamps. How journey disruption should be weighted alongside total uptime remains open.",
+  },
+];

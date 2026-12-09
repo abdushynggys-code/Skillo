@@ -15,7 +15,7 @@ export function ProfilePage() {
     <>
       <PageHeading
         title={t('A space that’s all yours.')}
-        description={t('Your profile and your place in the EnglishBoost journey.')}
+        description={t('Your profile and your place in the Skillo journey.')}
       />
       <GameProgress />
       {session ? (
@@ -45,7 +45,7 @@ export function ProfilePage() {
           <h1>{t('Alex Morgan')}</h1>
           <p className="profile-detail">{t('This is a demo profile. Sign in to start your own learning journey.')}</p>
           <Link className="button primary" href="/sign-in">
-            {t('Sign in to EnglishBoost')} <Icon name="arrow" size={16} />
+            {t('Sign in to Skillo')} <Icon name="arrow" size={16} />
           </Link>
         </Card>
       )}

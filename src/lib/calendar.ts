@@ -11,20 +11,20 @@ export function downloadSession(session: TutoringSession) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//EnglishBoost//Tutoring//EN',
+    'PRODID:-//Skillo//Tutoring//EN',
     'BEGIN:VEVENT',
-    `UID:${session.id}@englishboost`,
+    `UID:${session.id}@skillo`,
     `DTSTAMP:${format(new Date())}`,
     `DTSTART:${format(start)}`,
     `DTEND:${format(end)}`,
-    'SUMMARY:EnglishBoost tutoring session',
+    'SUMMARY:Skillo tutoring session',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'englishboost-session.ics';
+  link.download = 'skillo-session.ics';
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

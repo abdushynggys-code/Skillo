@@ -1,0 +1,48 @@
+import type { Workshop } from "./types";
+
+export const b1Workshops: Workshop[] = [
+  {
+    title: "Reschedule an interview by voicemail",
+    goal: "Leave enough information for someone to act on your message.",
+    brief: "The careers office booked your practice interview for Tuesday at 10. Your science exam ends at 11. You can attend after 12 on Tuesday or before 10 on Thursday. The office checks voicemail twice a day.",
+    reading: { prompt: "Which offer fits both your exam and your availability?", answer: "Tuesday at 12:30", alternatives: ["Tuesday at 10:30", "Thursday at 10:30"], explanation: "Your Tuesday window starts after noon. Your Thursday window ends before ten." },
+    recording: "Hi, it's Nina at careers. Yes, we have Thursday at nine. Please leave your surname and tell me if nine works. You still have your old appointment until I hear back.",
+    listening: { prompt: "What must happen before your old appointment changes?", answer: "You need to identify yourself and accept the new time.", alternatives: ["Nina needs to leave a second message.", "You need to cancel your science exam."], explanation: "Nina offers a slot. She needs a name and confirmation to change the booking." },
+    task: "Write the voicemail you would leave. Read it aloud as a single short message.",
+    criteria: ["Give your name and the original booking.", "Accept a specific day and time.", "Ask for confirmation."],
+    model: "Hello Nina, this is Sam Park. I'm calling about my Tuesday interview at ten. Thursday at nine works for me. Could you confirm the change by email? Thank you.",
+  },
+  {
+    title: "Read the meter handover",
+    goal: "Distinguish two readings and ask for a specific correction.",
+    brief: "Move-in inventory: electricity 4,812; gas 960. Your welcome bill starts electricity at 4,182. You took a dated photo of both meters when you collected the keys.",
+    reading: { prompt: "Which part of the bill should you query?", answer: "The opening electricity reading", alternatives: ["The opening gas reading", "The date the keys were collected"], explanation: "The electricity digits appear in a different order on the bill. The note gives no gas discrepancy." },
+    recording: "Send the picture with your flat number. Please don't send a new reading instead: what we need is the number on the day you moved in.",
+    listening: { prompt: "Which attachment will help staff handle the request?", answer: "The move-in photo marked with the flat number", alternatives: ["A photo taken today with no date", "A photo of the front door"], explanation: "A new reading includes later use and cannot establish the opening balance." },
+    task: "Send the provider a message about flat 8. Use the two relevant numbers and ask what happens next.",
+    criteria: ["Name the meter.", "Distinguish the billed number from the photographed number.", "Request a revised bill or confirmation."],
+    model: "Hello, the first electricity bill for flat 8 starts at 4,182. My move-in photo shows 4,812. I've attached the dated photo. Could you check the opening reading and send an updated bill?",
+  },
+  {
+    title: "Choose a rain plan for a picnic",
+    goal: "Make a recommendation that includes a condition.",
+    brief: "Six club members are meeting for lunch. The park shelter is free but seats four. The hall seats twelve and costs twelve pounds. You can cancel the hall free until noon on Friday.",
+    reading: { prompt: "Which detail makes the shelter a poor rain plan?", answer: "Two members would have no sheltered seat.", alternatives: ["It costs more than the hall.", "It must be cancelled by noon."], explanation: "Six people are coming and the shelter seats four. The deadline applies to the hall." },
+    recording: "I can spend two pounds on lunch space. Could someone check the forecast on Friday morning? If it looks dry I'd still prefer the park.",
+    listening: { prompt: "What two requests does the speaker combine?", answer: "Keep the cost low and check the weather before deciding.", alternatives: ["Cancel immediately and collect twelve pounds each.", "Invite fewer members and stay indoors."], explanation: "The speaker states a budget and suggests checking the forecast while cancellation is free." },
+    task: "Post a plan to the club chat. Explain how much each person would pay and when the group should decide.",
+    criteria: ["Give the cost per person.", "Use an if-clause to explain the weather choice.", "Include the cancellation deadline."],
+    model: "Let's book the hall for now. It comes to two pounds each. If Friday morning's forecast looks dry, we can cancel before noon and meet in the park.",
+  },
+  {
+    title: "Hand over a lost-property desk",
+    goal: "Give another volunteer clear, safe collection instructions.",
+    brief: "Desk log: A blue scarf is in drawer 2. A silver camera is in the locked cupboard. Owners must describe a detail that hasn't been posted publicly. Ana has the cupboard key until four.",
+    reading: { prompt: "Why leave one detail out of the public notice?", answer: "The owner can use it to identify the item.", alternatives: ["The volunteer cannot open drawer 2.", "The item is only available after four."], explanation: "A detail known only to the owner helps check a claim." },
+    recording: "A man rang about the camera. He said he'd come at half past three, but he hasn't described it yet. I haven't promised to hand it over.",
+    listening: { prompt: "Which step is still needed at 3:30?", answer: "Ask the visitor to describe the camera.", alternatives: ["Post every camera detail online.", "Tell him the key has already gone."], explanation: "The visitor arranged a time. Identity and ownership still need checking." },
+    task: "Leave a handover note for the next volunteer about the camera.",
+    criteria: ["Give the collection time.", "Explain where the camera and key are.", "Say what to check before handing it over."],
+    model: "A visitor is coming for the camera at 3:30. It's in the locked cupboard and Ana has the key until four. Please get him to describe a detail before you give it to him.",
+  },
+];

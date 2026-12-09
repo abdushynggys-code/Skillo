@@ -28,7 +28,7 @@ export const accountKk: Record<string, string> = {
   "Improve clear communication": "Ойды анық жеткізу",
   "Make this space yours.": "Кеңістікті өзіңе ыңғайла.",
   "Your goals, your pace, your learning journey.": "Мақсатың, қарқының, оқу жолың.",
-  "A few details to make EnglishBoost feel a little more like you.": "EnglishBoost-ты өзіңе ыңғайлау үшін бірнеше баптау.",
+  "A few details to make Skillo feel a little more like you.": "Skillo-ны өзіңе ыңғайлау үшін бірнеше баптау.",
   "Settings previewed for this visit.": "Баптаулар осы сеансқа қолданылды.",
   "Your settings are saved.": "Баптауларың сақталды.",
   "Account details": "Аккаунт мәліметтері",
@@ -51,9 +51,9 @@ export const accountKk: Record<string, string> = {
   "Something went wrong. Please try again.": "Қате орын алды. Қайта көр.",
   "Could not open Google sign-in. Please try again.": "Google арқылы кіру ашылмады. Қайта көр.",
   "A space that’s all yours.": "Өзіңнің жеке кеңістігің.",
-  "Your profile and your place in the EnglishBoost journey.": "EnglishBoost-тағы профилің және оқу жолың.",
+  "Your profile and your place in the Skillo journey.": "Skillo-дағы профилің және оқу жолың.",
   "This is a demo profile. Sign in to start your own learning journey.": "Бұл — демо профиль. Оқуды бастау үшін аккаунтыңа кір.",
-  "Sign in to EnglishBoost": "EnglishBoost-қа кіру",
+  "Sign in to Skillo": "Skillo-ға кіру",
   "Edit your learning profile": "Оқу профилін өзгерту",
   "Could not sign out. Please try again.": "Шығу орындалмады. Қайта көр."
 };

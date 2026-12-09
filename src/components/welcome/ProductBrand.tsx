@@ -3,11 +3,11 @@ import { BrandMark } from "../BrandMark";
 
 export function ProductBrand() {
   return (
-    <Link href="/" className="product-brand" aria-label="EnglishBoost">
+    <Link href="/" className="product-brand" aria-label="Skillo">
       <span>
         <BrandMark size={40} />
       </span>
-      EnglishBoost<span className="product-brand-dot">.</span>
+      Skillo<span className="product-brand-dot">.</span>
     </Link>
   );
 }

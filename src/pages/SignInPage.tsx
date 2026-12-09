@@ -16,7 +16,7 @@ export function SignInPage() {
   useEffect(() => {
     if (session) clearDestination(); else rememberDestination(next);
   }, [next, session]);
-  useEffect(() => { document.title = t('Sign in') + ' · EnglishBoost'; }, [t]);
+  useEffect(() => { document.title = t('Sign in') + ' · Skillo'; }, [t]);
   if (session && loading) return <PageLoading />;
   if (session) return <Redirect to={profile?.role === 'tutor' && next === '/course' ? '/tutor' : next} replace />;
   return <div className="entry-sign-in">

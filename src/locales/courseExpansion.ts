@@ -1,4 +1,9 @@
 const phrases:Record<string,readonly[string,string,string]>={
+ 'Extra practice':['Zusatzübung','Дополнительная практика','Қосымша жаттығу'],
+ 'Review the situation':['Situation noch einmal lesen','Перечитать ситуацию','Жағдаятты қайта оқу'],
+ 'Sample response':['Beispielantwort','Пример ответа','Жауап үлгісі'],
+ 'Check your response':['Antwort überprüfen','Проверьте свой ответ','Жауабыңызды тексеріңіз'],
+ 'Compare your response':['Antwort vergleichen','Сравнить свой ответ','Жауабыңызды салыстыру'],
  'Base reward. Accuracy and streak bonuses are added when saved.':['Grundbelohnung. Genauigkeits- und Serienboni werden beim Speichern ergänzt.','Базовая награда. Бонусы за точность и серию добавятся после сохранения.','Негізгі сыйлық. Дәлдік пен серия бонустары сақтағанда қосылады.'],
  'Beyond the path':['Über den Lernpfad hinaus','За пределами курса','Курстан кейінгі даму'],
  'Your course is complete. Keep growing with a fresh advanced challenge.':['Dein Kurs ist abgeschlossen. Wachse mit neuen anspruchsvollen Aufgaben weiter.','Курс завершён. Продолжай расти с новыми сложными заданиями.','Курсың аяқталды. Жаңа күрделі тапсырмалармен дамуды жалғастыр.'],

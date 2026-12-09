@@ -72,7 +72,7 @@ export function TutorPage() {
           ))}
         </nav>
       )}
-      <Link href="/classroom" className="text-link spaced">
+      <Link href="/classroom" className="text-link tutor-desk-classroom">
         {t("Live Classroom")} <Icon name="arrow" size={15} />
       </Link>
       <TutorWorkspaceSection view={view} />

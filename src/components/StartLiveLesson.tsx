@@ -54,18 +54,15 @@ export function StartLiveLesson({ students }: { students: Profile[] }) {
 
   return (
     <section className="tutor-library-card live-session-tile">
-      <div className="tutor-library-icon"><Icon name="play" size={27} /></div>
-      <p className="tutor-library-label">{t("LIVE CLASSROOM")}</p>
-      <h2>{t("Start live session")}</h2>
+      <h1>{t("Start live session")}</h1>
       <p>{t("Choose a learner, then teach imported work, scanned homework, or a premade lesson.")}</p>
-      <form className="form tutor-library-form" onSubmit={(event) => void start(event)}>
+      {students.length > 0 && <form className="form tutor-library-form" onSubmit={(event) => void start(event)}>
         <SelectMenu label={t("Student")} value={selected} onChange={setStudent} placeholder={t("No learners available")}
           options={students.map((person) => ({ value: person.id, label: person.full_name || person.email }))} />
         <SelectMenu label={t("Lesson")} value={selectedLesson} onChange={setLesson} placeholder={t("No lessons available")} options={lessonOptions} />
         <button disabled={busy || !selected || !selectedLesson}>{t(busy ? "Saving…" : "Start live session")}<Icon name="play" size={16} /></button>
-      </form>
+      </form>}
       {!students.length && <p className="tutor-library-note">{t("Share a class code to welcome your first student.")}</p>}
-      {!imported.length && !scanned.length && <p className="tutor-library-note">{t("Imported and scanned lessons will appear first when you add them.")}</p>}
     </section>
   );
 }

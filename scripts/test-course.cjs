@@ -10,6 +10,34 @@ const {gradeCourseAnswer}=require('../src/lib/course/scoring.ts');
 const {dueQuestions}=require('../src/lib/course/reviews.ts');
 const {gameLevel,xpForLevel,fameForXp}=require('../src/lib/gamification.ts');
 const {safeAppDestination,signInPath}=require('../src/lib/authNavigation.ts');
+const {getWorkshop,workshopQuestion}=require('../src/data/course/workshops');
+const {variedPractice}=require('../src/data/course/variedPractice');
+const workshopTitles = new Set(), workshopPrompts = new Set(), writingBriefs = new Set();
+for (const level of ['B1','B2','C1','C2']) {
+ const units = buildCourseUnits(level,'travel','stored-placement');
+ for (const [index,unit] of units.entries()) {
+  const workshop = getWorkshop(level,index+1);
+  assert.ok(workshop && workshop.model && workshop.criteria.length === 3);
+  workshopTitles.add(workshop.title);
+  writingBriefs.add(unit.lessons[4].writing_prompt);
+  for (const [day,skill] of [[0,'reading'],[3,'listening']]) {
+   const featured = workshopQuestion(workshop,level,unit.id,skill);
+   workshopPrompts.add(featured.prompt);
+   assert.deepEqual(featured,unit.lessons[day].questions[0]);
+   assert.ok(featured.options.includes(featured.answer));
+   assert.equal(new Set(featured.options).size,3);
+   assert.ok(skill === 'reading' ? featured.passage : featured.audio);
+  }
+ }
+}
+assert.equal(workshopTitles.size,16); assert.equal(workshopPrompts.size,32); assert.equal(writingBriefs.size,16);
+assert.equal(getWorkshop('A1',1),undefined); assert.equal(getWorkshop('B1',5),undefined);
+const duplicates=[{prompt:'Kai: Who called?'},{prompt:'Leo: Who called?'},{prompt:'What went wrong?'}];
+assert.deepEqual(variedPractice(duplicates),[duplicates[0],duplicates[2],duplicates[1]]);
+const oldUnit={...buildCourseUnits('B1','travel')[0],lessons:[]};
+const oldItem=oldUnit.id+'-r0';
+assert.equal(dueQuestions([oldUnit],[{item_id:oldItem,lapses:0,due_at:'2000-01-01'}])[0].id,oldItem);
+console.log('Workshop checks passed: 16 authored workshops, 32 comprehension decisions, 16 distinct path writing tasks and historical review recovery.');
 const completion=(id,passed=true)=>({lesson_id:id,passed,completed_at:new Date().toISOString(),score:passed?30:10,total:30,xp:passed?100:0,attempts:1});
 for(const level of courseLevels){const bank=buildQuestionBank(level);assert.equal(bank.length,400);assert.equal(new Set(bank.map(q=>q.id)).size,400);for(const skill of ['grammar','vocabulary','reading','listening'])assert.equal(bank.filter(q=>q.skill===skill).length,100);for(const q of bank){assert.ok(q.options.includes(q.answer));assert.equal(new Set(q.options).size,q.options.length);assert.ok(q.explanation);assert.ok(!q.prompt.includes('{'));}
  for(const interest of ['everyday','school','travel','stories']){const units=buildCourseUnits(level,interest,'one');const lessons=units.flatMap(u=>u.lessons);assert.equal(units.length,4);assert.equal(lessons.length,28);for(const lesson of lessons){assert.equal(lesson.questions.length,lesson.kind==='writing'?0:lesson.kind==='checkpoint'?assessmentQuestionCount(level):questionCount(level));assert.equal(new Set(lesson.questions.map(q=>q.id)).size,lesson.questions.length);for(const q of lesson.questions)if(q.type==='order')assert.deepEqual([...q.options].sort(),q.answer.split(' ').sort());}assert.ok(isLessonUnlocked(units,[],lessons[0].id));assert.ok(!isLessonUnlocked(units,[],lessons[1].id));assert.ok(isLessonUnlocked(units,[completion(lessons[0].id)],lessons[1].id));assert.notDeepEqual(lessons[0].questions.map(q=>q.id),buildCourseUnits(level,interest,'two')[0].lessons[0].questions.map(q=>q.id));}}

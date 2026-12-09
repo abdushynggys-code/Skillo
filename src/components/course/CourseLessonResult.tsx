@@ -1,6 +1,8 @@
 import { Link } from 'wouter';
 import { useI18n } from '../../lib/i18n';
 import { Icon } from '../Icon';
+import { useEffect, useRef } from 'react';
+import { lessonSound } from '../../lib/lessonSound';
 
 type Props = {
   score: number; total: number; passed: boolean; xp: number; replay: boolean;
@@ -10,8 +12,15 @@ type Props = {
 export function CourseLessonResult(props: Props) {
   const { t } = useI18n();
   const { score, total, passed, xp, replay, busy, saved, failed, checkpoint, nextHref, onSave, onRetry } = props;
+  const celebrated = useRef(false);
+  useEffect(() => {
+    if (passed && !celebrated.current) {
+      celebrated.current = true;
+      lessonSound(checkpoint ? 'milestone' : 'complete');
+    }
+  }, [passed, checkpoint]);
   return <section className={`card course-result ${passed ? 'result-passed' : ''}`}>
-    <span className="course-result-symbol">{passed ? <Icon name="check" size={35} /> : <Icon name="retry" size={32} />}</span>
+    <span className="course-result-symbol">{passed ? <Icon name={checkpoint ? 'trophy' : 'check'} size={35} /> : <Icon name="retry" size={32} />}</span>
     <h2>{t(passed ? 'Lesson complete!' : 'A little more practice')}</h2>
     {total > 0 && <p className="course-result-score">{score}/{total} · {Math.round(score / total * 100)}%</p>}
     {checkpoint && !passed && <p>{t('Review the explanations, then try again. You need 80% to unlock the next unit.')}</p>}

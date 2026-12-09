@@ -5,6 +5,7 @@ import { isLessonUnlocked } from '../../lib/course/progress';
 import { useI18n } from '../../lib/i18n';
 import { Icon } from '../Icon';
 import type { IconName } from '../Icon';
+import { getWorkshop } from '../../data/course/workshops';
 
 const icons: Record<string, IconName> = {
   story: 'book', grammar: 'file', practice: 'pen', listening: 'headphones',
@@ -17,6 +18,8 @@ export function CoursePath({ units, completions }: { units: CourseUnit[]; comple
   const nextId = units.flatMap((unit) => unit.lessons).find((lesson) => !isComplete(lesson.id))?.id;
 
   return <div className="course-path">{units.map((unit, index) => {
+    const moduleNumber = index % 4 + 1;
+    const workshop = getWorkshop(unit.level, moduleNumber);
     const active = unit.lessons.some((lesson) => isLessonUnlocked(units, completions, lesson.id) && !isComplete(lesson.id));
     const completed = unit.lessons.filter((lesson) => isComplete(lesson.id)).length;
     const progress = Math.round((completed / unit.lessons.length) * 100);
@@ -35,6 +38,7 @@ export function CoursePath({ units, completions }: { units: CourseUnit[]; comple
         const content = <><span data-kind={lesson.kind} className={`course-node ${complete ? 'complete' : open ? 'available' : 'locked'}`}><Icon name={complete ? 'check' : icons[lesson.kind]} size={24} /></span><span><strong>{day + 1}. {t(lesson.title)}</strong><small>{t(status)}</small></span></>;
         return <li key={lesson.id} data-step={day + 1} className={lesson.id === nextId ? 'lesson-next' : ''}>{lesson.id === nextId && <span className="course-next-badge">{t('NEXT UP')}</span>}{open ? <Link href={`/course/${lesson.id}`} aria-label={`${t(lesson.title)} · ${t(complete ? 'Completed' : 'Start lesson')}`}>{content}</Link> : <div aria-disabled="true">{content}</div>}</li>;
       })}</ol>
+      {workshop && <p className="course-workshop-link"><Link className="text-link" href={`/materials/${unit.level}/${moduleNumber}?practice=workshop`}>{t("Extra practice")} · {workshop.title}</Link></p>}
     </details>;
   })}</div>;
 }

@@ -154,3 +154,13 @@
   .entry-sign-in { background: radial-gradient(circle at 90% 4%, rgba(116, 145, 99, .14), transparent 31%), #f7f3ea; }
   .entry-sign-in .entry-sign-in-form .card { padding: 28px 22px; border-radius: 20px; }
 }
+.role-actions { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.entry-sign-in .entry-sign-in-form button.role-choice {
+  display: flex; justify-content: flex-start; gap: 1rem; padding: 1rem;
+  background: #faf8f1; color: #25312b; border: 1px solid #c9c9bd; text-align: start;
+}
+.entry-sign-in .entry-sign-in-form button.role-choice:hover { background: #eef3e9; color: #25312b; }
+.role-choice small { display: block; margin-top: .25rem; font-size: .875rem; font-weight: 400; }
+.role-choice strong { font-size: 1rem; }
+.auth-role-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.auth-role-summary button { min-height: 44px; text-decoration: underline; }

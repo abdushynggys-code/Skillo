@@ -1,0 +1,48 @@
+import type { Workshop } from "./types";
+
+export const b2Workshops: Workshop[] = [
+  {
+    title: "Renegotiate a delivery deadline",
+    goal: "Offer a conditional commitment under time pressure.",
+    brief: "Your client wants all twelve product photos by Thursday for a Friday preview. Editing finishes on Monday. The photographer can release four preview-quality shots on Thursday if the client identifies its priority products by Tuesday.",
+    reading: { prompt: "Which offer can your team actually keep?", answer: "Four specified previews on Thursday if selected by Tuesday", alternatives: ["Any four final images on Thursday", "All twelve previews on Friday regardless of selection"], explanation: "Quantity, image quality and the selection deadline all limit the offer." },
+    recording: "Our printed catalogue can wait. It's the four homepage slots that go live Friday. I'd rather get those on time than receive twelve files halfway through the launch.",
+    listening: { prompt: "What does the client value most for this launch?", answer: "Meeting the homepage deadline with a smaller delivery", alternatives: ["Receiving every image in one package", "Moving the catalogue deadline forward"], explanation: "The client distinguishes the urgent homepage from the catalogue." },
+    task: "Reply to the client. Offer a two-stage delivery and make the next action unambiguous.",
+    criteria: ["Specify the deliverables and dates.", "State the client's Tuesday decision.", "Avoid promising final-quality files on Thursday."],
+    model: "If you send the four homepage product names by Tuesday, we'll deliver their previews on Thursday. The full set of twelve finished images follows on Monday. Could you confirm that schedule today?",
+  },
+  {
+    title: "Correct a headline without losing the story",
+    goal: "Summarise evidence for readers who only skim the headline.",
+    brief: "A town newsletter drafts 'Bike scheme halves car use'. Fifty bike-share volunteers logged their journeys for one week. Their car trips fell from 80 to 40 compared with the week before. The second week included a two-day road closure.",
+    reading: { prompt: "Which claim can the journey logs support?", answer: "The volunteers recorded fewer car trips during the second week.", alternatives: ["The town made half as many journeys by car.", "The scheme caused exactly forty avoided trips."], explanation: "The logs cover one group. Road conditions also changed." },
+    recording: "I'm the editor. Keep the bit that makes this interesting, but don't imply you measured the whole town. There's room below the headline for one sentence explaining the limits.",
+    listening: { prompt: "Which editorial priority would a vague headline like 'Travel update' miss?", answer: "Retaining the noteworthy change in the volunteers' logs", alternatives: ["Using the strongest possible causal verb", "Avoiding any reference to cars"], explanation: "The editor wants an interesting and accurately scoped finding." },
+    task: "Write a headline of up to ten words and a one-sentence standfirst.",
+    criteria: ["Identify whose trips changed.", "Convey the measured change.", "Mention the closure as a possible alternative explanation."],
+    model: "Volunteers log half as many car trips in second week. Fifty bike-share volunteers recorded 40 trips compared with 80 the week before, although a road closure may have affected travel.",
+  },
+  {
+    title: "Select a venue with conflicting needs",
+    goal: "Weigh access against cost and set a condition for a decision.",
+    brief: "The club has £150 for a workshop. North Hall costs £130 and has step-free entry; its projector costs £30 extra. Canal Studios costs £145 with a projector; there are stairs at the entrance. One presenter can bring a projector if someone collects it.",
+    reading: { prompt: "Which plan meets both the stated budget and access constraints?", answer: "North Hall with a collected projector", alternatives: ["North Hall with its rented projector", "Canal Studios with the included projector"], explanation: "£130 is within budget and access is step-free. Renting a projector would take the total to £160." },
+    recording: "I can collect the projector on Saturday morning, provided the caretaker opens the school gate before nine. We haven't heard back from her yet.",
+    listening: { prompt: "What should be confirmed before announcing the venue?", answer: "Whether the volunteer can collect the projector in time", alternatives: ["Whether the club can remove the stairs", "Whether the workshop has any presenters"], explanation: "The collection is a conditional offer. The gate time is still unknown." },
+    task: "Give the organiser your recommendation, including the unresolved risk and a concrete next step.",
+    criteria: ["Explain the decisive access requirement.", "Show the budget calculation.", "Assign someone to confirm collection."],
+    model: "I'd pick North Hall because everyone can enter and the £130 hire leaves £20. Its own projector would put us over budget. Please ask the caretaker to confirm gate access before we announce the booking.",
+  },
+  {
+    title: "Write a caption two communities can recognise",
+    goal: "Attribute different viewpoints fairly in a short public text.",
+    brief: "A museum label calls a river crossing 'the start of modern Willowbank'. Ferry workers remember losing their jobs when the bridge opened. Commuters remember the first winter they could reach school during floods. Both groups contributed objects to the display.",
+    reading: { prompt: "What objection is most directly supported by the accounts?", answer: "The label presents a shared event as one simple experience.", alternatives: ["Both groups opposed building the bridge.", "Flooding started only after the bridge opened."], explanation: "The bridge improved travel for some people while removing others' livelihoods." },
+    recording: "I'm lending my dad's ferry bell. I'd be pleased if the label mentioned that he later drove the school bus. He was proud of both jobs.",
+    listening: { prompt: "What would misrepresent the lender's point?", answer: "Presenting the ferry family as wholly opposed to change", alternatives: ["Naming both of the father's jobs", "Connecting an object to a person's working life"], explanation: "Pride in both jobs complicates a simple opposition between tradition and progress." },
+    task: "Draft a two-sentence label for the ferry bell using details from both accounts.",
+    criteria: ["Identify the bell's connection to a person.", "Attribute a benefit and a loss.", "Avoid speaking for every resident."],
+    model: "This bell belonged to a ferry worker who later drove the school bus. For his family the bridge marked the end of one trade, while some pupils remember it as their first reliable winter route to school.",
+  },
+];

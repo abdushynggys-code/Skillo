@@ -6,12 +6,13 @@ export const navigation: { href: string; label: string; icon: IconName }[] = [
   { href: "/materials", label: "Material library", icon: "book" },
   { href: "/classroom", label: "Classes", icon: "tutor" },
   { href: "/learn", label: "Practice", icon: "pen" },
+  { href: "/social", label: "Social", icon: "friends" },
   { href: "/homework", label: "Homework", icon: "homework" },
   { href: "/shop", label: "Streak Sparks", icon: "sparkles" },
   { href: "/progress", label: "My Progress", icon: "chart" },
 ];
 export function isPracticePath(path: string) {
-  return ["/learn", "/practice", "/summarize", "/vocabulary", "/reading", "/writing"].some((route) => path.startsWith(route));
+  return ["/learn", "/practice", "/summarize", "/vocabulary", "/reading", "/writing", "/speaking"].some((route) => path.startsWith(route));
 }
 
 export function pageLabel(path: string) {
@@ -25,6 +26,7 @@ export function pageLabel(path: string) {
     "/writing": "Writing Workshop",
     "/profile": "My profile",
     "/settings": "Settings",
+    "/speaking": "Speaking practice",
     "/tutor": "Tutor Workspace",
     "/resources": "Resources",
     "/lessons": "My learning",

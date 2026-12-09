@@ -9,7 +9,7 @@ import { signInPath } from '../lib/authNavigation';
 
 export function LandingPage() {
   const { t } = useI18n();
-  useEffect(() => { document.title = 'EnglishBoost · ' + t('English for the things you want to say.'); }, [t]);
+  useEffect(() => { document.title = 'Skillo · ' + t('English for the things you want to say.'); }, [t]);
   return <div className="welcome-page">
     <header className="welcome-nav"><ProductBrand /><div><PublicLanguagePicker /><Link className="welcome-sign-in" href={signInPath()}>{t('Sign in')}<Icon name="arrow" size={16} /></Link></div></header>
     <main className="welcome-main" id="welcome-main">
@@ -26,6 +26,6 @@ export function LandingPage() {
       {[['01','Find your starting point','A short check that meets you where you are.'],['02','Learn one useful thing','Words, stories, listening, and a little practice.'],['03','Keep the good habit','Your next lesson is ready when you are.']].map(([number,title,description]) => <div key={number}><span>{number}</span><div><h2>{t(title)}</h2><p>{t(description)}</p></div></div>)}
     </section>
     <section id="welcome-details" className="welcome-details"><p className="eyebrow">{t('FROM FIRST WORDS TO YOUR OWN VOICE')}</p><h2>{t('A path you can actually follow.')}</h2><div>{[['Six connected levels','Start where you are, then build towards confident, precise English.'],['Practice that feels useful','Read notices, solve everyday problems, explain ideas and weigh evidence.'],['Your pace. Your choice.','Learn independently or join a tutor with a class code.']].map(([title,body])=><article key={title}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div><Link className="button" href={signInPath()}>{t('Find my starting point')}<Icon name="arrow" size={18}/></Link></section>
-    <footer className="welcome-footer"><span>EnglishBoost.</span><p>{t('A place to practise. Room to get better.')}</p><Link href={signInPath()}>{t('Let’s get started')} ↗</Link></footer>
+    <footer className="welcome-footer"><span>Skillo.</span><p>{t('A place to practise. Room to get better.')}</p><Link href={signInPath()}>{t('Let’s get started')} ↗</Link></footer>
   </div>;
 }

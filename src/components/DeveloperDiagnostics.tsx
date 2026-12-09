@@ -25,7 +25,7 @@ export function DeveloperDiagnostics() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(
-        JSON.stringify({ app: "EnglishBoost", at: new Date().toISOString(), origin: location.origin, checks }, null, 2),
+        JSON.stringify({ app: "Skillo", at: new Date().toISOString(), origin: location.origin, checks }, null, 2),
       );
       setMessage("Diagnostic summary copied.");
     } catch {

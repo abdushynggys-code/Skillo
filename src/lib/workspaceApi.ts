@@ -23,7 +23,7 @@ export async function loadProfile(userId: string) {
   const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single<Profile>();
   if (error)
     throw new Error(
-      'Could not load your workspace. Please retry. If this is a new setup, apply the EnglishBoost database migrations.',
+      'Could not load your workspace. Please retry. If this is a new setup, apply the Skillo database migrations.',
     );
   return data;
 }

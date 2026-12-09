@@ -2,7 +2,7 @@ import { ClassConnections } from "../components/ClassConnections";
 import { TutorToolLibrary } from "../components/TutorToolLibrary";
 import { usePlatform } from "../lib/platform";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, Redirect, useLocation } from "wouter";
 import { PageHeading } from "../components/PageHeading";
 import { Card } from "../components/Card";
 import { Icon } from "../components/Icon";
@@ -15,10 +15,10 @@ import type { ClassroomRoom } from "../lib/classroomTypes";
 import type { Profile } from "../lib/types";
 import { useLiveSync } from "../lib/liveSync";
 
-export function ClassroomPage() {
+export function ClassroomPage({ tool }: { tool?: "scan" | "live" }) {
   const { t } = useI18n();
   const { data, demo, session, profile } = useLearning();
-  const { state: connections } = usePlatform();
+  const { state: connections, loading: classesLoading, error: classesError } = usePlatform();
   const tutor = profile?.role === "tutor";
   const [rooms, setRooms] = useState<ClassroomRoom[]>([]);
   const [students, setStudents] = useState<Profile[]>([]);
@@ -83,8 +83,15 @@ export function ClassroomPage() {
       window.clearInterval(poll);
     };
   }, [demo, session?.user.id, tutor]);
+  if (tool && !tutor) return <Redirect to="/classroom" replace />;
+  if (tool) return <div className="classroom-page">
+    <Link className="text-link" href="/classroom">{t("Back to classes")}</Link>
+    {classesError || error ? <p className="message" role="alert">{t(classesError || error)}</p> :
+      classesLoading ? <p role="status">{t("Opening your workspace…")}</p> :
+      <TutorToolLibrary key={tool} tool={tool} classes={connections.classes} students={students} />}
+  </div>;
   return (
-    <>
+    <div className="classroom-page">
       <PageHeading
         title={t("Classes & live lessons")}
         description={t(
@@ -146,6 +153,6 @@ export function ClassroomPage() {
           </Card>
         </div>
       )}
-    </>
+    </div>
   );
 }

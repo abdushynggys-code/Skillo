@@ -15,7 +15,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
   const [location] = useLocation();
   const label = t(location === "/book" && preferences.learning_track === "language_arts" ? "My learning" : pageLabel(location));
   useEffect(() => {
-    document.title = `${label} · EnglishBoost`;
+    document.title = `${label} · Skillo`;
   }, [label]);
   return (
     <header className="topbar simple-topbar">

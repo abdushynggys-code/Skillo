@@ -72,7 +72,7 @@ export function SettingsPage() {
           </section>
 
           <section className="settings-panel" id="settings-learning">
-            <header><div><h2>{t("Language & learning")}</h2><p>{t("Choose how EnglishBoost teaches and responds to you.")}</p></div><Icon name="book" /></header>
+            <header><div><h2>{t("Language & learning")}</h2><p>{t("Choose how Skillo teaches and responds to you.")}</p></div><Icon name="book" /></header>
             <PreferencesForm />
           </section>
 

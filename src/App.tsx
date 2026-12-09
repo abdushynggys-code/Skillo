@@ -35,6 +35,8 @@ const BookPage = lazy(() => import("./pages/BookPage").then((module) => ({ defau
 const PracticeHubPage = lazy(() => import("./pages/PracticeHubPage").then((module) => ({ default: module.PracticeHubPage })));
 const SummarizePage = lazy(() => import("./pages/SummarizePage").then((module) => ({ default: module.SummarizePage })));
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage").then((module) => ({ default: module.ClassroomPage })));
+const SpeakingPage = lazy(() => import("./pages/SpeakingPage").then(module => ({ default: module.SpeakingPage })));
+const SocialPage = lazy(() => import("./pages/SocialPage").then(module => ({ default: module.SocialPage })));
 const ClassroomRoomPage = lazy(() => import("./pages/ClassroomRoomPage").then((module) => ({ default: module.ClassroomRoomPage })));
 
 // Здесь живут только маршруты. Сами экраны складывай в src/pages/.
@@ -62,7 +64,11 @@ export default function App() {
                   <Route path="/learn" component={PracticeHubPage} />
                   <Route path="/summarize" component={SummarizePage} />
                   <Route path="/classes/:id">{(params) => <ClassPage key={params.id} params={params} />}</Route>
-                  <Route path="/classroom" component={ClassroomPage} />
+                  <Route path="/classroom"><ClassroomPage /></Route>
+                  <Route path="/classroom/tools/scan"><ClassroomPage tool="scan" /></Route>
+                  <Route path="/classroom/tools/live"><ClassroomPage tool="live" /></Route>
+                  <Route path="/speaking" component={SpeakingPage} />
+                  <Route path="/social" component={SocialPage} />
                   <Route path="/classroom/:id" component={ClassroomRoomPage} />
                   <Route path="/lessons" component={LessonsPage} />
                   <Route path="/lessons/:id" component={LessonPage} />

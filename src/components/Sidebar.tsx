@@ -6,6 +6,7 @@ import { useI18n } from "../lib/i18n";
 import { useLearning } from "../lib/learningContext";
 import { useNavigationDrawer } from "../lib/useNavigationDrawer";
 import { BrandMark } from "./BrandMark";
+import { tutorTools } from "../lib/tutorTools";
 
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [location] = useLocation();
@@ -18,6 +19,8 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       ? [
           { href: "/tutor", label: "Teaching desk", icon: "tutor" as const },
           ...navigation.filter((item) => item.href === "/classroom"),
+          ...tutorTools,
+          ...navigation.filter((item) => item.href === "/social"),
         ]
       : navigation;
   const drawer = useNavigationDrawer(open, onClose);
@@ -33,7 +36,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           </span>
           <span>
             <strong>
-              EnglishBoost<span className="brand-dot">.</span>
+              Skillo<span className="brand-dot">.</span>
             </strong>
             <small>{t("Your workspace")}</small>
           </span>
@@ -47,7 +50,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                 item.href === "/"
                   ? location === "/"
                   : item.href === "/classroom"
-                    ? location.startsWith("/classroom") || location.startsWith("/classes/")
+                    ? (location.startsWith("/classroom") && !location.startsWith("/classroom/tools/")) || location.startsWith("/classes/")
                     : item.href === "/course"
                       ? location.startsWith("/course") || location === "/placement"
                       : item.href === "/learn"

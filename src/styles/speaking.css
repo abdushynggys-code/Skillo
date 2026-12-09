@@ -1,0 +1,32 @@
+.speaking-page { max-width: 54rem; margin-inline: auto; }
+.speaking-page > .text-button { margin-bottom: 1rem; }
+.speaking-scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.speaking-scenes .speaking-scene {
+  display: grid; justify-content: start; align-content: start; justify-items: start; gap: .55rem;
+  padding: 1.5rem; text-align: left; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 1rem;
+}
+.speaking-scenes .speaking-scene:hover { color: var(--ink); background: var(--theme-surface-soft); border-color: var(--ink); }
+.speaking-scene strong { font-size: 1.2rem; }
+.speaking-scene small, .speaking-turn-count { font-size: .875rem; color: var(--soft); }
+.speaking-scene span, .speaking-goal, .speaking-record p, .speaking-feedback p { font-size: 1rem; line-height: 1.6; }
+.speaking-session { display: grid; gap: 1.15rem; padding: clamp(1.2rem, 4vw, 2.25rem); }
+.speaking-session > button, .speaking-session .form > button { justify-self: start; align-self: start; }
+.speaking-session .voice-prompt, .speaking-record, .speaking-feedback { display: grid; justify-items: start; gap: .85rem; }
+.speaking-session .voice-prompt p { font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.45; color: var(--ink); }
+.speaking-session .voice-prompt { padding: 1.1rem; background: var(--theme-surface-soft); border-radius: .85rem; }
+.speaking-session audio { width: min(100%, 22rem); }
+.speaking-session audio[hidden] { display: none; }
+.speaking-turn-count { display: flex; align-items: center; gap: .8rem; }
+.speaking-turn-count progress { flex: 1; max-width: 12rem; accent-color: var(--blue); }
+.speaking-input-mode { display: flex; flex-wrap: wrap; border: 0; padding: 0; margin: 0; gap: .75rem; }
+.speaking-input-mode legend { margin-bottom: .45rem; font-size: .95rem; font-weight: 600; }
+.speaking-input-mode label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline: .75rem; border: 1px solid var(--border); border-radius: .6rem; font-size: 1rem; }
+.speaking-input-mode input { width: 1rem; min-height: 0; height: 1rem; }
+.speaking-feedback h3 { margin-block: .7rem .3rem; }
+.speaking-history { display: grid; gap: 1rem; padding: 1rem; }
+.speaking-session summary { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .speaking-feedback, .speaking-session .voice-prompt { animation: speaking-enter 180ms ease-out; }
+  @keyframes speaking-enter { from { opacity: .4; transform: translateY(.3rem); } }
+}

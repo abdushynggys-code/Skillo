@@ -4,6 +4,7 @@ import type { CourseQuestion } from "../../lib/course/types";
 import { useI18n } from "../../lib/i18n";
 import { Icon } from "../Icon";
 import { AudioPrompt } from "./AudioPrompt";
+import { lessonSound } from "../../lib/lessonSound";
 
 export function CourseQuestionCard({
   question,
@@ -24,7 +25,10 @@ export function CourseQuestionCard({
   const correct = normalizeAnswer(response) === normalizeAnswer(question.answer);
   function submit() {
     if (assessment) onAnswer(response, usedHelp, false);
-    else setChecked(true);
+    else {
+      setChecked(true);
+      lessonSound(correct ? "correct" : "review");
+    }
   }
   return (
     <section className="course-question" data-question-id={question.id} aria-labelledby="course-prompt">
@@ -105,7 +109,7 @@ export function CourseQuestionCard({
         </div>
       )}
       <div className={`button-row spaced course-answer-actions ${checked ? "has-feedback" : ""}`}>
-        <button disabled={!response.trim()} onClick={() => (checked ? onAnswer(response, usedHelp, false) : submit())}>
+        <button data-lesson-feedback={!checked && !assessment ? true : undefined} disabled={!response.trim()} onClick={() => (checked ? onAnswer(response, usedHelp, false) : submit())}>
           {t(assessment ? "Continue" : checked ? "Continue" : "Check answer")}
         </button>
         {assessment && (
