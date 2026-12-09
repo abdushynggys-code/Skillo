@@ -49,3 +49,50 @@ export async function consumeAiRequest(request: Request): Promise<'allowed' | 'l
     return 'unavailable';
   }
 }
+
+export async function consumeStudentHelpCredit(
+  request: Request,
+): Promise<number | 'limited' | 'forbidden' | 'unavailable'> {
+  const authorization = request.headers.get('authorization');
+  const url = Deno.env.get('SUPABASE_URL');
+  const key = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!authorization || !url || !key) return 'unavailable';
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/consume_student_help_credit`, {
+      method: 'POST',
+      headers: { authorization, apikey: key, 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return 'unavailable';
+    const remaining = await response.json();
+    if (remaining === -2) return 'forbidden';
+    if (remaining === -1) return 'limited';
+    return typeof remaining === 'number' && remaining >= 0 ? remaining : 'unavailable';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+export async function getStudentHelpRemaining(
+  request: Request,
+): Promise<number | 'forbidden' | 'unavailable'> {
+  const authorization = request.headers.get('authorization');
+  const url = Deno.env.get('SUPABASE_URL');
+  const key = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!authorization || !url || !key) return 'unavailable';
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/get_student_help_remaining`, {
+      method: 'POST',
+      headers: { authorization, apikey: key, 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return 'unavailable';
+    const remaining = await response.json();
+    if (remaining === -2) return 'forbidden';
+    return typeof remaining === 'number' && remaining >= 0 ? remaining : 'unavailable';
+  } catch {
+    return 'unavailable';
+  }
+}

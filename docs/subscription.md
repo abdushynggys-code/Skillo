@@ -1,6 +1,6 @@
 # EnglishBoost subscription plan
 
-Last updated: 31 October 2026
+Last updated: 9 December 2026
 
 This is the living source of truth for EnglishBoost subscriptions. Update the feature status and decision log as the app changes. Do not connect payments or advertising until this plan is approved.
 
@@ -29,6 +29,7 @@ This is the living source of truth for EnglishBoost subscriptions. Update the fe
 | Classes | Unlimited | Unlimited | **Planned:** no subscription system exists yet |
 | Students | Maximum 30 students in each class | Same as Free | **Planned:** database enforcement is still needed |
 | Student course | Full core course, normal results and standard retries | Full core course plus guided AI retry | Standard course is **Built**; guided AI retry is **Planned** |
+| Student AI Help | 10 tutor-style questions per UTC day | Same while plans are undecided | **Built:** server-enforced daily allowance |
 | AI homework scanner | 200 scans per allowance period | Unlimited | Scanner is **Built**; metering is **Planned** |
 | AI course recalculation | Included after a successful scan | Included | **Built** |
 | Correct AI output | Tutor can edit generated assignments and lessons | Same as Free | **Built** |
@@ -139,3 +140,4 @@ The Coming soon card must not start a payment or claim that the training is alre
 - **31 October 2026:** Set Free AI scanning to 200 and Pro AI scanning to unlimited; allowance period and counting unit remain to be confirmed.
 - **31 October 2026:** Added a planned Pro guided-AI retry for independent students.
 - **31 October 2026:** Deferred ads and payment integration until the plan and paid features are approved.
+- **9 December 2026:** Added student AI Help with 10 questions per student per UTC day. This is an initial safety and cost limit, not a final Free/Pro entitlement.

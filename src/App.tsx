@@ -37,6 +37,7 @@ const SummarizePage = lazy(() => import("./pages/SummarizePage").then((module) =
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage").then((module) => ({ default: module.ClassroomPage })));
 const SpeakingPage = lazy(() => import("./pages/SpeakingPage").then(module => ({ default: module.SpeakingPage })));
 const SocialPage = lazy(() => import("./pages/SocialPage").then(module => ({ default: module.SocialPage })));
+const HelpPage = lazy(() => import("./pages/HelpPage").then(module => ({ default: module.HelpPage })));
 const ClassroomRoomPage = lazy(() => import("./pages/ClassroomRoomPage").then((module) => ({ default: module.ClassroomRoomPage })));
 
 // Здесь живут только маршруты. Сами экраны складывай в src/pages/.
@@ -69,6 +70,7 @@ export default function App() {
                   <Route path="/classroom/tools/live"><ClassroomPage tool="live" /></Route>
                   <Route path="/speaking" component={SpeakingPage} />
                   <Route path="/social" component={SocialPage} />
+                  <Route path="/help" component={HelpPage} />
                   <Route path="/classroom/:id" component={ClassroomRoomPage} />
                   <Route path="/lessons" component={LessonsPage} />
                   <Route path="/lessons/:id" component={LessonPage} />

@@ -11,6 +11,7 @@ import { verifiedUser } from './verifiedUser.ts';
 import { speakingTurn, speakingVoice } from './speaking.ts';
 import { handleDailyChallenge } from './dailyChallenge.ts';
 import { consumeAiRequest, readJsonObject } from './requestSecurity.ts';
+import { handleStudentHelp, handleStudentHelpStatus } from './studentHelp.ts';
 import type { AssessmentKind, CourseImage, GeneratedCourse } from './coursePrompt.ts';
 import { buildPersonalizationPrompt } from './personalizedPrompt.ts';
 import type { GeneratedPersonalization, StudentContext } from './personalizedPrompt.ts';
@@ -259,6 +260,10 @@ Deno.serve(async (req) => {
 
     const body = await readJsonObject(req);
     if (!body) return json({ error: 'Expected a JSON object.' }, 400);
+    if (body.mode === 'student_help_status') return await handleStudentHelpStatus(req, json);
+    if (body.mode === 'student_help') {
+      return await handleStudentHelp(req, body, GEMINI_API_KEY, MODEL, json);
+    }
     if (body.mode === 'speaking_turn' || body.mode === 'speaking_voice' || body.mode === 'daily_challenge') {
       if (body.mode === 'daily_challenge') return json(await handleDailyChallenge(userId));
       return body.mode === 'speaking_turn'
@@ -273,6 +278,7 @@ Deno.serve(async (req) => {
       if (!await hasTutorAccess(req)) return json({ error: 'Approved tutor access is required.' }, 403);
       return await generatePersonalization({ ...body, mode: 'personalize_student_course' }, json);
     }
+    if (!await hasTutorAccess(req)) return json({ error: 'Approved tutor access is required.' }, 403);
     const textBody = body as { prompt?: unknown; system?: unknown };
     const prompt = typeof textBody.prompt === 'string' ? textBody.prompt.trim() : '';
     const system = typeof textBody.system === 'string' ? textBody.system.trim() : '';
