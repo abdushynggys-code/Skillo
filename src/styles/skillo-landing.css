@@ -1,0 +1,91 @@
+.skillo-landing {
+  --skillo-ink: #17223b;
+  --skillo-soft: #60708c;
+  --skillo-blue: #3559e0;
+  --skillo-line: #dfe4ee;
+  min-height: 100dvh;
+  background: #f7f8fc;
+  color: var(--skillo-ink);
+}
+.skillo-nav { max-width: 1200px; margin: 0 auto; min-height: 82px; padding: 18px 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; }
+.skillo-nav .product-brand { color: var(--skillo-ink); font-size: 1.35rem; }
+.skillo-nav nav { display: flex; gap: 30px; }
+.skillo-nav nav a, .skillo-nav-actions > a { color: #4d5b73; font-size: .9rem; font-weight: 650; }
+.skillo-nav nav a:hover, .skillo-nav-actions > a:hover { color: var(--skillo-blue); }
+.skillo-nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.skillo-nav-actions > a { padding: 10px 17px; border: 1px solid #ccd3df; border-radius: 999px; color: var(--skillo-ink); }
+.skillo-hero { max-width: 1200px; margin: 0 auto; padding: 76px 32px 100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, .82fr); align-items: center; gap: 88px; }
+.skillo-kicker { color: var(--skillo-blue); font-size: .75rem; line-height: 1; font-weight: 800; letter-spacing: .14em; }
+.skillo-hero-copy h1 { margin: 24px 0 26px; max-width: 720px; font-size: clamp(3.4rem, 6.4vw, 5.8rem); line-height: .94; letter-spacing: -.065em; font-weight: 760; text-wrap: balance; }
+.skillo-hero-copy h1 span { color: var(--skillo-blue); }
+.skillo-hero-copy > p:not(.skillo-kicker,.skillo-proof) { max-width: 610px; color: var(--skillo-soft); font-size: 1.15rem; line-height: 1.7; }
+.skillo-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 34px 0 22px; }
+.skillo-primary, .skillo-secondary { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 14px; font-size: .95rem; font-weight: 750; }
+.skillo-primary { background: var(--skillo-blue); color: white; box-shadow: 0 8px 22px #3559e030; }
+.skillo-primary:hover { background: #294ac8; color: white; transform: translateY(-1px); }
+.skillo-secondary { background: white; color: var(--skillo-ink); border: 1px solid var(--skillo-line); }
+.skillo-secondary:hover { color: var(--skillo-blue); border-color: #aebbec; }
+.skillo-proof { color: #7d899d; font-size: .88rem; }
+.skillo-demo { position: relative; padding: 18px; border-radius: 30px; background: #e8edff; }
+.skillo-demo > p { margin: 1px 4px 14px; color: #62709a; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.skillo-demo .first-win { transform: none; padding: 26px; border: 1px solid #d8deec; border-radius: 22px; box-shadow: 0 22px 55px #24366518; }
+.skillo-demo .first-win-top { padding-bottom: 18px; color: #66738a; font-size: .75rem; }
+.skillo-demo .first-win h2 { margin: 12px 0 20px; font-size: 1.55rem; line-height: 1.25; letter-spacing: -.03em; }
+.skillo-demo .mini-notice { margin: 12px 0 18px; padding: 16px; background: #f3f5f9; border-left: 3px solid var(--skillo-blue); border-radius: 3px 10px 10px 3px; color: #42516b; font-size: .88rem; line-height: 1.6; }
+.skillo-demo .first-win-options { display: grid; grid-template-columns: 1fr; }
+.skillo-demo .first-win-options > button { justify-content: space-between; width: 100%; min-height: 46px; border: 1px solid #d9dfeb; border-radius: 11px; padding: 10px 13px; color: #33415a; }
+.skillo-demo .first-win-options > button:hover { background: #f3f6ff; border-color: #aebbee; }
+.skillo-demo .first-win-feedback { min-height: 52px; margin-top: 8px; }
+.skillo-demo .first-win-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid #e3e7ef; padding-top: 16px; }
+.skillo-demo .first-win-continue { border: 0; padding: 0; color: var(--skillo-blue); }
+.skill-tracks { padding: 96px max(32px, calc((100vw - 1136px) / 2)); background: white; }
+.skill-tracks > header { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 48px; margin-bottom: 42px; }
+.skill-tracks > header .skillo-kicker { grid-column: 1 / -1; margin-bottom: 18px; }
+.skill-tracks h2, .real-world-method h2 { font-size: clamp(2.3rem, 4vw, 4rem); line-height: 1; letter-spacing: -.05em; text-wrap: balance; }
+.skill-tracks > header > p:last-child { max-width: 460px; justify-self: end; color: var(--skillo-soft); font-size: 1rem; line-height: 1.65; }
+.skill-track-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.skill-track { min-height: 330px; padding: 26px; display: flex; flex-direction: column; border: 1px solid var(--skillo-line); border-radius: 22px; background: #fafbfe; }
+.skill-track > div { display: flex; align-items: center; }
+.skill-track > div span { padding: 7px 10px; border-radius: 999px; background: #e9edff; color: #3654c6; font-size: .75rem; font-weight: 750; }
+.skill-track h3 { margin: 54px 0 14px; font-size: 1.55rem; letter-spacing: -.025em; }
+.skill-track p { color: var(--skillo-soft); line-height: 1.65; }
+.skill-track > a, .skill-track-muted { margin-top: auto; padding-top: 28px; font-size: .88rem; font-weight: 750; }
+.skill-track > a { color: var(--skillo-blue); }
+.skill-track-muted { color: #929daf; }
+.skill-track-green > div span { background: #e9f5ef; color: #267052; }
+.skill-track-violet > div span { background: #f0ebfa; color: #7252a5; }
+.real-world-method { padding: 110px max(32px, calc((100vw - 1136px) / 2)); background: #16213b; color: white; }
+.real-world-heading { display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; align-items: end; }
+.real-world-heading .skillo-kicker { grid-column: 1 / -1; color: #9eb0ff; margin-bottom: 20px; }
+.real-world-heading > p:last-child { max-width: 480px; justify-self: end; color: #b9c3d5; font-size: 1rem; line-height: 1.7; }
+.real-world-example { margin: 58px 0 42px; display: grid; grid-template-columns: 310px 1fr; gap: 56px; align-items: stretch; }
+.real-world-ticket { padding: 26px; display: flex; flex-direction: column; border-radius: 18px; background: #f8f9fc; color: var(--skillo-ink); }
+.real-world-ticket span { color: #758098; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.real-world-ticket strong { margin: 26px 0 4px; font-size: 3.5rem; letter-spacing: -.06em; }
+.real-world-ticket p { color: #6b778d; }
+.real-world-ticket b { margin-top: auto; color: var(--skillo-blue); font-size: 2.3rem; }
+.real-world-steps { display: grid; gap: 2px; }
+.real-world-steps article { display: grid; grid-template-columns: 12px 1fr; gap: 22px; padding: 22px 0; border-bottom: 1px solid #34405a; }
+.real-world-steps article > span { width: 10px; height: 10px; margin-top: 8px; border: 2px solid #92a6ff; border-radius: 50%; }
+.real-world-steps h3 { margin-bottom: 7px; font-size: 1.1rem; }
+.real-world-steps p { color: #aeb9ce; line-height: 1.6; }
+.real-world-method .skillo-primary { background: white; color: var(--skillo-ink); box-shadow: none; }
+.skillo-footer { max-width: 1200px; margin: 0 auto; padding: 34px 32px; display: flex; align-items: center; gap: 24px; }
+.skillo-footer p { flex: 1; color: var(--skillo-soft); }
+.skillo-footer > a:last-child { color: var(--skillo-blue); font-weight: 750; }
+@media (max-width: 900px) {
+  .skillo-nav { grid-template-columns: 1fr auto; } .skillo-nav nav { display: none; }
+  .skillo-hero { grid-template-columns: 1fr; padding-top: 54px; gap: 54px; } .skillo-hero-copy { max-width: 700px; }
+  .skill-track-grid { grid-template-columns: 1fr; } .skill-track { min-height: 250px; }
+  .skill-tracks > header, .real-world-heading { grid-template-columns: 1fr; gap: 18px; }
+  .skill-tracks > header > p:last-child, .real-world-heading > p:last-child { justify-self: start; }
+}
+@media (max-width: 620px) {
+  .skillo-nav { padding: 15px 20px; } .skillo-nav-actions { gap: 9px; } .skillo-nav-actions > a { padding: 9px 12px; }
+  .skillo-hero { padding: 46px 20px 70px; } .skillo-hero-copy h1 { font-size: clamp(3.1rem, 15vw, 4.5rem); }
+  .skillo-hero-copy > p:not(.skillo-kicker,.skillo-proof) { font-size: 1rem; }
+  .skillo-demo { margin-inline: -4px; padding: 10px; border-radius: 22px; } .skillo-demo .first-win { padding: 20px; }
+  .skill-tracks, .real-world-method { padding: 76px 20px; } .skill-track { padding: 22px; }
+  .real-world-example { grid-template-columns: 1fr; gap: 28px; } .real-world-ticket { min-height: 260px; }
+  .skillo-footer { padding: 28px 20px; flex-wrap: wrap; } .skillo-footer p { order: 3; flex-basis: 100%; }
+}
