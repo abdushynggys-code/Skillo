@@ -36,10 +36,16 @@ export function BookHomework() {
                 <Icon name="pen" size={16} />
                 {t(draft ? 'Continue homework' : 'Open homework')}
               </Link>
-              <Link className="button secondary" href={`/lessons/${lesson.id}`}>
-                {t('Related lesson')}
+              <Link className="button secondary" href="/course">
+                {t('Open My Path')}
               </Link>
             </div>
+            {draft?.submitted && (
+              <div className="homework-follow-up">
+                <div><Icon name="sparkles" size={22} /><span><strong>{t('Homework complete')}</strong><small>{t('Your next lesson is ready on My Path.')}</small></span></div>
+                <Link className="button secondary" href="/course">{t('Go to My Path')}</Link>
+              </div>
+            )}
           </Card>
         );
       })}

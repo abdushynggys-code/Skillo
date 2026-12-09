@@ -8,6 +8,7 @@ import { shuffled } from "../data/course/questionBank";
 import { CourseQuestionCard } from "../components/course/CourseQuestionCard";
 import { useI18n } from "../lib/i18n";
 import { usePlatform } from "../lib/platform";
+import { LearningAreaTabs } from "../components/LearningAreaTabs";
 export function MaterialPage({ params }: { params: { level: string; module: string } }) {
   const { t } = useI18n();
   const { state } = usePlatform();
@@ -25,11 +26,12 @@ export function MaterialPage({ params }: { params: { level: string; module: stri
       </section>
     );
   if (level && workshop && new URLSearchParams(search).get("practice") === "workshop")
-    return <WorkshopPractice key={unit.id} workshop={workshop} level={level} moduleNumber={Number(params.module)} />;
+    return <><LearningAreaTabs group="path" active="materials" /><WorkshopPractice key={unit.id} workshop={workshop} level={level} moduleNumber={Number(params.module)} /></>;
   const pool = shuffled(unit.lessons[0].questions, seed);
   const question = pool[answers.length];
   return (
     <div className="stack">
+      <LearningAreaTabs group="path" active="materials" />
       <section className="card">
         <span className="eyebrow">
           {t("Level")} {levelNumber(unit.level)} · {t("Module")} {params.module}

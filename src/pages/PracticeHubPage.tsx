@@ -3,11 +3,10 @@ import { PageHeading } from '../components/PageHeading';
 import { Icon } from '../components/Icon';
 import type { IconName } from '../components/Icon';
 import { useI18n } from '../lib/i18n';
+import { LearningAreaTabs } from '../components/LearningAreaTabs';
 
 const activities: { path: string; title: string; description: string; icon: IconName }[] = [
   { path: '/speaking', title: 'Speaking practice', description: 'Have a conversation and try your answer again.', icon: 'headphones' },
-  { path: '/materials',title:'Material library',description:'Choose any module for extra practice.',icon:'book' },
-  { path: '/course', title: 'My course', description: 'One small lesson. One step forward.', icon: 'target' },
   { path: '/summarize', title: 'Get to the Point!', description: 'Say what matters. Keep your meaning.', icon: 'pen' },
   { path: '/vocabulary', title: 'Vocabulary Games', description: 'Learn words, then use them.', icon: 'vocabulary' },
   { path: '/practice', title: 'Grammar Lab', description: 'Short explanations. A little practice.', icon: 'file' },
@@ -24,6 +23,7 @@ export function PracticeHubPage() {
         title={t('Choose your practice.')}
         description={t('One skill at a time, at your own pace.')}
       />
+      <LearningAreaTabs group="practice" active="practice" />
       <div className="practice-hub-grid">
         {activities.map((activity) => (
           <Link key={activity.path} className="practice-hub-card" href={activity.path}>

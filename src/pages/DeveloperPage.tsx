@@ -75,7 +75,7 @@ export function DeveloperPage() {
             {t("Start screen")}
             <select value={screen} onChange={(e) => setScreen(e.target.value)}>
               {[
-                ["/course", "My course"],
+                ["/course", "My Path"],
                 ["/shop", "Streak shop"],
                 ["/classroom", "Live Classroom"],
                 ["/tutor", "Teaching desk"],

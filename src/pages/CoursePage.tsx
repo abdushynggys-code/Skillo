@@ -16,6 +16,7 @@ import { PageHeading } from "../components/PageHeading";
 import { Icon } from "../components/Icon";
 import { useLearning } from "../lib/learningContext";
 import { TutorCourseWorkspace } from "../components/TutorCourseWorkspace";
+import { LearningAreaTabs } from "../components/LearningAreaTabs";
 
 export function CoursePage() {
   const { state, loading, error, refresh } = useCourse();
@@ -41,8 +42,8 @@ export function CoursePage() {
   return (
     <div className="course-page">
       <PageHeading
-        eyebrow="YOUR PERSONAL ENGLISH COURSE"
-        title={t("Your learning path")}
+        eyebrow="YOUR SKILLO PATH"
+        title={t("My Path")}
         description={t("One small lesson. One step forward.")}
         action={
           <Link className="text-link" href="/placement">
@@ -50,11 +51,12 @@ export function CoursePage() {
           </Link>
         }
       />
+      <LearningAreaTabs group="path" active="path" />
       <div className="course-stat-strip">
         <div>
           <Icon name="sparkles" />
           <strong>{stats.xp}</strong>
-          <span>{t("Course XP")}</span>
+          <span>{t("Path XP")}</span>
         </div>
         <div>
           <Streaker />

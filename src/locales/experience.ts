@@ -1,5 +1,6 @@
 const phrases:Record<string,readonly[string,string,string]>={
  'Course XP':['Kurs-XP','XP курса','Курс XP'],
+ 'Path XP':['Pfad-XP','XP пути','Жол XP'],
  'REAL-WORLD ENGLISH':['ENGLISCH FÜR DEN ALLTAG','АНГЛИЙСКИЙ ДЛЯ ЖИЗНИ','ӨМІРГЕ АРНАЛҒАН АҒЫЛШЫН ТІЛІ'], 'Explore a useful lesson':['Entdecke eine nützliche Lektion','Найди полезный урок','Пайдалы сабақты таңда'],
  'Choose any module for extra practice. Your personal learning path stays where you left it.':['Wähle ein Modul zum zusätzlichen Üben. Dein persönlicher Lernpfad bleibt unverändert.','Выбери любой модуль для дополнительной практики. Личный учебный путь останется на своём месте.','Қосымша жаттығу үшін кез келген модульді таңда. Жеке оқу жолың өз орнында қалады.'],
  'Choose any module for extra practice.':['Wähle ein Modul zum zusätzlichen Üben.','Выбери любой модуль для дополнительной практики.','Қосымша жаттығу үшін кез келген модульді таңда.'],

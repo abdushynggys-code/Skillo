@@ -22,6 +22,12 @@ export function HomeworkCard({ homework }: { homework: Homework }) {
   const [editing, setEditing] = useState(!submission);
   const overdue = new Date(`${homework.due_at}T23:59:59`) < new Date() && !submission;
   const material = safeUrl(homework.material_url);
+  const practice = isPracticeLink(homework.practice_path);
+  const nextHref = practice
+    ? homework.practice_path.startsWith('/summarize')
+      ? `${homework.practice_path}${homework.practice_path.includes('?') ? '&' : '?'}homework=${homework.id}`
+      : homework.practice_path
+    : '/course';
   async function submit() {
     setBusy(true);
     const saved = await actions.homework({
@@ -49,9 +55,9 @@ export function HomeworkCard({ homework }: { homework: Homework }) {
       </div>
       <p>{t(homework.instructions)}</p>
       <div className="homework-materials">
-        <Link href={`/lessons/${homework.lesson_id}`}>
+        <Link href="/course">
           <Icon name="book" size={15} />
-          {t('Related lesson')}
+          {t('Open My Path')}
         </Link>
         {material && (
           <a href={material} target="_blank" rel="noreferrer">
@@ -59,14 +65,8 @@ export function HomeworkCard({ homework }: { homework: Homework }) {
             {t('Learning material')}
           </a>
         )}
-        {isPracticeLink(homework.practice_path) && (
-          <Link
-            href={
-              homework.practice_path.startsWith('/summarize')
-                ? `${homework.practice_path}${homework.practice_path.includes('?') ? '&' : '?'}homework=${homework.id}`
-                : homework.practice_path
-            }
-          >
+        {practice && (
+          <Link href={nextHref}>
             <Icon name="play" size={15} />
             {t('Assigned practice')}
           </Link>
@@ -96,6 +96,17 @@ export function HomeworkCard({ homework }: { homework: Homework }) {
             {t('Revise submission')}
           </button>
         </>
+      )}
+      {submission && !editing && (
+        <div className="homework-follow-up">
+          <div>
+            <Icon name="sparkles" size={22} />
+            <span><strong>{t('Homework complete')}</strong><small>{t(practice ? 'Next, practise this skill.' : 'Next, continue your Path.')}</small></span>
+          </div>
+          <Link className="button secondary" href={nextHref}>
+            {t(practice ? 'Start recommended practice' : 'Go to My Path')}
+          </Link>
+        </div>
       )}
       {feedback && (
         <div className="feedback-card">

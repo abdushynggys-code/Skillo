@@ -52,7 +52,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                   : item.href === "/classroom"
                     ? (location.startsWith("/classroom") && !location.startsWith("/classroom/tools/")) || location.startsWith("/classes/")
                     : item.href === "/course"
-                      ? location.startsWith("/course") || location === "/placement"
+                      ? location.startsWith("/course") || location.startsWith("/materials") || location === "/placement"
                       : item.href === "/learn"
                         ? isPracticePath(location)
                         : location.startsWith(item.href);

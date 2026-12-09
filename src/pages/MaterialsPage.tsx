@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { courseLevels, levelNumber, moduleTopics } from "../lib/course/levels";
 import { useCourse } from "../lib/course/context";
 import { useI18n } from "../lib/i18n";
+import { LearningAreaTabs } from "../components/LearningAreaTabs";
 export function MaterialsPage() {
   const { state } = useCourse();
   const { t } = useI18n();
@@ -10,6 +11,7 @@ export function MaterialsPage() {
   const index = courseLevels.indexOf(level);
   return (
     <div className="stack">
+      <LearningAreaTabs group="path" active="materials" />
       <section className="card">
         <p className="eyebrow">{t("REAL-WORLD ENGLISH")}</p>
         <h1>{t("Explore a useful lesson")}</h1>

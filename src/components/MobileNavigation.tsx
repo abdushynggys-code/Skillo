@@ -31,7 +31,7 @@ export function MobileNavigation({ onMore, onNavigate, moreOpen }: {
       : { href: "/", label: "Home", icon: "home", active: location === "/" },
     tutor
       ? { href: "/tutor?view=students", label: "Students", icon: "chart", active: location === "/tutor" && tutorView === "students" }
-      : { href: "/course", label: "My course", icon: "target", active: location.startsWith("/course") || location === "/placement" },
+      : { href: "/course", label: "My Path", icon: "target", active: location.startsWith("/course") || location.startsWith("/materials") || location === "/placement" },
     third,
   ];
   const moreSelected = moreOpen || !items.some((item) => item.active);

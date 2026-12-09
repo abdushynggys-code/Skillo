@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { HomeworkCard } from '../components/HomeworkCard';
 import { BookHomework } from '../components/BookHomework';
 import { useLearning } from '../lib/learningContext';
+import { LearningAreaTabs } from '../components/LearningAreaTabs';
 
 export function HomeworkPage() {
   const { t } = useI18n();
@@ -25,6 +26,7 @@ export function HomeworkPage() {
           </span>
         }
       />
+      <LearningAreaTabs group="practice" active="homework" />
       <div style={{ maxWidth: 900 }}>
         <BookHomework />
         {!!data.homework.length && <h2 className="spaced">{t('Tutor assignments')}</h2>}
