@@ -18,7 +18,12 @@ import type { GeneratedPersonalization, StudentContext } from './personalizedPro
 const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
 const MODEL = 'gemini-3.5-flash-lite';
 
-const defaultOrigins = ['https://english-boost-delta.vercel.app', 'http://localhost:5173', 'http://127.0.0.1:5173'];
+const defaultOrigins = [
+  'https://skillo-learn.vercel.app',
+  'https://english-boost-delta.vercel.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
 const allowedOrigins = new Set((Deno.env.get('AI_ALLOWED_ORIGINS')?.split(',') ?? defaultOrigins).map((origin) => origin.trim()));
 
 type GeminiResponse = {
