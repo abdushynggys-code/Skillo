@@ -1,8 +1,14 @@
 # EnglishBoost subscription plan
 
-Last updated: 9 December 2026
+Last updated: 21 December 2026
 
 This is the living source of truth for EnglishBoost subscriptions. Update the feature status and decision log as the app changes. Do not connect payments or advertising until this plan is approved.
+
+## Current product direction
+
+The app is student-only for now. Tutor accounts, Classes, live classrooms, and the tutor homework scanner are unavailable. The earlier Free/Pro classroom rules below are deferred proposals, not current product behavior. No billing or advertising is connected.
+
+Students can scan their own homework or notes to create a private study guide with similar practice questions and vocabulary. The current safety limit is **10 photo batches per student per UTC day**, with up to six photos per batch. Every attempt counts, including unreadable photos. This limit is separate from the earlier 200-scan Free/Pro proposal, which remains undecided.
 
 ## Status labels
 
@@ -11,7 +17,7 @@ This is the living source of truth for EnglishBoost subscriptions. Update the fe
 - **Coming soon**: visible in the app as an upcoming feature.
 - **Decide later**: intentionally not final yet.
 
-## Locked product rules
+## Earlier product rules (deferred)
 
 1. Free and Pro accounts can create unlimited classes.
 2. Every class has a maximum of 30 students, regardless of plan.
@@ -26,22 +32,23 @@ This is the living source of truth for EnglishBoost subscriptions. Update the fe
 
 | Area | Free | Pro | Current status |
 | --- | --- | --- | --- |
-| Classes | Unlimited | Unlimited | **Planned:** no subscription system exists yet |
-| Students | Maximum 30 students in each class | Same as Free | **Planned:** database enforcement is still needed |
+| Classes | Unlimited | Unlimited | **Paused:** Classes are unavailable in the student-only app |
+| Students | Maximum 30 students in each class | Same as Free | **Paused:** class membership is unavailable |
 | Student course | Full core course, normal results and standard retries | Full core course plus guided AI retry | Standard course is **Built**; guided AI retry is **Planned** |
 | Student AI Help | 10 tutor-style questions per UTC day | Same while plans are undecided | **Built:** server-enforced daily allowance |
-| AI homework scanner | 200 scans per allowance period | Unlimited | Scanner is **Built**; metering is **Planned** |
-| AI course recalculation | Included after a successful scan | Included | **Built** |
-| Correct AI output | Tutor can edit generated assignments and lessons | Same as Free | **Built** |
-| Vocabulary from scans | Included | Included | **Built** |
-| Live lessons | Included | Included; future premium enhancements can be decided later | **Built** |
-| Tutor personal training | Visible as a Pro preview | Included when released | **Coming soon** |
+| Student self-scan | 10 photo batches per UTC day while plans are undecided | Same while plans are undecided | **Built:** private study guides and practice questions |
+| Tutor homework scanner | 200 scans per allowance period | Unlimited | **Paused:** earlier plan is undecided |
+| AI course recalculation | Included after a successful tutor scan | Included | **Paused** with the tutor scanner |
+| Correct AI output | Tutor can edit generated assignments and lessons | Same as Free | **Paused** with tutor tools |
+| Vocabulary from student scans | Included | Included | **Built:** useful words appear in each study guide |
+| Live lessons | Included | Included; future premium enhancements can be decided later | **Paused** |
+| Tutor personal training | Visible as a Pro preview | Included when released | **Paused** |
 | Advertising | Possible Free ads after approval | No ads | **Decide later:** no ad provider or placement is connected |
 | Billing | No payment required | Paid subscription | **Decide later:** no payment provider is connected |
 
 ## What counts as one AI scan
 
-The current scanner accepts a photo/camera batch of up to six images and can apply the result to learners. Before metering is implemented, choose one exact billing unit:
+The current student scanner accepts a photo/camera batch of up to six images. One submitted batch counts as one daily attempt. For any future Free/Pro tutor scanner, choose one exact billing unit:
 
 - One submitted photo batch.
 - One learner assignment generated from a batch.
@@ -121,11 +128,12 @@ The Coming soon card must not start a payment or claim that the training is alre
 
 | Work item | Status | Notes |
 | --- | --- | --- |
-| AI homework photo/camera scanner | Built | Accepts up to six images and creates learner work, vocabulary, and course updates |
-| Tutor assignment correction | Built | Tutor can correct assignment details and the generated lesson |
+| Student homework self-scan | Built | Up to six images per batch; creates a private study guide, practice questions, and vocabulary; 10 attempts per UTC day |
+| Tutor homework photo/camera scanner | Paused | Earlier tutor flow is unavailable in the student-only app |
+| Tutor assignment correction | Paused | Tutor tools are unavailable |
 | Standard course retry | Built | Available after an incorrect course result |
-| Personal Tutor Training card | Coming soon | Visible, not yet available |
-| Universal 30-student class cap | Planned | Needs server-side enforcement |
+| Personal Tutor Training card | Paused | Tutor tools are unavailable |
+| Universal 30-student class cap | Paused | Classes are unavailable |
 | Free/Pro account entitlements | Planned | No subscription tables or access checks exist yet |
 | AI scan counting | Planned | Counting unit and reset period must be finalized first |
 | Pro guided AI retry | Planned | Hints, tips, explanation, and reshaped retry questions |
@@ -141,3 +149,4 @@ The Coming soon card must not start a payment or claim that the training is alre
 - **31 October 2026:** Added a planned Pro guided-AI retry for independent students.
 - **31 October 2026:** Deferred ads and payment integration until the plan and paid features are approved.
 - **9 December 2026:** Added student AI Help with 10 questions per student per UTC day. This is an initial safety and cost limit, not a final Free/Pro entitlement.
+- **21 December 2026:** Switched the active app to student-only and paused tutor, class, live classroom, and tutor scanner features. Added student self-scan with 10 photo-batch attempts per UTC day; Free/Pro scan entitlements remain undecided.
