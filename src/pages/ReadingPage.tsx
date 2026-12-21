@@ -45,7 +45,7 @@ export function ReadingPage() {
       </div>
       {!data.passages.length && (
         <Card title={t('Your reading shelf is growing')}>
-          <p>{t('Your tutor can add passages from their workspace.')}</p>
+          <p>{t('Explore another activity while new reading passages are prepared.')}</p>
         </Card>
       )}
     </>

@@ -20,6 +20,7 @@ export function emptyWorkspace(): Workspace {
     passages: [...accessPassages, starterReading, ...passages],
     writing: [...accessWriting, ...writingAssignments],
     lessonProgress: [],
+    subjectProgress: [],
     attempts: [],
     wordProgress: [],
     drafts: [],

@@ -18,7 +18,7 @@ export function SandboxPage() {
     if (loading || !state.developer || started.current) return;
     started.current = true;
     sessionStorage.setItem("englishboost-lab-mode", new URLSearchParams(search).get("mode") === "experimental" ? "experimental" : "demo");
-    void exploreDemo(new URLSearchParams(search).get("role") === "tutor" ? "tutor" : "student").catch(() => setNotice("Developer access required"));
+    void exploreDemo("student").catch(() => setNotice("Developer access required"));
   }, [loading, state.developer, exploreDemo, setNotice]);
   useEffect(() => {
     if (!preview || workspaceLoading) return;
@@ -55,7 +55,7 @@ export function SandboxPage() {
       const legend = params.get("legend") === "1";
       configureSandbox({ xp: number("xp", 20000, 1000000), coins: number("coins", 5000, 100000), equipped: legend ? "unknown" : "seed" }, legend);
       const destination = params.get("screen");
-      navigate(["/course", "/shop", "/classroom", "/tutor", "/settings"].includes(destination ?? "") ? destination! : "/course", { replace: true });
+      navigate(["/course", "/shop", "/help", "/settings"].includes(destination ?? "") ? destination! : "/course", { replace: true });
     }, 0);
     return () => clearTimeout(timer);
   }, [preview, workspaceLoading]);

@@ -73,10 +73,3 @@ input::placeholder, textarea::placeholder { color: #6f7b8f; }
 input:focus, textarea:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #315bd614; }
 :focus-visible { outline: 3px solid #6a8be8; outline-offset: 4px; }
 .main-content:focus { outline: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .calm-home, .practice-hub-grid, .page-heading { animation: page-arrive 220ms ease-out; }
-  @keyframes page-arrive {
-    from { opacity: 0; transform: translate3d(0, 6px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-}

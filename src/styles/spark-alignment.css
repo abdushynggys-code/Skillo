@@ -23,11 +23,8 @@
 .profile-summary { min-width: 0; max-width: 160px; }
 .profile-summary strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand-icon { flex-shrink: 0; width: 40px; height: 40px; }
-@media (prefers-reduced-motion: no-preference) {
-  .topbar .streaker-comet .streaker-core,
-  .topbar .streaker-bloom .streaker-core { animation-name: header-spark-float; }
-  @keyframes header-spark-float { 50% { transform: translateY(-2px) rotate(5deg); } }
-}
+.topbar .streaker-core,
+.topbar .streaker-ring { animation: none; }
 @media (max-width: 760px) {
   .simple-topbar { gap: 8px; }
   .topbar-right { gap: 8px; }

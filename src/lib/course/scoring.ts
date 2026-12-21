@@ -1,9 +1,7 @@
 import type { CourseQuestion } from "./types";
-export const normalizeAnswer = (value: string) =>
-  value
-    .trim()
-    .toLowerCase()
-    .replace(/[.!?]$/, "");
+import { normalizeAnswer } from "../quiz";
+// One normaliser for every grader: curly apostrophes, extra spaces and final punctuation are ignored.
+export { normalizeAnswer };
 export function gradeCourseAnswer(question: CourseQuestion, response: string, assisted: boolean, graded: boolean) {
   const matched = normalizeAnswer(response) === normalizeAnswer(question.answer);
   return {

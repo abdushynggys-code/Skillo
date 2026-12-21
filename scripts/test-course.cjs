@@ -34,6 +34,14 @@ assert.equal(workshopTitles.size,16); assert.equal(workshopPrompts.size,32); ass
 assert.equal(getWorkshop('A1',1),undefined); assert.equal(getWorkshop('B1',5),undefined);
 const duplicates=[{prompt:'Kai: Who called?'},{prompt:'Leo: Who called?'},{prompt:'What went wrong?'}];
 assert.deepEqual(variedPractice(duplicates),[duplicates[0],duplicates[2],duplicates[1]]);
+for (const level of courseLevels) {
+ for (const unit of buildCourseUnits(level,'everyday','repeat-check')) {
+  for (const lesson of unit.lessons) {
+   const prompts=lesson.questions.filter(q=>q.type!=='order').map(q=>`${q.skill}:${q.prompt}`);
+   assert.equal(new Set(prompts).size,prompts.length,`${lesson.id} repeats a prompt`);
+  }
+ }
+}
 const oldUnit={...buildCourseUnits('B1','travel')[0],lessons:[]};
 const oldItem=oldUnit.id+'-r0';
 assert.equal(dueQuestions([oldUnit],[{item_id:oldItem,lapses:0,due_at:'2000-01-01'}])[0].id,oldItem);

@@ -39,7 +39,7 @@ export function WritingPage() {
         </>
       ) : (
         <Card title={t('A fresh page is coming')}>
-          <p>{t('Your tutor can create a writing assignment for you.')}</p>
+          <p>{t('Explore another activity while new writing prompts are prepared.')}</p>
         </Card>
       )}
     </>

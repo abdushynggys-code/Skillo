@@ -1,23 +1,31 @@
 import { assertLiveMutation } from './sandbox';
-import type { AccountIntent } from './accountIntent';
 import { supabase } from './supabase';
+import { siteOrigin } from './siteUrl';
+import type { Language } from './preferences';
+import { clearGoogleSignup, rememberGoogleSignup } from './signupLanguage';
 
-export function signInWithGoogle() {
+export function signInWithGoogle(language: Language) {
+  rememberGoogleSignup(language);
   return supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: `${window.location.origin}/sign-in` },
+    options: { redirectTo: `${siteOrigin()}/sign-in` },
   });
 }
 
 export function signInWithEmail(email: string, password: string) {
+  clearGoogleSignup();
   return supabase.auth.signInWithPassword({ email, password });
 }
 
-export function signUpWithEmail(email: string, password: string, role: AccountIntent) {
+export function signUpWithEmail(email: string, password: string, language: Language) {
+  clearGoogleSignup();
   return supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${window.location.origin}/sign-in`, data: { requested_role: role } },
+    options: {
+      emailRedirectTo: `${siteOrigin()}/sign-in`,
+      data: { signup_language: language },
+    },
   });
 }
 

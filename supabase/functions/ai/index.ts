@@ -10,8 +10,10 @@ import { buildCoursePrompt } from './coursePrompt.ts';
 import { verifiedUser } from './verifiedUser.ts';
 import { speakingTurn, speakingVoice } from './speaking.ts';
 import { handleDailyChallenge } from './dailyChallenge.ts';
-import { consumeAiRequest, readJsonObject } from './requestSecurity.ts';
+import { consumeAiRequest, LARGE_BODY_BYTES, readJsonObject, SMALL_BODY_BYTES } from './requestSecurity.ts';
+import { callGemini, firstText } from './gemini.ts';
 import { handleStudentHelp, handleStudentHelpStatus } from './studentHelp.ts';
+import { handleStudentScan, handleStudentScanStatus } from './studentScan.ts';
 import type { AssessmentKind, CourseImage, GeneratedCourse } from './coursePrompt.ts';
 import { buildPersonalizationPrompt } from './personalizedPrompt.ts';
 import type { GeneratedPersonalization, StudentContext } from './personalizedPrompt.ts';
@@ -26,14 +28,6 @@ const defaultOrigins = [
   'http://127.0.0.1:5173',
 ];
 const allowedOrigins = new Set((Deno.env.get('AI_ALLOWED_ORIGINS')?.split(',') ?? defaultOrigins).map((origin) => origin.trim()));
-
-type GeminiResponse = {
-  candidates?: Array<{
-    content?: {
-      parts?: Array<{ text?: unknown }>;
-    };
-  }>;
-};
 
 type Json = (body: object, status?: number) => Response;
 
@@ -56,7 +50,7 @@ function jsonForRequest(request: Request): Json {
   const origin = request.headers.get('origin');
   const cors = {
     ...(origin && allowedOrigins.has(origin) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {}),
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-ai-mode',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Max-Age': '86400',
   };
@@ -90,6 +84,24 @@ async function hasTutorAccess(req: Request) {
   if (!response.ok) return false;
   const profiles = (await response.json()) as Array<{ role?: unknown; approved?: unknown }>;
   return profiles[0]?.role === 'tutor' && profiles[0]?.approved === true;
+}
+
+async function hasStudentAccess(req: Request, userId: string) {
+  const authorization = req.headers.get('authorization') ?? '';
+  const supabaseUrl = Deno.env.get('SUPABASE_URL');
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!authorization || !supabaseUrl || !anonKey) return false;
+  try {
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=role,approved`,
+      { headers: { authorization, apikey: anonKey }, signal: AbortSignal.timeout(8000) },
+    );
+    if (!response.ok) return false;
+    const profiles = (await response.json()) as Array<{ role?: unknown; approved?: unknown }>;
+    return profiles[0]?.role === 'student' && profiles[0]?.approved === true;
+  } catch {
+    return false;
+  }
 }
 
 function validImage(value: unknown): value is CourseImage {
@@ -148,24 +160,15 @@ async function generateCourse(body: CourseRequest, json: Json) {
     parts.push({ text: `IMAGE ROLE: ${image.role.toUpperCase()}` });
     parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
   }
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(45_000),
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: { temperature: 0.15, maxOutputTokens: 16_000, responseMimeType: 'application/json' },
-      }),
-    },
-  );
-  const data = (await response.json()) as GeminiResponse;
-  if (!response.ok) {
-    console.error('Gemini course request failed', response.status, data);
+  const result = await callGemini(GEMINI_API_KEY!, MODEL, {
+    contents: [{ parts }],
+    generationConfig: { temperature: 0.15, maxOutputTokens: 16_000, responseMimeType: 'application/json' },
+  }, 45_000);
+  if (!result.ok) {
+    console.error('Gemini course request failed', result.status, result.data);
     return json({ error: 'AI could not read these images. Try clearer, smaller photos.' }, 502);
   }
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const text = firstText(result.data);
   const course = typeof text === 'string' ? parseCourse(text, questionCount) : null;
   if (!course) return json({ error: 'AI returned an incomplete course. Try clearer images.' }, 502);
   return course.accepted ? json({ course }) : json({ rejected: true, reason: course.reason });
@@ -227,15 +230,12 @@ async function generatePersonalization(body: PersonalizationRequest, json: Json)
   if (images.length > 6 || totalBytes > 15_000_000) return json({ error: 'Use at most 6 compressed images under 15 MB total.' }, 400);
   const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [{ text: buildPersonalizationPrompt(student) }];
   for (const image of images) parts.push({ text: 'IMAGE ROLE: MATERIAL' }, { inlineData: { mimeType: image.mimeType, data: image.data } });
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(45_000),
-    body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1, maxOutputTokens: 16_000, responseMimeType: 'application/json' } }),
-  });
-  const data = (await response.json()) as GeminiResponse;
-  if (!response.ok) return json({ error: 'AI could not read these photos. Try clearer, smaller images.' }, 502);
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const result = await callGemini(GEMINI_API_KEY!, MODEL, {
+    contents: [{ parts }],
+    generationConfig: { temperature: 0.1, maxOutputTokens: 16_000, responseMimeType: 'application/json' },
+  }, 45_000);
+  if (!result.ok) return json({ error: 'AI could not read these photos. Try clearer, smaller images.' }, 502);
+  const text = firstText(result.data);
   const personalization = typeof text === 'string' ? parsePersonalization(text, student.currentLevel) : null;
   if (!personalization) return json({ error: 'AI returned an incomplete learning plan. Try clearer photos.' }, 502);
   return personalization.accepted ? json({ personalization }) : json({ rejected: true, reason: personalization.reason });
@@ -254,18 +254,47 @@ Deno.serve(async (req) => {
 
     const userId = await verifiedUser(req);
     if (!userId) return json({ error: 'Sign in to continue.' }, 401);
+
+    // A large student photo request needs an authenticated, approved learner and the dedicated scan header.
+    const studentScanHeader = req.headers.get('x-ai-mode') === 'student_scan';
+    if (studentScanHeader && !await hasStudentAccess(req, userId)) {
+      return json({ error: 'Approved student access is required.' }, 403);
+    }
+    const declaredLength = Number(req.headers.get('content-length') ?? 0);
+    const bodyLimit = studentScanHeader || (declaredLength > SMALL_BODY_BYTES && await hasTutorAccess(req))
+      ? LARGE_BODY_BYTES : SMALL_BODY_BYTES;
+    let body: Record<string, unknown> | null;
+    try {
+      body = await readJsonObject(req, bodyLimit);
+    } catch (error) {
+      if (error instanceof SyntaxError) return json({ error: 'Send valid JSON.' }, 400);
+      throw error;
+    }
+    if (!body) return json({ error: 'Expected a JSON object.' }, 400);
+    if (studentScanHeader && body.mode !== 'student_scan') {
+      return json({ error: 'The scan header can only be used for a student scan.' }, 400);
+    }
+    if (body.mode === 'student_scan' && !studentScanHeader) {
+      return json({ error: 'The student scan header is required.' }, 400);
+    }
+    // Checking remaining Help credits does not call Gemini, so it does not use up the AI rate limit.
+    if (body.mode === 'student_help_status') return await handleStudentHelpStatus(req, json);
+    if (body.mode === 'student_scan_status') return await handleStudentScanStatus(req, json);
+
     const rateLimit = await consumeAiRequest(req);
     if (rateLimit === 'limited') return json({ error: 'Too many AI requests. Wait a minute and try again.' }, 429);
     if (rateLimit === 'unavailable') return json({ error: 'AI safety check is temporarily unavailable. Try again shortly.' }, 503);
-
-    const body = await readJsonObject(req);
-    if (!body) return json({ error: 'Expected a JSON object.' }, 400);
-    if (body.mode === 'student_help_status') return await handleStudentHelpStatus(req, json);
     if (body.mode === 'student_help') {
       return await handleStudentHelp(req, body, GEMINI_API_KEY, MODEL, json);
     }
+    if (body.mode === 'student_scan') {
+      return await handleStudentScan(req, body, GEMINI_API_KEY, MODEL, json);
+    }
     if (body.mode === 'speaking_turn' || body.mode === 'speaking_voice' || body.mode === 'daily_challenge') {
-      if (body.mode === 'daily_challenge') return json(await handleDailyChallenge(userId));
+      if (body.mode === 'daily_challenge') {
+        const daily = await handleDailyChallenge(userId);
+        return daily.forbidden ? json({ ready: false, error: 'Account approval required.' }, 403) : json(daily);
+      }
       return body.mode === 'speaking_turn'
         ? await speakingTurn(body, GEMINI_API_KEY, MODEL, json)
         : await speakingVoice(body, GEMINI_API_KEY, json);
@@ -288,34 +317,28 @@ Deno.serve(async (req) => {
       return json({ error: 'Запрос слишком длинный. Сделай его короче.' }, 400);
     }
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: system ? { parts: [{ text: system }] } : undefined,
-          contents: [{ parts: [{ text: prompt }] }],
-        }),
-      },
-    );
-
-    const data = (await response.json()) as GeminiResponse;
-    if (!response.ok) {
-      console.error('Gemini request failed', response.status, data);
+    const result = await callGemini(GEMINI_API_KEY, MODEL, {
+      systemInstruction: system ? { parts: [{ text: system }] } : undefined,
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { maxOutputTokens: 4_000 },
+    }, 40_000);
+    if (!result.ok) {
+      console.error('Gemini request failed', result.status, result.data);
       return json({ error: 'AI сейчас не ответил. Попробуй ещё раз чуть позже.' }, 502);
     }
 
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const text = firstText(result.data);
     if (typeof text !== 'string' || !text.trim()) {
-      console.error('Gemini returned an empty response', data);
+      console.error('Gemini returned an empty response', result.data);
       return json({ error: 'AI вернул пустой ответ. Попробуй переформулировать запрос.' }, 502);
     }
 
     return json({ text });
   } catch (error) {
     if (error instanceof RangeError) return json({ error: 'Request body is too large.' }, 413);
-    if (error instanceof SyntaxError) return json({ error: 'Send valid JSON.' }, 400);
+    if (error instanceof DOMException && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
+      return json({ error: 'AI took too long to answer. Try again.' }, 504);
+    }
     console.error('AI function failed', error);
     return json({ error: 'Не получилось обратиться к AI. Попробуй ещё раз.' }, 500);
   }

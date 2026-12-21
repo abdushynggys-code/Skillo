@@ -114,6 +114,7 @@ export function CourseLessonRunner({ lesson, onRetry }: { lesson: CourseLesson; 
         <CourseQuestionCard
           key={question.id}
           question={question}
+          assessment={lesson.difficulty === "assessment" || lesson.kind === "checkpoint"}
           onAnswer={(response, assisted) => {
             const grade = gradeCourseAnswer(question, response, assisted, lesson.kind === "checkpoint" || lesson.kind === "review");
             setAnswers([...answers, { id: question.id, ...grade }]);

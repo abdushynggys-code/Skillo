@@ -63,7 +63,7 @@ export function ReadingActivityPage({ params }: { params: { id: string } }) {
                 ) : (
                   <>
                     “{selected}
-                    {t('” isn’t in your collection yet. Ask your tutor to add it.')}
+                    {t('” isn’t in your collection yet.')}
                   </>
                 )}
               </p>

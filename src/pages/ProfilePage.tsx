@@ -31,7 +31,7 @@ export function ProfilePage() {
           />
           <div className="profile-card">
             <span className="status-badge blue">
-              {profile?.role === 'tutor' ? t('Tutor account') : t('Student account')}
+              {t('Student account')}
             </span>
             <p className="profile-detail">{profile?.goal ?? 'Improve school grades'}</p>
             <Link className="text-link" href="/settings">

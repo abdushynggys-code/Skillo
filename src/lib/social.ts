@@ -3,7 +3,12 @@ import { supabase } from './supabase';
 export type SocialState = 'friend' | 'incoming' | 'outgoing' | 'blocked';
 export type FriendAction = 'request' | 'accept' | 'remove' | 'block' | 'unblock';
 export type Handle = { id: string; handle: string };
-export type Contact = Handle & { state: SocialState };
+export type Contact = Handle & {
+  state: SocialState;
+  xp?: number | null;
+  lessons_completed?: number | null;
+  last_active?: string | null;
+};
 export type DirectoryProfile = { handle: string; discoverable: boolean };
 export type FriendList = { profile: DirectoryProfile | null; people: Contact[] };
 export type DailyQuestion = {

@@ -1,5 +1,8 @@
 import type { PhraseMap } from '../lib/i18n';
 export const learningPhrases: PhraseMap = {
+  'Your written response is excluded from the automatic score.': ['Deine schriftliche Antwort zählt nicht zur automatischen Bewertung.', 'Твой письменный ответ не входит в автоматическую оценку.'],
+  'Listen to the question': ['Frage anhören', 'Прослушать вопрос'],
+  'Spoken question': ['Gesprochene Frage', 'Озвученный вопрос'],
   'Choose one small challenge.': ['Wähle eine kleine Herausforderung.', 'Выбери небольшое задание.'],
   'Start with something familiar. Build from there.': ['Beginne mit etwas Vertrautem. Darauf kannst du aufbauen.', 'Начни со знакомого и двигайся дальше.'],
   'Say what matters. Keep your meaning.': ['Sag, was wichtig ist. Behalte den Sinn.', 'Выдели главное и сохрани смысл.'],

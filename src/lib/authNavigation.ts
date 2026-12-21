@@ -1,4 +1,4 @@
-const appRoutes = new Set(['/', '/course', '/placement', '/profile', '/settings', '/learn', '/book', '/classroom', '/classes', '/lessons', '/practice', '/vocabulary', '/reading', '/writing', '/speaking', '/social', '/homework', '/progress', '/resources', '/tutor', '/shop', '/developer', '/materials']);
+const appRoutes = new Set(['/', '/course', '/scan', '/placement', '/profile', '/settings', '/learn', '/book', '/help', '/lessons', '/practice', '/vocabulary', '/reading', '/writing', '/speaking', '/social', '/progress', '/resources', '/shop', '/developer', '/materials', '/homework']);
 const destinationKey = 'englishboost-sign-in-next';
 
 export function safeAppDestination(value: string | null | undefined) {

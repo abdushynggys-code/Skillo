@@ -6,7 +6,7 @@
 .next-lesson-copy > p:not(.next-lesson-label) { font-size:13px; color:#708368; }
 .next-lesson-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:23px; }
 .next-lesson-actions > span { display:flex; align-items:center; gap:6px; color:#76856e; font-size:11px; }
-.next-lesson-button { min-height:47px; padding:13px 20px; border-radius:11px; border-bottom:3px solid #2246b1; box-shadow:0 3px 0 #cfdac6; }
+.next-lesson-button { min-height:47px; padding:13px 20px; border-radius:11px; border-bottom:3px solid color-mix(in srgb,var(--blue) 72%,#000); box-shadow:0 3px 0 #cfdac6; }
 .next-daily-goal { border-left:1px solid #d3dfcc; padding-left:28px; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; }
 .next-goal-icon { display:grid; place-items:center; width:45px; height:45px; border-radius:13px; background:#e0ecd5; color:#5c8649; }
 .next-daily-goal strong { color:#35532d; font-size:29px; letter-spacing:-1px; line-height:1.2; font-variant-numeric:tabular-nums; }
@@ -50,15 +50,13 @@
  .welcome-primary:active, .next-lesson-button:active { transform:translateY(3px); box-shadow:none; }
  .welcome-primary svg, .next-lesson-button svg { transition:transform 150ms; }
  .welcome-primary:hover svg, .next-lesson-button:hover svg { transform:translateX(3px); }
- .first-win-feedback, .course-feedback { animation:feedback-in 180ms ease-out; }
+ .first-win-feedback { animation:feedback-in 180ms ease-out; }
  .result-passed .course-result-symbol { animation:result-stamp 320ms cubic-bezier(.2,.8,.3,1); }
  .result-xp-reward { animation:reward-in 250ms ease-out; }
- .lesson-next .course-node { animation:next-ready 400ms ease-out; }
  .next-goal-pips .filled { transition:background 180ms ease; }
  @keyframes feedback-in { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
  @keyframes result-stamp { 0%{opacity:0;transform:scale(.7) rotate(-12deg)} 65%{transform:scale(1.08) rotate(3deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
  @keyframes reward-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
- @keyframes next-ready { from{transform:scale(.92)} to{transform:scale(1)} }
 }
 @media(max-width:760px) {
  .next-lesson-card, .next-lesson-card.at-home { grid-template-columns:minmax(0,1fr); padding:25px 23px; gap:25px; }

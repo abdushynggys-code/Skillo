@@ -16,7 +16,7 @@ export function NextLessonCard({ home = false }: { home?: boolean }) {
   const href = step?.href ?? (!state.placement ? '/placement' : hasReviews ? '/course/review' : '/course/challenge');
   return <section className={`next-lesson-card ${home ? 'at-home' : ''} ${!state.placement ? 'is-starting' : ''}`} aria-labelledby="next-lesson-title">
     <div className="next-lesson-copy">
-      <p className="next-lesson-label"><span className="next-status-dot" />{t('NEXT UP')}</p>
+      <p className="next-lesson-label"><span className="next-status-dot" />{t('English path')}</p>
       <h2 id="next-lesson-title">{t(step ? step.lesson.title : state.placement ? hasReviews?'Remember and review':'Beyond the path' : 'Find your starting point')}</h2>
       <p>{step ? `${t('Level')} ${levelNumber(step.level)} · ${t('Module')} ${(step.unitNumber-1)%4+1} · ${t(step.unit)} · ${t('Lesson')} ${step.lessonNumber}`
         : t(state.placement ? hasReviews?'Revisit the words and patterns that are ready today.':'Your course is complete. Keep growing with a fresh advanced challenge.' : 'A quick level check. Then a plan that fits.')}</p>

@@ -1,20 +1,11 @@
-import { AccountRolePicker } from './AccountRolePicker';
-import { rememberAccountIntent } from '../lib/accountIntent';
-import type { AccountIntent } from '../lib/accountIntent';
 import { useI18n } from '../lib/i18n';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { signInWithEmail, signInWithGoogle, signUpWithEmail } from '../lib/auth';
 import { SupabaseSetupMessage } from './SupabaseSetupMessage';
 
 export function Auth() {
-  const { t } = useI18n();
-  const [role, setRole] = useState<AccountIntent | null>(null);
-  const step = useRef<HTMLDivElement>(null);
-  const moved = useRef(false);
-  useEffect(() => {
-    if (moved.current) step.current?.querySelector<HTMLElement>('h1')?.focus();
-  }, [role]);
+  const { t, preferences } = useI18n();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -26,12 +17,12 @@ export function Auth() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!role) return;
-    rememberAccountIntent(role);
     setBusy(true);
     setMessage('');
     try {
-      const fn = mode === 'signup' ? signUpWithEmail(email, password, role) : signInWithEmail(email, password);
+      const fn = mode === 'signup'
+        ? signUpWithEmail(email, password, preferences.language)
+        : signInWithEmail(email, password);
       const { error } = await fn;
       if (error) setMessage(error.message);
       else if (mode === 'signup') setMessage(t('Your account is ready. Check your inbox to confirm your email.'));
@@ -43,12 +34,10 @@ export function Auth() {
   }
 
   async function handleGoogleSignIn() {
-    if (!role) return;
-    rememberAccountIntent(role);
     setGoogleBusy(true);
     setMessage('');
     try {
-      const { error } = await signInWithGoogle();
+      const { error } = await signInWithGoogle(preferences.language);
       if (error) {
         setMessage(error.message);
         setGoogleBusy(false);
@@ -60,20 +49,14 @@ export function Auth() {
   }
 
   return (
-    <div ref={step}>
-    {!role ? <AccountRolePicker onChange={value => { moved.current = true; setRole(value); }} /> : (
     <section className="card">
-      <div className="auth-role-summary"><strong>{t(role === 'student' ? 'Student' : 'Teacher')}</strong>
-        <button type="button" className="ghost" disabled={busy || googleBusy}
-          onClick={() => { setRole(null); setPassword(''); setMessage(''); }}>{t('Change role')}</button>
-      </div>
       <h1 tabIndex={-1}>{t(mode === 'signin' ? 'Sign in to keep learning' : 'Create your account')}</h1>
       <p className="auth-subtitle">
         {mode === 'signin'
           ? t('Sign in and pick up where you left off.')
-          : t(role === 'tutor' ? 'Create your account to get started. Tutor access requires approval.' : 'Create an account and start learning at your own pace.')}
+          : t('Create an account and start learning at your own pace.')}
       </p>
-      <button type="button" className="google-sign-in" onClick={handleGoogleSignIn} disabled={!role || busy || googleBusy}>
+      <button type="button" className="google-sign-in" onClick={handleGoogleSignIn} disabled={busy || googleBusy}>
         <span className="google-letter" aria-hidden="true">
           {t('G')}
         </span>
@@ -100,7 +83,7 @@ export function Auth() {
           minLength={6}
           required
         />
-        <button type="submit" disabled={!role || busy || googleBusy}>
+        <button type="submit" disabled={busy || googleBusy}>
           {busy ? t('Just a moment…') : mode === 'signin' ? t('Sign in') : t('Create account')}
         </button>
       </form>
@@ -116,7 +99,6 @@ export function Auth() {
       >
         {mode === 'signin' ? t('New here? Create an account') : t('Already have an account? Sign in')}
       </button>
-    </section>)}
-    </div>
+    </section>
   );
 }

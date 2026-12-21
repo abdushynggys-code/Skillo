@@ -6,6 +6,8 @@ export type StudySettings = { daily_minutes: 5 | 10 | 15; interest: CourseIntere
 export type CourseQuestion = {
   target_word?: string;
   quick?: boolean;
+  /** More than one word fits the gap, so it must stay multiple choice. */
+  open_ended?: boolean;
   type?: "choice" | "blank" | "order";
   id: string;
   skill: CourseSkill;

@@ -106,7 +106,7 @@ export function QuestionCard({
                   : preferences.language === 'kk' ? question.explanation_kk : '') || t(question.explanation)}
             </p>
             {question.selfReview && (
-              <small>{t('Written answers are saved for tutor review and excluded from the automatic score.')}</small>
+              <small>{t('Your written response is excluded from the automatic score.')}</small>
             )}
           </div>
         </div>

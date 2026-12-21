@@ -11,7 +11,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState(() => readPreferences() ?? defaultPreferences);
   const [onboarded, setOnboarded] = useState(() => !!readPreferences());
   const [catalogVersion, setCatalogVersion] = useState(0);
-  const synced = useRef('');
+  const languageReady = useRef(false);
   useClickSound(preferences.sound_effects);
   useEffect(() => {
     let active = true;
@@ -41,28 +41,34 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [session, profile, demo, preview, setProfile, setNotice],
   );
 
+  const { id, language, learning_track, learning_level, sound_effects } = profile ?? {};
   useEffect(() => {
-    if (!profile) {
-      synced.current = '';
-      return;
-    }
-    if (profile.id === synced.current || demo) return;
-    synced.current = profile.id;
-    if (profile.language) {
-      const value: Preferences = {
-        language: profile.language,
-        learning_track: profile.learning_track ?? 'access2',
-        learning_level: profile.learning_level ?? 'A2',
-        sound_effects: profile.sound_effects ?? false,
-      };
-      setPreferences(value);
-      setOnboarded(true);
-      cachePreferences(value);
-    } else if (readPreferences()) void save(readPreferences()!);
-    else setOnboarded(false);
-  }, [profile, demo, save]);
+    if (demo || !id || id !== session?.user.id) return;
+    const value: Preferences = {
+      language: language ?? defaultPreferences.language,
+      learning_track: learning_track ?? defaultPreferences.learning_track,
+      learning_level: learning_level ?? defaultPreferences.learning_level,
+      sound_effects: sound_effects ?? defaultPreferences.sound_effects,
+    };
+    setPreferences(value);
+    setOnboarded(!!language);
+    cachePreferences(value);
+  }, [demo, session?.user.id, id, language, learning_track, learning_level, sound_effects]);
   useEffect(() => {
     document.documentElement.lang = preferences.language;
+    if (!languageReady.current) {
+      languageReady.current = true;
+      return;
+    }
+    const root = document.documentElement;
+    root.classList.remove('language-changing');
+    void root.offsetWidth;
+    root.classList.add('language-changing');
+    const timer = window.setTimeout(() => root.classList.remove('language-changing'), 700);
+    return () => {
+      window.clearTimeout(timer);
+      root.classList.remove('language-changing');
+    };
   }, [preferences.language]);
   const t = useCallback(
     (text: string, values?: Record<string, string | number>) => translate(preferences.language, text, values),

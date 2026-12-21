@@ -19,6 +19,14 @@ export function useLearningActions() {
     }
   }
   return {
+    async completeSubject(row: Workspace['subjectProgress'][number]) {
+      return save('subject_progress', row, (current) => ({
+        ...current,
+        subjectProgress: [row, ...current.subjectProgress.filter(
+          (item) => item.subject !== row.subject || item.lesson_id !== row.lesson_id,
+        )],
+      }), 'user_id,subject,lesson_id');
+    },
     async lesson(lessonId: string, status: LessonProgress['status']) {
       const row: LessonProgress = { lesson_id: lessonId, status, updated_at: new Date().toISOString() };
       return save(
@@ -56,9 +64,12 @@ export function useLearningActions() {
       );
     },
     async draft(draft: Draft) {
+      // Never send the id: the row is matched on (user_id, assignment_id), and overwriting the id
+      // would disconnect tutor feedback that points at the existing submission.
+      const { id: _localId, ...row } = draft;
       return save(
         'writing_submissions',
-        draft,
+        row,
         (current) => ({
           ...current,
           drafts: [...current.drafts.filter((d) => d.assignment_id !== draft.assignment_id), draft],

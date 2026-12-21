@@ -14,16 +14,12 @@ import { CourseSkills } from "../components/course/CourseSkills";
 import { PageLoading } from "../components/PageLoading";
 import { PageHeading } from "../components/PageHeading";
 import { Icon } from "../components/Icon";
-import { useLearning } from "../lib/learningContext";
-import { TutorCourseWorkspace } from "../components/TutorCourseWorkspace";
 import { LearningAreaTabs } from "../components/LearningAreaTabs";
 
 export function CoursePage() {
   const { state, loading, error, refresh } = useCourse();
   const { t } = useI18n();
   const { state: platform } = usePlatform();
-  const { profile } = useLearning();
-  if (profile?.role === "tutor") return <TutorCourseWorkspace />;
   if (loading) return <PageLoading />;
   if (error)
     return (
@@ -41,8 +37,8 @@ export function CoursePage() {
   const target = placement.settings.daily_minutes / 5;
   return (
     <div className="course-page">
+      <LearningAreaTabs group="path" active="path" />
       <PageHeading
-        eyebrow="YOUR SKILLO PATH"
         title={t("My Path")}
         description={t("One small lesson. One step forward.")}
         action={
@@ -51,7 +47,6 @@ export function CoursePage() {
           </Link>
         }
       />
-      <LearningAreaTabs group="path" active="path" />
       <div className="course-stat-strip">
         <div>
           <Icon name="sparkles" />
@@ -77,7 +72,7 @@ export function CoursePage() {
         <section className="card personalized-path-note">
           <Icon name="sparkles" />
           <div>
-            <strong>{t("Your tutor personalized this path")}</strong>
+            <strong>{t("Your personal learning path")}</strong>
             <p>{placement.personalization.summary}</p>
             <div>{placement.personalization.focus_modules.map((module) => <span key={module}>{module}</span>)}</div>
           </div>

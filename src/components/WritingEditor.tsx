@@ -48,7 +48,7 @@ export function WritingEditor({ assignment }: { assignment: WritingAssignment })
               {body !== saved?.body && body
                 ? t('Unsaved changes')
                 : saved?.submitted
-                  ? t('Submitted for tutor review')
+                  ? t('Writing completed')
                   : saved
                     ? t('Draft saved')
                     : t('A fresh page')}
@@ -72,7 +72,7 @@ export function WritingEditor({ assignment }: { assignment: WritingAssignment })
               </button>
               <button disabled={busy || count < assignment.min_words} onClick={() => void save(true)}>
                 <Icon name="send" size={15} />
-                {t('Submit to tutor')}
+                {t('Finish writing')}
               </button>
             </div>
           </div>
@@ -119,25 +119,17 @@ export function WritingEditor({ assignment }: { assignment: WritingAssignment })
             ))}
           </ul>
           <p className="muted spaced" style={{ fontSize: 10 }}>
-            {t('These are simple writing reminders, not automatic corrections. Your tutor provides detailed feedback.')}
+            {t('These reminders help you review your draft. They do not check every mistake.')}
           </p>
         </Card>
-        <Card title={t('From your tutor')}>
-          {feedback ? (
+        {feedback && <Card title={t('Feedback on an earlier draft')}>
             <div className="feedback-card">
               <strong>
                 {feedback.score}% · {reviewIsCurrent ? t('Reviewed') : t('Feedback on your previous version')}
               </strong>
               <p>{feedback.comment}</p>
             </div>
-          ) : (
-            <p>
-              {saved?.submitted
-                ? t('Your work is ready for your tutor. Their feedback will appear here after review.')
-                : t('Submit your writing to start a conversation with your tutor.')}
-            </p>
-          )}
-        </Card>
+        </Card>}
       </div>
     </div>
   );

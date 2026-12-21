@@ -1,5 +1,6 @@
 import type { PhraseMap } from '../lib/i18n';
 export const summaryPhrases: PhraseMap = {
+  'Feedback': ['Rückmeldung', 'Отзыв'],
   'A story in a few words': ['Eine Geschichte kurz zusammenfassen', 'Рассказ в нескольких словах'],
   'This explains his starting point.': ['Das erklärt seinen Ausgangspunkt.', 'Это объясняет, с чего всё началось.'],
   'The exact weekday does not explain how his interest changed.': ['Der genaue Wochentag erklärt seine Veränderung nicht.', 'День недели не объясняет, как изменился его интерес.'],

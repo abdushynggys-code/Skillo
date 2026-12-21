@@ -19,13 +19,27 @@ import type {
   WritingAssignment,
 } from './types';
 
-export async function loadProfile(userId: string) {
+async function readProfile(userId: string) {
   const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single<Profile>();
   if (error)
     throw new Error(
       'Could not load your workspace. Please retry. If this is a new setup, apply the Skillo database migrations.',
     );
   return data;
+}
+
+export async function loadProfile(userId: string, signupLanguage: Profile['language']) {
+  const profile = await readProfile(userId);
+  if (profile.language || !signupLanguage) return profile;
+  const { data, error } = await supabase.from('profiles')
+    .update({ language: signupLanguage })
+    .eq('id', userId)
+    .is('language', null)
+    .select('*')
+    .maybeSingle<Profile>();
+  if (error) throw new Error(error.message);
+  // Another tab may have set a language between the read and the update.
+  return data ?? readProfile(userId);
 }
 
 export async function loadWorkspace(userId: string): Promise<Workspace> {
@@ -37,6 +51,8 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
     supabase.from('reading_passages').select('*, questions:reading_questions(*)').returns<Passage[]>(),
     supabase.from('writing_assignments').select('*').returns<WritingAssignment[]>(),
     supabase.from('lesson_progress').select('*').eq('user_id', userId).returns<LessonProgress[]>(),
+    supabase.from('subject_progress').select('subject,lesson_id,score,total,completed_at')
+      .eq('user_id', userId).order('completed_at', { ascending: false }).returns<Workspace['subjectProgress']>(),
     supabase
       .from('quiz_attempts')
       .select('*')
@@ -76,6 +92,7 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
     passages,
     writing,
     lessonProgress,
+    subjectProgress,
     quizzes,
     readings,
     wordProgress,
@@ -93,6 +110,7 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
     passages: passages.data ?? [],
     writing: writing.data ?? [],
     lessonProgress: lessonProgress.data ?? [],
+    subjectProgress: subjectProgress.data ?? [],
     attempts: [
       ...(quizzes.data ?? []).map((a) => ({ ...a, kind: 'grammar' as const })),
       ...(readings.data ?? []).map((a) => ({ ...a, kind: 'reading' as const })),

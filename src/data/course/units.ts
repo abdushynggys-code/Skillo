@@ -5,6 +5,7 @@ import { transferTasks } from "./transferTasks";
 import { balancedAssessment, quickPractice } from "./quickPractice";
 import type { CourseInterest, CourseLevel, CourseQuestion, CourseUnit } from "../../lib/course/types";
 import { buildQuestionBank, shuffled } from "./questionBank";
+import { asTypedBlank } from "./openGrammarSeeds";
 import { assessmentQuestionCount, courseLevels, levelNumber, moduleTopics, questionCount } from "../../lib/course/levels";
 const kinds = ["story", "grammar", "practice", "listening", "writing", "review", "checkpoint"] as const;
 const titles = [
@@ -56,11 +57,11 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
         const questions: CourseQuestion[] =
           day === 4
             ? []
-            : (workshop && !assessment ? variedPractice(selected) : selected).slice(0, count).map((original, i) => {
+            : (assessment ? selected : variedPractice(selected)).slice(0, count).map((original, i) => {
                 const q = assessment || (stretch && i >= 20) ? original : quickPractice(original);
-                if (assessment && q.skill === "grammar") return { ...q, type: "blank", options: [] };
+                if (assessment && q.skill === "grammar") return asTypedBlank(q);
                 if (day !== 2 || q.skill !== "grammar" || i >= (stretch ? 6 : 3)) return q;
-                if (i !== 1) return { ...q, type: "blank", options: [] };
+                if (i !== 1 && !q.open_ended) return asTypedBlank(q);
                 const sentence = (q.prompt.split('reads: "')[1]?.slice(0, -1) ?? q.prompt).replace("___", q.answer);
                 return {
                   ...q,

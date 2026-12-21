@@ -17,12 +17,12 @@
     "keep-awake:setup": "node scripts/setup-keep-awake.mjs",
     "ai:secret": "node scripts/setup-ai-secret.mjs",
     "ai:deploy": "supabase functions deploy ai",
+    "test": "npm run test:course && npm run test:quick && npm run test:sparks && node scripts/check-economy.cjs",
     "test:course": "node scripts/test-course.cjs",
     "test:sparks": "node scripts/test-sparks.cjs",
     "test:quick": "node scripts/test-quick-practice.cjs"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.3",
     "lucide-react": "^1.57.0",
     "react": "^18.3.1",

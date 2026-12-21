@@ -4,7 +4,7 @@ import type { Workspace } from './types';
 export function emptyWorkspace(): Workspace {
   return {
     lessons: [], questions: [], vocabulary: [], passages: [], writing: [],
-    lessonProgress: [], attempts: [], wordProgress: [], drafts: [],
+    lessonProgress: [], subjectProgress: [], attempts: [], wordProgress: [], drafts: [],
     homework: [], submissions: [], feedback: [], sessions: [], conciseAttempts: [],
   };
 }

@@ -1,7 +1,7 @@
 import { ClassConnections } from "../components/ClassConnections";
 import { TutorToolLibrary } from "../components/TutorToolLibrary";
 import { usePlatform } from "../lib/platform";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, Redirect, useLocation } from "wouter";
 import { PageHeading } from "../components/PageHeading";
 import { Card } from "../components/Card";
@@ -9,7 +9,7 @@ import { Icon } from "../components/Icon";
 import { ClassroomPreview } from "../components/ClassroomPreview";
 import { useI18n } from "../lib/i18n";
 import { useLearning } from "../lib/learningContext";
-import { joinClassroom, listClassrooms, subscribeClassrooms } from "../lib/classroomApi";
+import { joinClassroom, listClassrooms } from "../lib/classroomApi";
 import { loadStudents } from "../lib/tutorApi";
 import type { ClassroomRoom } from "../lib/classroomTypes";
 import type { Profile } from "../lib/types";
@@ -45,44 +45,8 @@ export function ClassroomPage({ tool }: { tool?: "scan" | "live" }) {
       if (tutor) setStudents(await loadStudents());
     } catch {
       setError("Could not load classroom.");
-    }
+    } finally { setLoading(false); }
   });
-  useEffect(() => {
-    if (demo || !session) return;
-    let active = true;
-    const refresh = () =>
-      void listClassrooms()
-        .then((next) => {
-          if (active) {
-            setRooms(next);
-            setLoading(false);
-          }
-        })
-        .catch((cause) => {
-          if (active) {
-            setError(cause instanceof Error ? cause.message : "Could not load classroom.");
-            setLoading(false);
-          }
-        });
-    refresh();
-    const unsubscribe = subscribeClassrooms(session.user.id, tutor, refresh);
-    const poll = window.setInterval(refresh, 10000);
-    if (tutor)
-      void loadStudents()
-        .then((next) => {
-          if (active) {
-            setStudents(next);
-          }
-        })
-        .catch((cause) => {
-          if (active) setError(cause instanceof Error ? cause.message : "Could not load students.");
-        });
-    return () => {
-      active = false;
-      unsubscribe();
-      window.clearInterval(poll);
-    };
-  }, [demo, session?.user.id, tutor]);
   if (tool && !tutor) return <Redirect to="/classroom" replace />;
   if (tool) return <div className="classroom-page">
     <Link className="text-link" href="/classroom">{t("Back to classes")}</Link>

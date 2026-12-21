@@ -1,0 +1,12 @@
+.notification-group-title { margin: 4px 10px 2px; color: var(--theme-soft); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.notification-friends { margin-top: 10px; padding-top: 15px; border-top: 1px solid var(--theme-border); }
+.notification-section-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 8px; }
+.notification-section-heading h3 { margin: 0; font-size: 1rem; }
+.notification-section-heading a { padding: 4px; border: 0; color: var(--theme-accent); font-size: .8rem; font-weight: 700; }
+.notification-friends > p { padding: 6px 10px; }
+.notification-panel .friend-request { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; border: 0; color: var(--theme-accent); font-weight: 700; }
+.friend-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 10px; border-top: 1px solid var(--theme-border); }
+.friend-progress-row strong, .friend-progress-row small { display: block; }
+.friend-progress-row small { margin-top: 3px; }
+.friend-progress-row b { white-space: nowrap; color: var(--theme-accent); font-size: .85rem; }
+.home-progress-action { display: flex; justify-content: flex-end; margin-top: -12px; }

@@ -1,8 +1,8 @@
-import { consumeStudentHelpCredit, getStudentHelpRemaining } from './requestSecurity.ts';
+import { consumeStudentHelpCredit, getStudentHelpRemaining, refundStudentHelpCredit } from './requestSecurity.ts';
+import { callGemini, firstText } from './gemini.ts';
 
 type Json = (body: object, status?: number) => Response;
 type HelpMessage = { role: 'user' | 'model'; text: string };
-type GeminiResponse = { candidates?: Array<{ content?: { parts?: Array<{ text?: unknown }> } }> };
 
 function validHistory(value: unknown): HelpMessage[] | null {
   if (!Array.isArray(value) || value.length > 8) return null;
@@ -47,23 +47,21 @@ export async function handleStudentHelp(
     role: message.role,
     parts: [{ text: message.text }],
   }));
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    signal: AbortSignal.timeout(40_000),
-    body: JSON.stringify({
+  let text: string | undefined;
+  try {
+    const result = await callGemini(apiKey, model, {
       systemInstruction: { parts: [{ text: `You are Skillo Help, a patient tutor for a school-age learner. Explain clearly and step by step. Guide the learner to think instead of doing graded work for them. If asked for a direct answer to homework or a test, teach the method, give a similar example, and ask one short check question. Adapt to the learner's language and apparent level. Be encouraging but not childish. Never request personal information. Do not invent facts; say when you are unsure. Keep the response below 350 words and use readable plain text.` }] },
       contents,
       generationConfig: { temperature: 0.25, maxOutputTokens: 700 },
-    }),
-  });
-  const data = (await response.json()) as GeminiResponse;
-  if (!response.ok) {
-    console.error('Student Help Gemini request failed', response.status);
-    return json({ error: 'Help is busy right now. Try again shortly.', remaining }, 502);
+    }, 40_000);
+    if (!result.ok) console.error('Student Help Gemini request failed', result.status);
+    else text = firstText(result.data)?.trim();
+  } catch (error) {
+    console.error('Student Help Gemini request failed', error instanceof Error ? error.name : 'unknown');
   }
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (typeof text !== 'string' || !text.trim()) return json({ error: 'Help returned an empty answer.', remaining }, 502);
-  return json({ text: text.trim(), remaining });
+  if (text) return json({ text, remaining });
+  // No answer means the learner should not lose a daily credit.
+  const refunded = await refundStudentHelpCredit(request);
+  return json({ error: 'Help is busy right now. Try again shortly.', remaining: refunded ?? remaining }, 502);
 }
 

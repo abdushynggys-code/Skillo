@@ -1,28 +1,13 @@
-import { usePlatform } from "../lib/platform";
 import { Link, useLocation } from "wouter";
 import { Icon } from "./Icon";
 import { navigation, isPracticePath } from "../lib/navigation";
 import { useI18n } from "../lib/i18n";
-import { useLearning } from "../lib/learningContext";
 import { useNavigationDrawer } from "../lib/useNavigationDrawer";
 import { BrandMark } from "./BrandMark";
-import { tutorTools } from "../lib/tutorTools";
 
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [location] = useLocation();
   const { t, preferences } = useI18n();
-  const { profile } = useLearning();
-  const { state } = usePlatform();
-  const classAccess = profile?.role === "tutor" || state.classes.length > 0;
-  const items =
-    profile?.role === "tutor"
-      ? [
-          { href: "/tutor", label: "Teaching desk", icon: "tutor" as const },
-          ...navigation.filter((item) => item.href === "/classroom"),
-          ...tutorTools,
-          ...navigation.filter((item) => item.href === "/social"),
-        ]
-      : navigation;
   const drawer = useNavigationDrawer(open, onClose);
   return (
     <>
@@ -43,15 +28,11 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         </Link>
 
         <nav aria-label={t("Main navigation")}>
-          {items
-            .filter((item) => classAccess || !["/classroom", "/homework"].includes(item.href))
-            .map((item) => {
+          {navigation.map((item) => {
               const active =
                 item.href === "/"
                   ? location === "/"
-                  : item.href === "/classroom"
-                    ? (location.startsWith("/classroom") && !location.startsWith("/classroom/tools/")) || location.startsWith("/classes/")
-                    : item.href === "/course"
+                  : item.href === "/course"
                       ? location.startsWith("/course") || location.startsWith("/materials") || location === "/placement"
                       : item.href === "/learn"
                         ? isPracticePath(location)

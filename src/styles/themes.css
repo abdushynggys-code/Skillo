@@ -175,6 +175,9 @@
 :root[data-color-theme] .nav-item { color: var(--theme-soft); }
 :root[data-color-theme] .nav-item:hover { color: var(--theme-ink); background: var(--theme-surface-soft); }
 :root[data-color-theme] .nav-item.active { color: var(--theme-accent); background: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-surface)); }
+:root[data-color-theme] .nav-item > svg { color: inherit; }
+:root[data-color-theme] .desktop-topbar-label { color: var(--theme-soft); }
+:root[data-color-theme] .active-dot { background: var(--theme-accent); }
 :root[data-color-theme] select option,
 :root[data-color-theme] select optgroup { color: var(--theme-ink); background: var(--theme-surface); }
 :root[data-color-theme] select option:checked { color: var(--theme-ink); background: color-mix(in srgb, var(--theme-accent) 22%, var(--theme-surface)); }

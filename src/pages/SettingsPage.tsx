@@ -65,7 +65,7 @@ export function SettingsPage() {
               <label className="field">{t("Practice days per week")}<select value={target} onChange={(event) => setTarget(Number(event.target.value))}>
                 {Array.from({ length: 7 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1} {t(index ? "days per week" : "day per week")}</option>)}
               </select></label>
-              <div className="settings-account-note"><Icon name="shield" size={18} /><span>{profile?.role === "tutor" ? t("Tutor account") : t("Student account")} · {t("Roles and approvals are managed securely.")}</span></div>
+              <div className="settings-account-note"><Icon name="shield" size={18} /><span>{t("Your learning progress stays with your account.")}</span></div>
               {message && <p className="settings-save-message" role="status">{message}</p>}
               <button disabled={busy}><Icon name="save" size={16} />{t(busy ? "Saving…" : "Save changes")}</button>
             </form>

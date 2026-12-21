@@ -35,9 +35,9 @@ export function VoicePrompt({ text }: { text: string }) {
   return <div className="voice-prompt">
     <p lang="en">{text}</p>
     {!source && <button className="secondary" disabled={loading} onClick={() => void listen()}>
-      <Icon name="volume" size={18} />{t(loading ? 'Preparing voice…' : 'Listen to the tutor')}
+      <Icon name="volume" size={18} />{t(loading ? 'Preparing voice…' : 'Listen to the question')}
     </button>}
-    <audio ref={player} controls hidden={!source} aria-label={t('Tutor voice')} onError={() => {
+    <audio ref={player} controls hidden={!source} aria-label={t('Spoken question')} onError={() => {
       setError('Playback failed. Use the written question or retry the voice.'); setSource('');
     }} />
     {error && <small role="status">{t(error)}</small>}

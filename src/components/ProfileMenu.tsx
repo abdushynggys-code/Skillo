@@ -40,7 +40,7 @@ export function ProfileMenu() {
         <span className="avatar">{initials}</span>
         <span className="profile-summary">
           <strong>{name.split(" ")[0]}</strong>
-          <small>{demo ? t("Sandbox account") : profile?.role === "tutor" ? t("Tutor account") : t("Student account")}</small>
+          <small>{t(demo ? "Sandbox account" : "Student account")}</small>
         </span>
         <Icon name="down" size={14} />
       </button>

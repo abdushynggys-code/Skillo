@@ -16,6 +16,10 @@ export const defaultPreferences: Preferences = {
 export const languageNames: Record<Language, string> = { en: 'English', de: 'Deutsch', ru: 'Русский', kk: 'Қазақша' };
 const preferenceKey = 'englishboost-preferences';
 
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(languageNames, value);
+}
+
 export function readPreferences(): Preferences | null {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(preferenceKey) ?? 'null');
@@ -23,7 +27,7 @@ export function readPreferences(): Preferences | null {
       !value ||
       typeof value !== 'object' ||
       !('language' in value) ||
-      !['en', 'de', 'ru', 'kk'].includes(String(value.language))
+      !isLanguage(value.language)
     )
       return null;
     const saved = value as Partial<Preferences>;

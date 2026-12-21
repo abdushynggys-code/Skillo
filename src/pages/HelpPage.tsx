@@ -25,7 +25,7 @@ export function HelpPage() {
     void getStudentHelpRemaining().then(setRemaining).catch(() => undefined);
   }, [demo, profile?.role]);
 
-  if (profile?.role === 'tutor') return <Redirect to="/tutor" replace />;
+  if (profile?.role === 'tutor') return <Redirect to="/" replace />;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -49,13 +49,13 @@ export function HelpPage() {
 
   return (
     <div className="help-page">
-      <PageHeading eyebrow="LEARN WITH SUPPORT" title="Help" description="Ask about what you’re learning. Skillo explains the steps instead of just handing over an answer." />
-      <div className="help-status" aria-label="Help allowance">
+      <PageHeading title="AI Tutor" description="Ask about what you’re learning. Skillo explains the steps instead of just handing over an answer." />
+      <div className="help-status" aria-label="AI Tutor allowance">
         <span><Icon name="sparkles" size={17} /> {remaining === null ? '10 questions per day' : `${remaining} questions left today`}</span>
         <small>Resets daily at 00:00 UTC</small>
       </div>
 
-      <section className="help-chat" aria-label="Skillo Help conversation">
+      <section className="help-chat" aria-label="AI Tutor conversation">
         {messages.length === 0 ? (
           <div className="help-welcome">
             <span className="help-orb"><Icon name="help" size={32} /></span>
@@ -71,11 +71,11 @@ export function HelpPage() {
           <div className="help-messages" aria-live="polite">
             {messages.map((message, index) => (
               <article className={`help-message ${message.role}`} key={`${message.role}-${index}`}>
-                <strong>{message.role === 'user' ? 'You' : 'Skillo'}</strong>
+                <strong>{message.role === 'user' ? 'You' : 'AI Tutor'}</strong>
                 <p>{message.text}</p>
               </article>
             ))}
-            {busy && <div className="help-thinking"><Icon name="loading" size={18} /> Skillo is thinking…</div>}
+            {busy && <div className="help-thinking"><Icon name="loading" size={18} /> AI Tutor is thinking…</div>}
           </div>
         )}
         {error && <p className="help-error" role="alert">{error}</p>}
@@ -83,7 +83,7 @@ export function HelpPage() {
           <label htmlFor="help-question">Your question</label>
           <div>
             <textarea id="help-question" rows={3} maxLength={1200} value={draft} disabled={busy || demo || remaining === 0}
-              onChange={(event) => setDraft(event.target.value)} placeholder={demo ? 'Sign in as a student to use Help.' : 'What would you like help understanding?'} />
+              onChange={(event) => setDraft(event.target.value)} placeholder={demo ? 'Sign in to use AI Tutor.' : 'What would you like help understanding?'} />
             <button type="submit" disabled={!draft.trim() || busy || demo || remaining === 0} aria-label="Send question">
               <Icon name="send" size={20} />
             </button>

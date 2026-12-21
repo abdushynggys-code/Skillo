@@ -129,7 +129,7 @@ export function VocabularyPage() {
           <p>
             {data.vocabulary.length
               ? t('No words are due in this theme. Explore another theme or revisit all words.')
-              : t('Your tutor can add new words to practise here.')}
+              : t('Explore another activity while new words are prepared.')}
           </p>
           {data.vocabulary.length > 0 && (
             <button

@@ -71,9 +71,13 @@ select:focus {
   outline: 3px solid #80aafd;
   outline-offset: 3px;
 }
-input[type='checkbox'] {
+input[type='checkbox'],
+input[type='radio'] {
   width: 16px;
   height: 16px;
+  min-height: 0;
+  flex: 0 0 auto;
+  padding: 0;
   accent-color: var(--blue);
   box-shadow: none;
 }

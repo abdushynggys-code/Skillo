@@ -4,6 +4,7 @@ import { usePlatform, readNotification } from "../lib/platform";
 import { useLearning } from "../lib/learningContext";
 import { useI18n } from "../lib/i18n";
 import { Icon } from "./Icon";
+import { NotificationFriends } from "./NotificationFriends";
 export function NotificationMenu() {
   const { state, refresh, error } = usePlatform();
   const { setNotice } = useLearning();
@@ -48,6 +49,7 @@ export function NotificationMenu() {
           <button className="menu-dismiss" onClick={() => setOpen(false)} aria-label={t("Close notifications")} />
           <section className="notification-panel">
             <h2>{t("Notifications")}</h2>
+            <h3 className="notification-group-title">{t("Updates")}</h3>
             {error ? (
               <button onClick={() => void refresh()}>{t("Try again")}</button>
             ) : !state.notifications.length ? (
@@ -66,6 +68,7 @@ export function NotificationMenu() {
                 </Link>
               ))
             )}
+            <NotificationFriends />
           </section>
         </>
       )}

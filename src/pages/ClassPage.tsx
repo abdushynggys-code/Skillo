@@ -59,14 +59,17 @@ export function ClassPage({ params }: { params: { id: string } }) {
       request.current++;
     };
   }, [room?.id]);
+  const hasOverview = !!overview;
   useEffect(() => {
-    if (!owner || !overview || window.location.hash !== "#ai-scan") return;
+    if (!owner || !hasOverview || window.location.hash !== "#ai-scan") return;
     const frame = window.requestAnimationFrame(() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("ai-scan")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      // Scroll once per visit; live-sync reloads must not jump the page again.
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [overview, owner]);
+  }, [hasOverview, owner]);
   useLiveSync(
     session?.user.id,
     preview,

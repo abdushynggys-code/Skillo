@@ -111,7 +111,7 @@ export function HomeworkCard({ homework }: { homework: Homework }) {
       {feedback && (
         <div className="feedback-card">
           <strong>
-            {reviewIsCurrent ? t('Tutor feedback') : t('Feedback on your previous version')} · {feedback.score}%
+            {reviewIsCurrent ? t('Feedback') : t('Feedback on your previous version')} · {feedback.score}%
           </strong>
           <p>{feedback.comment}</p>
         </div>

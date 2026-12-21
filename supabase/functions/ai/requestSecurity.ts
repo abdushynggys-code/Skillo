@@ -1,8 +1,11 @@
-const MAX_BODY_BYTES = 17_000_000;
+// Speaking audio (up to 2 MB, base64-encoded) fits in the small limit; tutor photo sets need the large one.
+export const SMALL_BODY_BYTES = 3_500_000;
+export const LARGE_BODY_BYTES = 17_000_000;
 
 type JsonObject = Record<string, unknown>;
 
-export async function readJsonObject(request: Request): Promise<JsonObject | null> {
+export async function readJsonObject(request: Request, maxBytes = SMALL_BODY_BYTES): Promise<JsonObject | null> {
+  const MAX_BODY_BYTES = maxBytes;
   const declaredLength = Number(request.headers.get('content-length') ?? 0);
   if (declaredLength > MAX_BODY_BYTES) throw new RangeError('Request body is too large.');
 
@@ -71,6 +74,27 @@ export async function consumeStudentHelpCredit(
     return typeof remaining === 'number' && remaining >= 0 ? remaining : 'unavailable';
   } catch {
     return 'unavailable';
+  }
+}
+
+// Give the credit back when Gemini did not answer. Returns the new remaining count, or null.
+export async function refundStudentHelpCredit(request: Request): Promise<number | null> {
+  const authorization = request.headers.get('authorization');
+  const url = Deno.env.get('SUPABASE_URL');
+  const key = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!authorization || !url || !key) return null;
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/refund_student_help_credit`, {
+      method: 'POST',
+      headers: { authorization, apikey: key, 'Content-Type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return null;
+    const remaining = await response.json();
+    return typeof remaining === 'number' && remaining >= 0 ? remaining : null;
+  } catch {
+    return null;
   }
 }
 

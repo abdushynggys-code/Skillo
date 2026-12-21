@@ -3,8 +3,8 @@ export function normalizeAnswer(value: string) {
     .trim()
     .toLowerCase()
     .replace(/[’‘]/g, "'")
-    .replace(/[.!?]+$/, '')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .replace(/\s*[.!?]+$/, '');
 }
 
 export function isAnswerCorrect(response: string, expected: string) {

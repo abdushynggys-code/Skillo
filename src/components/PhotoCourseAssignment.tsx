@@ -6,6 +6,7 @@ import { useI18n } from "../lib/i18n";
 import { useLearning } from "../lib/learningContext";
 import { Card } from "./Card";
 import { Icon } from "./Icon";
+import { PhotoCameraCapture } from "./PhotoCameraCapture";
 
 const tomorrow = () => new Date(Date.now() + 86_400_000).toLocaleDateString("en-CA");
 
@@ -22,10 +23,14 @@ export function PhotoCourseAssignment({ classId, students, selectedIds, onComple
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [progress, setProgress] = useState("");
+  const [cameraOpen, setCameraOpen] = useState(false);
   const [results, setResults] = useState<Array<{ title: string; plan: PersonalizedPlan; vocabularyCount: number }>>([]);
+  const [doneIds, setDoneIds] = useState<string[]>([]);
 
-  function addFiles(list: FileList | null) {
+  function addFiles(list: FileList | File[] | null) {
     const incoming = Array.from(list ?? []);
+    setDoneIds([]);
+    setResults([]);
     setFiles((current) => {
       const unique = new Map([...current, ...incoming].map((file) => [`${file.name}-${file.size}-${file.lastModified}`, file]));
       return [...unique.values()].slice(0, 6);
@@ -34,24 +39,31 @@ export function PhotoCourseAssignment({ classId, students, selectedIds, onComple
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const targets = students.filter((person) => selectedIds.includes(person.user_id));
+    // On a retry after a failure, skip learners who already got this assignment.
+    const targets = students.filter((person) => selectedIds.includes(person.user_id) && !doneIds.includes(person.user_id));
     if (!session || !targets.length || !files.length) return;
     setBusy(true);
     setError("");
-    setResults([]);
+    const created = [...results];
+    const finished = [...doneIds];
     try {
-      const created: Array<Awaited<ReturnType<typeof createPersonalizedAssignment>>> = [];
       for (const [index, student] of targets.entries()) {
         setProgress(t("Personalizing for {name} ({current}/{total})", { name: student.name, current: index + 1, total: targets.length }));
         created.push(await createPersonalizedAssignment({ tutorId: session.user.id, classId, student, files, due }));
+        finished.push(student.user_id);
       }
       setResults(created);
+      setDoneIds([]);
       setFiles([]);
+      setCameraOpen(false);
       await refresh();
       onComplete();
-      setNotice(t("Assignments and vocabulary added for {count} learners.", { count: targets.length }));
+      setNotice(t("Assignments and vocabulary added for {count} learners.", { count: created.length }));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not create the personalized assignment.");
+      setResults(created);
+      setDoneIds(finished);
+      const message = cause instanceof Error ? cause.message : "Could not create the personalized assignment.";
+      setError(finished.length ? `${t(message)} ${t("Finished learners are skipped when you try again.")}` : message);
     } finally {
       setProgress("");
       setBusy(false);
@@ -66,14 +78,21 @@ export function PhotoCourseAssignment({ classId, students, selectedIds, onComple
       <form className="form spaced" onSubmit={(event) => void submit(event)}>
         <div className="assignment-audience"><Icon name="user" size={17} /><span>{selectedIds.length ? t("Assigning to {count} selected learners", { count: selectedIds.length }) : t("Select learners from the class panel first")}</span></div>
         <div className="photo-source-row">
-          <label className="photo-source-button"><Icon name="camera" /><span><strong>{t("Take photos")}</strong><small>{t("Use the camera")}</small></span>
-            <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" multiple onChange={(event) => addFiles(event.target.files)} />
-          </label>
+          {typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function" ? (
+            <button type="button" className="photo-source-button" disabled={busy || files.length >= 6} onClick={() => setCameraOpen(true)}>
+              <Icon name="camera" /><span><strong>{t("Take photos")}</strong><small>{t("Use the camera")}</small></span>
+            </button>
+          ) : (
+            <label className="photo-source-button"><Icon name="camera" /><span><strong>{t("Take photos")}</strong><small>{t("Use the camera")}</small></span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
+            </label>
+          )}
           <label className="photo-source-button"><Icon name="images" /><span><strong>{t("Choose photos")}</strong><small>{t("Up to 6 images")}</small></span>
-            <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => addFiles(event.target.files)} />
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
           </label>
         </div>
-        {!!files.length && <div className="photo-file-list">{files.map((file, index) => <span key={`${file.name}-${file.lastModified}`}>{file.name}<button type="button" aria-label={t("Remove photo")} onClick={() => setFiles(files.filter((_, item) => item !== index))}><Icon name="close" size={13} /></button></span>)}</div>}
+        {cameraOpen && <PhotoCameraCapture count={files.length} onCapture={(file) => addFiles([file])} onClose={() => setCameraOpen(false)} />}
+        {!!files.length && <div className="photo-file-list">{files.map((file, index) => <span key={`${file.name}-${file.lastModified}`}>{file.name}<button type="button" aria-label={t("Remove photo")} onClick={() => { setFiles(files.filter((_, item) => item !== index)); setDoneIds([]); setResults([]); }}><Icon name="close" size={13} /></button></span>)}</div>}
         <label className="field">{t("Due date")}<input type="date" min={new Date().toLocaleDateString("en-CA")} value={due} onChange={(event) => setDue(event.target.value)} required /></label>
         <div className="gentle-note"><Icon name="shield" size={21} /><p>{t("Photos are analyzed securely and are not kept after the lesson is generated. Existing earned XP and completed work are preserved.")}</p></div>
         {error && <p className="message" role="alert">{t(error)}</p>}

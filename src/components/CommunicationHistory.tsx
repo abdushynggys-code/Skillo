@@ -41,14 +41,12 @@ export function CommunicationHistory({ attempts }: { attempts: ConciseAttempt[] 
               {attempt.tutor_comment ? (
                 <div className="feedback-card">
                   <strong>
-                    {t('Tutor feedback')}
+                    {t('Feedback')}
                     {attempt.tutor_score != null && ` · ${attempt.tutor_score}%`}
                   </strong>
                   <p>{attempt.tutor_comment}</p>
                 </div>
-              ) : (
-                <p className="preference-hint spaced">{t('Waiting for tutor feedback.')}</p>
-              )}
+              ) : null}
             </details>
           ))}
         </div>

@@ -1,4 +1,3 @@
-import { sandboxClasses } from "../lib/sandboxFixtures";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { emptyPlatform, loadPlatform, PlatformContext } from "../lib/platform";
@@ -21,7 +20,6 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
         setState((current) => ({
           ...emptyPlatform(),
           developer: current.developer,
-          classes: sandboxClasses(),
           wallet: { xp: 20000, coins: 5000, equipped: "seed" },
         }));
       }
@@ -60,7 +58,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   useLiveSync(
     userId,
     preview,
-    ["notifications", "learning_classes", "class_members", "learning_wallets", "streak_inventory", "developer_accounts"],
+    ["notifications", "learning_wallets", "streak_inventory", "developer_accounts"],
     refresh,
   );
   return (

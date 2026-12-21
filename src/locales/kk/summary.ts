@@ -1,4 +1,5 @@
 export const summaryKk: Record<string, string> = {
+  'Feedback': 'Пікір',
   "A story in a few words": "Оқиғаны қысқаша айту",
   "This explains his starting point.": "Бұл оның бастапқы ойын түсіндіреді.",
   "The exact weekday does not explain how his interest changed.": "Аптаның нақты күні оның қызығушылығы қалай өзгергенін түсіндірмейді.",

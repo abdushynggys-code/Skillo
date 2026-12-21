@@ -29,7 +29,7 @@ export function HomeworkPage() {
       <LearningAreaTabs group="practice" active="homework" />
       <div style={{ maxWidth: 900 }}>
         <BookHomework />
-        {!!data.homework.length && <h2 className="spaced">{t('Tutor assignments')}</h2>}
+        {!!data.homework.length && <h2 className="spaced">{t('Your assignments')}</h2>}
         {data.homework.length ? (
           data.homework.map((homework) => <HomeworkCard key={homework.id} homework={homework} />)
         ) : !data.lessons.some((lesson) => lesson.id.startsWith('access2-u1-')) ? (
@@ -37,7 +37,7 @@ export function HomeworkPage() {
             <Icon name="homework" size={36} />
             <h2>{t('No homework on your desk.')}</h2>
             <p>
-              {t('Your tutor’s assignments will appear here. Until then, a little practice is always a good idea.')}
+              {t('You have no assignments right now. Try a short practice activity.')}
             </p>
             <Link href="/practice" className="button secondary">
               {t('Try a quiz')}

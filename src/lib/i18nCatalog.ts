@@ -11,6 +11,8 @@ import { interfacePhrases } from "../locales/interface";
 import { kazakhPhrases } from "../locales/kk";
 import { learningPhrases } from "../locales/learning";
 import { legendPhrases } from "../locales/legend";
+import { subjectPhrases } from "../locales/subjects";
+import { handwritingPhrases } from "../locales/handwriting";
 import { lessonPolishPhrases } from "../locales/lessonPolish";
 import { platformPhrases } from "../locales/platform";
 import { polishedPhrases } from "../locales/polish";
@@ -48,6 +50,8 @@ export const translationCatalog: TranslationCatalog = {
       ...sparkCollectionPhrases,
       ...lessonPolishPhrases,
       ...legendPhrases,
+      ...subjectPhrases,
+      ...handwritingPhrases,
     }).map(([key, value]) => [key.toLowerCase(), value]),
   ),
   kazakh: kazakhPhrases,

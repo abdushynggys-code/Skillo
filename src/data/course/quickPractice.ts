@@ -1,11 +1,13 @@
 import type { CourseQuestion } from "../../lib/course/types";
 import { levelNumber } from "../../lib/course/levels";
+import { variedPractice } from "./variedPractice";
 const basicEvidence = [[1], [1], [2], [4], [3], [0], [5], [1], [5], [2, 3]];
 const middleEvidence = [[0], [0], [1], [2], [1], [0], [0], [0], [0], [1]];
 const advancedEvidence = [[1], [2], [3], [0], [0, 1], [4], [2], [0, 2], [5], [0, 2]];
 export function balancedAssessment(questions: CourseQuestion[], count: number) {
   const skills = ["grammar", "vocabulary", "reading", "listening"] as const;
-  return Array.from({ length: count }, (_, index) => questions.filter((q) => q.skill === skills[index % 4])[Math.floor(index / 4)]);
+  const pools = skills.map((skill) => variedPractice(questions.filter((question) => question.skill === skill)));
+  return Array.from({ length: count }, (_, index) => pools[index % 4][Math.floor(index / 4)]);
 }
 export function quickPractice(question: CourseQuestion): CourseQuestion {
   if (question.quick || question.type === "order") return question;

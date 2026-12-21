@@ -23,7 +23,7 @@ export function BookPage() {
           <Icon name="book" size={25} />
           <div>
             <strong>{t('Unit mapping comes next.')}</strong>
-            <p>{t('Your tutor can add the exact unit and page after checking your book.')}</p>
+            <p>{t('Use the starter topics below while book units are being mapped.')}</p>
           </div>
         </div>
       )}
@@ -68,7 +68,7 @@ export function BookPage() {
         <div className="stack spaced">
           <Link href="/homework" className="button secondary">{t('Base homework · Access 2')}</Link>
           <p className="book-disclaimer">{t('Practice adapted from the supplied Access 2 Unit 1 pages. Use your book alongside these activities.')}</p>
-          <p className="muted">{t('More pages can be added later through your tutor’s content editor.')}</p>
+          <p className="muted">{t('More book activities can be added later.')}</p>
         </div>
       )}
     </>

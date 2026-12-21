@@ -8,7 +8,7 @@ export function variedPractice(ordered: CourseQuestion[]) {
   const repeats: CourseQuestion[] = [];
   for (const question of ordered) {
     const prompt = question.prompt.replace(/^[^:]+: /, "").replace(/\d+/g, "#");
-    const key = question.target_word ?? prompt;
+    const key = `${question.skill}:${question.target_word ?? prompt}`;
     if (used.has(key)) repeats.push(question);
     else {
       used.add(key);

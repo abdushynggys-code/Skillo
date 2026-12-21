@@ -35,6 +35,7 @@ export function activityDays(data: Workspace) {
     ...data.attempts.map((a) => a.created_at),
     ...data.wordProgress.map((w) => w.updated_at),
     ...data.lessonProgress.map((p) => p.updated_at),
+    ...data.subjectProgress.map((p) => p.completed_at),
     ...data.drafts.map((d) => d.updated_at),
     ...data.submissions.map((s) => s.submitted_at),
   ].map((d) => new Date(d).toLocaleDateString('en-CA'));

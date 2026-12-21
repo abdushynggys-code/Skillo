@@ -1,7 +1,7 @@
 import { sandboxProfile } from "../lib/sandboxFixtures";
 import { supabase } from "../lib/supabase";
 import { setSandboxMode } from "../lib/sandbox";
-import { saveAccountIntent } from "../lib/accountIntent";
+import { clearGoogleSignup, signupLanguage } from "../lib/signupLanguage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { LearningContext } from "../lib/learningContext";
@@ -28,14 +28,16 @@ export function LearningProvider({ children }: { children: ReactNode }) {
       if (!background) setLoading(true);
       setError("");
       try {
-        if (!userId) {
+        if (!userId || !session) {
           if (version !== request.current) return;
           setProfile(null);
           setData(emptyWorkspace());
           return;
         }
-        if (session?.user) await saveAccountIntent(session.user);
-        const nextProfile = await loadProfile(userId);
+        const initialLanguage = signupLanguage(session.user);
+        const nextProfile = await loadProfile(userId, initialLanguage);
+        if (version !== request.current) return;
+        clearGoogleSignup();
         const workspace = nextProfile.approved ? await loadWorkspace(userId) : emptyWorkspace();
         if (version !== request.current) return;
         setProfile(nextProfile);
@@ -55,7 +57,11 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     },
     [userId],
   );
-  const refresh = useCallback(() => load(), [load]);
+  // Once the workspace is on screen, refresh quietly so the open page is not unmounted.
+  const refresh = useCallback(
+    () => load(loadedUserId === userId && !error),
+    [load, loadedUserId, userId, error],
+  );
   useLiveSync(
     userId,
     preview || authLoading,
@@ -64,12 +70,12 @@ export function LearningProvider({ children }: { children: ReactNode }) {
       "homework_submissions",
       "tutor_feedback",
       "tutoring_sessions",
-      "tutor_students",
-      "class_members",
       "lessons",
+      "subject_progress",
       "quiz_questions",
       "vocabulary",
       "writing_assignments",
+      "writing_submissions",
     ],
     () => load(true),
   );
@@ -78,11 +84,11 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     if (authLoading) return;
     setSandboxMode(false);
     setPreview(false);
-    void refresh();
+    void load();
     return () => {
       request.current++;
     };
-  }, [refresh, authLoading]);
+  }, [load, authLoading]);
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(""), 5000);
@@ -129,7 +135,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
         exitSandbox: async () => {
           setSandboxMode(false);
           setPreview(false);
-          await refresh();
+          await load();
         },
       }}
     >

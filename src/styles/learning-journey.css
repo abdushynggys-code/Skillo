@@ -46,7 +46,6 @@
 .course-answer-actions.has-feedback { margin-top: 24px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .course-question { animation: lesson-card-in 220ms cubic-bezier(.2,.8,.2,1); }
   .result-passed .course-result-symbol { position: relative; }
   .result-passed .course-result-symbol::after {
     content: ''; position: absolute; inset: 0; border: 3px solid currentColor; border-radius: 50%;
@@ -55,13 +54,6 @@
   @keyframes lesson-ripple { from { opacity: .65; transform: scale(.9); } to { opacity: 0; transform: scale(1.55); } }
   .course-option { transition: transform 140ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
   .course-option:hover:not(:disabled) { transform: translateY(-2px); }
-  .course-option.selected { animation: answer-pick 180ms cubic-bezier(.2,.8,.2,1); }
-  .course-feedback { animation: feedback-rise 240ms cubic-bezier(.2,.8,.2,1); }
-  .lesson-next { animation: next-step-glow 1.2s ease-in-out; }
-  @keyframes lesson-card-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
-  @keyframes answer-pick { 50% { transform: scale(.985); } }
-  @keyframes feedback-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @keyframes next-step-glow { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--theme-accent) 8%, transparent); } }
 }
 
 @media (max-width: 760px) {

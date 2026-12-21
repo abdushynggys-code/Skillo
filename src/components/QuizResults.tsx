@@ -37,7 +37,7 @@ export function QuizResults({
           </p>
         </>
       ) : (
-        <p>{t('Your written answers are ready for your tutor. No automatic score is assigned.')}</p>
+        <p>{t('Your written answers are saved. This activity has no automatic score.')}</p>
       )}
       <div className="button-row spaced">
         <button onClick={onRetry}>

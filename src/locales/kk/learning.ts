@@ -1,4 +1,7 @@
 export const learningKk: Record<string, string> = {
+  'Your written response is excluded from the automatic score.': 'Жазбаша жауабың автоматты бағалауға кірмейді.',
+  'Listen to the question': 'Сұрақты тыңдау',
+  'Spoken question': 'Дауыстап оқылған сұрақ',
   "Choose one small challenge.": "Бір шағын тапсырманы таңда.",
   "Start with something familiar. Build from there.": "Таныс тақырыптан баста. Біртіндеп алға жылжы.",
   "Say what matters. Keep your meaning.": "Негізгі ойды айт. Мағынасын сақта.",

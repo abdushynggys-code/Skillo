@@ -18,7 +18,7 @@ export function FriendPanel() {
   const refresh = useCallback(async () => {
     const sequence = ++request.current;
     const result = await getFriends();
-    if (sequence === request.current) setList(result);
+    if (sequence === request.current) { setList(result); setError(''); }
   }, []);
   useEffect(() => {
     const update = () => { void refresh().catch(() => setError('Could not refresh friends.')); };

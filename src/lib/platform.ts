@@ -34,18 +34,17 @@ export function usePlatform() {
   return value;
 }
 export async function loadPlatform(userId: string): Promise<PlatformState> {
-  const [classes, notifications, wallet, inventory, developer, rhythm] = await Promise.all([
-    supabase.from("learning_classes").select("*").order("created_at", { ascending: false }).returns<LearningClass[]>(),
+  const [notifications, wallet, inventory, developer, rhythm] = await Promise.all([
     supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(40).returns<LearningNotice[]>(),
     supabase.from("learning_wallets").select("xp,coins,equipped").eq("user_id", userId).maybeSingle<Wallet>(),
     supabase.from("streak_inventory").select("item_id").eq("user_id", userId).returns<{ item_id: string }[]>(),
     supabase.from("developer_accounts").select("user_id").eq("user_id", userId).maybeSingle(),
     supabase.rpc("learning_rhythm", { learner_zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, { get: true }),
   ]);
-  if ([classes, notifications, wallet, inventory, developer, rhythm].some((result) => result.error))
+  if ([notifications, wallet, inventory, developer, rhythm].some((result) => result.error))
     throw Error("Could not load your learning connections. Please try again.");
   return {
-    classes: classes.data ?? [],
+    classes: [],
     notifications: notifications.data ?? [],
     wallet: wallet.data ?? { xp: 0, coins: 0, equipped: "seed" },
     owned: ["seed", ...(inventory.data ?? []).map((item) => item.item_id)],

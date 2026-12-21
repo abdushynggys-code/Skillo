@@ -14,7 +14,11 @@ export function AudioPrompt({ text, onReveal, onPlayed }: { text: string; onReve
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = 'en-GB'; speech.rate = 0.85;
     speech.onend = () => { setPlayed(true); onPlayed?.(); };
-    speech.onerror = () => { setFailed(true); onReveal?.(); };
+    speech.onerror = (event) => {
+      // Pressing "Play again" cancels the earlier utterance; that is not a real failure.
+      if (event.error === 'interrupted' || event.error === 'canceled') return;
+      setFailed(true); onReveal?.();
+    };
     window.speechSynthesis.cancel(); window.speechSynthesis.speak(speech);
   }
   return <div className="course-audio">

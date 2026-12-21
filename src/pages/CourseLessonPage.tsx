@@ -1,5 +1,6 @@
 import { buildQuestionBank, shuffled } from "../data/course/questionBank";
 import { quickPractice } from "../data/course/quickPractice";
+import { asTypedBlank } from "../data/course/openGrammarSeeds";
 import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { useCourse } from "../lib/course/context";
@@ -53,7 +54,7 @@ export function CourseLessonPage({ params }: { params: { id: string } }) {
     description: "A fresh advanced challenge. One reward per day.",
     questions: shuffled(buildQuestionBank("C2"), `${state.placement.id}-${localDay()}-${run}`)
       .slice(0, 15)
-      .map((q) => (q.skill === "grammar" ? { ...q, type: "blank", options: [] } : q)),
+      .map((q) => (q.skill === "grammar" ? asTypedBlank(q) : q)),
   };
   const lesson =
     params.id === "challenge"
@@ -82,10 +83,11 @@ export function CourseLessonPage({ params }: { params: { id: string } }) {
     ? {
         ...lesson,
         questions: lesson.questions.map((question, index) =>
-          index === 0 && question.skill === "grammar" ? { ...question, type: "blank" as const, options: [] } : question,
+          index === 0 && question.skill === "grammar" ? asTypedBlank(question) : question,
         ),
       }
     : lesson;
+  const typedStretch = activeLesson.questions[0]?.type === "blank" && lesson.questions[0]?.type !== "blank";
   return (
     <div className="course-lesson-page">
       <Link className="back-link" href="/course">
@@ -96,7 +98,7 @@ export function CourseLessonPage({ params }: { params: { id: string } }) {
         title={t(lesson.title)}
         description={t(lesson.description)}
       />
-      {stretch && <p className="course-feedback spaced">{t("Extra challenge: try this pattern without answer choices.")}</p>}
+      {stretch && typedStretch && <p className="course-feedback spaced">{t("Extra challenge: try this pattern without answer choices.")}</p>}
       <CourseLessonRunner key={`${lesson.id}-${run}`} lesson={activeLesson} onRetry={() => setRun(run + 1)} />
     </div>
   );

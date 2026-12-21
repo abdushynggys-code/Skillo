@@ -79,7 +79,6 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  animation: loading-breathe 1.8s ease-in-out infinite;
 }
 .page-loading-mark .brand-mark { filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--blue) 24%, transparent)); }
 .page-loading-copy strong { color: var(--ink); font-size: 20px; letter-spacing: -.7px; }
@@ -89,7 +88,6 @@
 .page-loading-progress i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: .25; animation: loading-dot 1.2s ease-in-out infinite; }
 .page-loading-progress i:nth-child(2) { animation-delay: 140ms; }
 .page-loading-progress i:nth-child(3) { animation-delay: 280ms; }
-@keyframes loading-breathe { 50% { transform: translateY(-3px) scale(1.035); } }
 @keyframes loading-dot { 0%, 70%, 100% { opacity: .22; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
 .message {
   font-size: 12px;

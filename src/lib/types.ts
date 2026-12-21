@@ -1,5 +1,6 @@
 import type { Preferences } from './preferences';
 import type { ConciseAttempt } from './summaryTypes';
+import type { SubjectProgress } from './subjects/types';
 export type Skill = 'Grammar' | 'Vocabulary' | 'Reading' | 'Writing' | 'Speaking';
 export type Profile = {
   id: string;
@@ -117,6 +118,7 @@ export type Feedback = {
 };
 export type TutoringSession = { id: string; user_id: string; starts_at: string; duration: number; meeting_url: string };
 export type Workspace = {
+  subjectProgress: SubjectProgress[];
   lessons: Lesson[];
   questions: Question[];
   vocabulary: Word[];

@@ -44,7 +44,7 @@ export function SummaryResult({ attempt, onAgain }: { attempt: ConciseAttempt; o
             {t('Self-check points')}: {attempt.points} / 4
           </p>
           <p className="muted">
-            {t('Points reward your reflection, not the fewest words. Your tutor checks the meaning.')}
+            {t('Points reward your reflection, not the fewest words. Read your answer again to check the meaning.')}
           </p>
         </>
       )}
@@ -66,7 +66,7 @@ export function SummaryResult({ attempt, onAgain }: { attempt: ConciseAttempt; o
       )}
       <div className="button-row">
         {attempt.source === 'classroom' ? (
-          <p>{t('The tutor controls the next activity.')}</p>
+          <p>{t('This activity is complete.')}</p>
         ) : (
           <button onClick={onAgain}>
             {t('Practise another')}

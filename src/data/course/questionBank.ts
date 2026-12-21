@@ -3,6 +3,7 @@ import { bankGrammar } from "./bankGrammar";
 import { bankVocabulary } from "./bankVocabulary";
 import { vocabularyExamples } from "./vocabularyExamples";
 import { levelNumber } from "../../lib/course/levels";
+import { openGrammarSeeds } from "./openGrammarSeeds";
 const scenes = [
   ["Maya", "library", "notebook", "a reading club"],
   ["Leo", "station", "ticket", "a late bus service"],
@@ -43,6 +44,7 @@ export function buildQuestionBank(level: CourseLevel): CourseQuestion[] {
         answer,
         options: shuffled([answer, a, b], id),
         explanation,
+        ...(openGrammarSeeds[level].includes(index) ? { open_ended: true } : {}),
       });
     });
     bankVocabulary[level].forEach(([word, answer, a, b], index) => {
@@ -124,7 +126,7 @@ export function buildQuestionBank(level: CourseLevel): CourseQuestion[] {
           level,
           skill,
           ...(skill === "reading" ? { passage } : { audio: passage }),
-          prompt: `${name}: ${prompt}`,
+          prompt,
           answer,
           options: shuffled([answer, a, b], id),
           explanation: `In this notice about ${project}, the supported answer is: ${answer} Read or listen again and identify the evidence.`,

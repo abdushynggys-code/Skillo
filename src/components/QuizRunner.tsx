@@ -68,7 +68,7 @@ export function QuizRunner({
   if (!questions.length)
     return (
       <Card title={t('More practice is on the way')}>
-        <p>{t('Your tutor can add questions for this topic.')}</p>
+        <p>{t('Choose another topic to keep practising.')}</p>
         {kind === 'reading' ? (
           <Link href="/reading" className="button secondary spaced">
             {t('Choose another passage')}

@@ -95,5 +95,18 @@ const translations: Record<string, readonly [string,string,string]> = {
   'Practise the decision':['Entscheidung üben','Отработай решение','Шешімді жаттықтыр'],
   'Use it with confidence':['Sicher anwenden','Применяй уверенно','Сенімді қолдан'],
   'Try your first lesson':['Erste Lektion testen','Попробовать первый урок','Алғашқы сабақты көру'],
+  'Digital confidence':['Digitale Sicherheit','Цифровая уверенность','Цифрлық сенімділік'],
+  'Use everyday technology safely, solve common problems, and understand what happens online.':['Nutze Alltagstechnik sicher, löse häufige Probleme und verstehe, was online passiert.','Безопасно пользуйся технологиями, решай обычные проблемы и понимай, что происходит в интернете.','Күнделікті технологияны қауіпсіз қолданып, жиі кездесетін мәселелерді шеш және интернетте не болып жатқанын түсін.'],
+  'Money basics':['Grundlagen des Geldes','Основы финансов','Қаржы негіздері'],
+  'Plan a budget, understand interest, and make everyday money decisions with confidence.':['Plane ein Budget, verstehe Zinsen und triff sichere Geldentscheidungen im Alltag.','Планируй бюджет, понимай проценты и уверенно принимай повседневные финансовые решения.','Бюджет жоспарлап, пайызды түсін және күнделікті қаржылық шешімдерді сенімді қабылда.'],
+  'Everyday science':['Wissenschaft im Alltag','Наука в жизни','Күнделікті ғылым'],
+  'Understand the science behind health, energy, weather, and the world around you.':['Verstehe die Wissenschaft hinter Gesundheit, Energie, Wetter und deiner Umwelt.','Понимай науку о здоровье, энергии, погоде и окружающем мире.','Денсаулық, энергия, ауа райы және айналаңдағы әлемнің ғылымын түсін.'],
+  '“Can you send me the notes before 4?”':['„Kannst du mir die Notizen vor 4 schicken?“','«Можешь отправить мне записи до четырёх?»','«Жазбаларды сағат төртке дейін жібере аласың ба?»'],
+  'YOUR REPLY':['DEINE ANTWORT','ТВОЙ ОТВЕТ','СЕНІҢ ЖАУАБЫҢ'],
+  'Yes — I’ll send them by 3:30.':['Ja — ich schicke sie dir bis 15:30 Uhr.','Да — я отправлю их до 15:30.','Иә — оларды сағат 15:30-ға дейін жіберемін.'],
+  'Your classmate needs the notes before 4:00.':['Dein Mitschüler braucht die Notizen vor 16 Uhr.','Твоему однокласснику нужны записи до 16:00.','Сыныптасыңа жазбалар сағат 16:00-ге дейін қажет.'],
+  'Practise the response':['Antwort üben','Отработай ответ','Жауапты жаттықтыр'],
+  'Choose a reply that confirms what you will do and when.':['Wähle eine Antwort, die bestätigt, was du wann tun wirst.','Выбери ответ, который ясно говорит, что и когда ты сделаешь.','Не істейтініңді және қашан істейтініңді нақтылайтын жауапты таңда.'],
+  'Give a clear answer that the other person can rely on.':['Gib eine klare Antwort, auf die sich die andere Person verlassen kann.','Дай ясный ответ, на который другой человек сможет положиться.','Басқа адам сене алатын нақты жауап бер.'],
 };
 export const flowPhrases = Object.fromEntries(Object.entries(translations).map(([key,value])=>[key,[key,...value]]));

@@ -69,22 +69,3 @@ export async function sendClassroomAnswer(room: ClassroomRoom, response: string,
   });
   if (error) throw new Error('Could not send your answer. The tutor may have moved to the next activity.');
 }
-
-export function subscribeClassrooms(userId: string, tutor: boolean, onChange: () => void) {
-  const channel = supabase
-    .channel(`classrooms:${userId}`)
-    .on(
-      'postgres_changes',
-      {
-        event: '*',
-        schema: 'public',
-        table: 'classroom_rooms',
-        filter: `${tutor ? 'tutor_id' : 'user_id'}=eq.${userId}`,
-      },
-      onChange,
-    )
-    .subscribe();
-  return () => {
-    void supabase.removeChannel(channel);
-  };
-}

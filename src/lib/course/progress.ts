@@ -41,7 +41,7 @@ export function isLessonUnlocked(units: CourseUnit[], completions: LessonComplet
 
 export function shouldStretch(completions: LessonCompletion[]) {
   const checkpoints = completions.filter((item) => item.lesson_id.endsWith('-day7')).sort((a,b) => a.completed_at.localeCompare(b.completed_at)).slice(-2);
-  const reviews = completions.filter((item) => item.lesson_id.startsWith('review:') && item.total>0).slice(-3);
+  const reviews = completions.filter((item) => item.lesson_id.startsWith('review:') && item.total>0).sort((a,b) => a.completed_at.localeCompare(b.completed_at)).slice(-3);
   return checkpoints.length===2 && checkpoints.every((item)=>item.passed && item.score===item.total && (item.attempts??1)===1)
     && reviews.length>0 && reviews.reduce((sum,item)=>sum+item.score/item.total,0)/reviews.length>=0.8;
 }

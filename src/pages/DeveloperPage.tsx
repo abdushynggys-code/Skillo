@@ -9,7 +9,6 @@ export function DeveloperPage() {
   const { t } = useI18n();
   const [level, setLevel] = useState("A1");
   const [scenario, setScenario] = useState("fresh");
-  const [role, setRole] = useState("student");
   const [screen, setScreen] = useState("/course");
   const [xp, setXp] = useState(20000);
   const [coins, setCoins] = useState(5000);
@@ -30,7 +29,7 @@ export function DeveloperPage() {
         <p>{t("Open the regular demo for a quick tour, or configure an experimental demo below.")}</p>
         <a
           className="button spaced"
-          href="/developer/sandbox?mode=demo&level=A2&scenario=midway&role=student&screen=%2Fcourse"
+          href="/developer/sandbox?mode=demo&level=A2&scenario=midway&screen=%2Fcourse"
           target="_blank"
           rel="noreferrer"
         >
@@ -65,20 +64,12 @@ export function DeveloperPage() {
             </select>
           </label>
           <label className="field">
-            {t("Preview role")}
-            <select value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="student">{t("Student")}</option>
-              <option value="tutor">{t("Tutor")}</option>
-            </select>
-          </label>
-          <label className="field">
             {t("Start screen")}
             <select value={screen} onChange={(e) => setScreen(e.target.value)}>
               {[
                 ["/course", "My Path"],
                 ["/shop", "Streak shop"],
-                ["/classroom", "Live Classroom"],
-                ["/tutor", "Teaching desk"],
+                ["/help", "AI Tutor"],
                 ["/settings", "Settings"],
               ].map(([value, label]) => (
                 <option key={value} value={value}>
@@ -107,7 +98,7 @@ export function DeveloperPage() {
           className="button spaced"
           target="_blank"
           rel="noreferrer"
-          href={`/developer/sandbox?mode=experimental&level=${level}&scenario=${scenario}&role=${role}&screen=${encodeURIComponent(screen)}&xp=${xp}&coins=${coins}&legend=${legend ? 1 : 0}`}
+          href={`/developer/sandbox?mode=experimental&level=${level}&scenario=${scenario}&screen=${encodeURIComponent(screen)}&xp=${xp}&coins=${coins}&legend=${legend ? 1 : 0}`}
         >
           {t("Open experimental demo")} ↗
         </a>
@@ -120,7 +111,7 @@ export function DeveloperPage() {
             "Preview every course level, answer feedback, language, reduced motion and responsive layout. Changes in the sandbox are temporary; production features still require a reviewed deployment.",
           )}
         </p>
-        <p>{t("Access is assigned by account, separately from student and tutor roles.")}</p>
+        <p>{t("Developer access is assigned to specific accounts.")}</p>
       </section>
     </div>
   );

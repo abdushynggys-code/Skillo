@@ -37,6 +37,11 @@
 }
 .entry-sign-in .welcome-nav,
 .entry-sign-in-main { position: relative; z-index: 1; }
+.entry-sign-in .welcome-nav { max-width: 1120px; padding-inline: 40px; }
+.entry-sign-in-main { margin-top: 48px; align-items: start; }
+.entry-sign-in-copy { padding-top: 30px; }
+.entry-sign-in-copy h2 { margin-top: 0; }
+.entry-sign-in-copy .welcome-demo { display: inline-block; margin-top: 34px; }
 .entry-sign-in .product-brand,
 .entry-sign-in .product-brand:hover { color: #25312b; }
 .entry-sign-in .product-brand-dot { color: #315bd6; }
@@ -63,7 +68,7 @@
   background: #fffdf8;
   border: 1px solid #ded9cd;
   border-radius: 24px;
-  box-shadow: 0 22px 55px rgba(56, 67, 57, .13), 0 3px 0 rgba(49, 91, 214, .08);
+  box-shadow: 0 22px 55px rgba(56, 67, 57, .13);
 }
 .entry-sign-in .entry-sign-in-form .card::before {
   position: absolute;
@@ -79,27 +84,6 @@
   letter-spacing: -.9px;
 }
 .entry-sign-in .entry-sign-in-form .auth-subtitle { color: #65736b; }
-
-.entry-sign-in .account-role-picker legend,
-.entry-sign-in .account-role-picker strong { color: #2e3a34; }
-.entry-sign-in .account-role-picker small,
-.entry-sign-in .account-role-picker > p { color: #65736b; }
-.entry-sign-in .account-role-picker label {
-  color: #35433c;
-  background: #faf8f1;
-  border: 1px solid #ddd9ce;
-  border-bottom-width: 3px;
-  border-radius: 14px;
-  box-shadow: none;
-}
-.entry-sign-in .account-role-picker label:hover { background: #f4f1e8; }
-.entry-sign-in .account-role-picker label.selected {
-  color: #294a33;
-  background: #edf4e9;
-  border-color: #79a171;
-  box-shadow: 0 0 0 3px rgba(111, 151, 104, .13);
-}
-.entry-sign-in .account-role-picker label.selected strong { color: #294a33; }
 
 .entry-sign-in .entry-sign-in-form input {
   min-height: 54px;
@@ -150,17 +134,12 @@
 .entry-sign-in .entry-sign-in-form .message,
 .entry-sign-in .entry-sign-in-form .auth-error { color: #9b3f43; }
 
+@media (max-width: 980px) {
+  .entry-sign-in .welcome-nav { max-width: 500px; padding-inline: 20px; }
+  .entry-sign-in-main { display: block; max-width: 500px; margin: 22px auto 0; padding: 15px 20px 48px; }
+  .entry-sign-in-copy { display: none; }
+}
 @media (max-width: 760px) {
   .entry-sign-in { background: radial-gradient(circle at 90% 4%, rgba(116, 145, 99, .14), transparent 31%), #f7f3ea; }
   .entry-sign-in .entry-sign-in-form .card { padding: 28px 22px; border-radius: 20px; }
 }
-.role-actions { display: grid; gap: .75rem; margin-top: 1.5rem; }
-.entry-sign-in .entry-sign-in-form button.role-choice {
-  display: flex; justify-content: flex-start; gap: 1rem; padding: 1rem;
-  background: #faf8f1; color: #25312b; border: 1px solid #c9c9bd; text-align: start;
-}
-.entry-sign-in .entry-sign-in-form button.role-choice:hover { background: #eef3e9; color: #25312b; }
-.role-choice small { display: block; margin-top: .25rem; font-size: .875rem; font-weight: 400; }
-.role-choice strong { font-size: 1rem; }
-.auth-role-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.auth-role-summary button { min-height: 44px; text-decoration: underline; }

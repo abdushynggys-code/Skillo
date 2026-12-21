@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Card } from './Card';
 import { Icon } from './Icon';
 import { useI18n } from '../lib/i18n';
@@ -17,6 +17,8 @@ export function MonthlyBadgeAwards() {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [celebrating, setCelebrating] = useState('');
+  const celebrationTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(celebrationTimer.current), []);
 
   async function reload() {
     if (!classId) return;
@@ -35,7 +37,8 @@ export function MonthlyBadgeAwards() {
     try {
       await awardMonthlyBadge(classId, person.user_id, month);
       setCelebrating(person.user_id);
-      window.setTimeout(() => setCelebrating(''), 1800);
+      window.clearTimeout(celebrationTimer.current);
+      celebrationTimer.current = window.setTimeout(() => setCelebrating(''), 1800);
       await reload();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not award badge.');

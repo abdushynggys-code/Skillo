@@ -7,11 +7,9 @@ import { buildCourseUnits } from "../data/course/units";
 import { shuffled } from "../data/course/questionBank";
 import { CourseQuestionCard } from "../components/course/CourseQuestionCard";
 import { useI18n } from "../lib/i18n";
-import { usePlatform } from "../lib/platform";
 import { LearningAreaTabs } from "../components/LearningAreaTabs";
 export function MaterialPage({ params }: { params: { level: string; module: string } }) {
   const { t } = useI18n();
-  const { state } = usePlatform();
   const [seed] = useState(() => crypto.randomUUID());
   const [answers, setAnswers] = useState<boolean[]>([]);
   const level = courseLevels.find((l) => l === params.level);
@@ -58,8 +56,8 @@ export function MaterialPage({ params }: { params: { level: string; module: stri
             <p>
               {answers.filter(Boolean).length}/{answers.length}
             </p>
-            <Link href={state.classes.length ? "/homework" : "/materials"} className="text-link">
-              {t(state.classes.length ? "Open your assignment to submit your response" : "Explore more modules")}
+            <Link href="/materials" className="text-link">
+              {t("Explore more modules")}
             </Link>
           </>
         )}
