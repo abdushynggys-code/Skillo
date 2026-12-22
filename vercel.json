@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "english-boost-delta\\.vercel\\.app" }],
+      "destination": "https://skillo-learn.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "english-boost-delta\\.vercel\\.app" }],
       "destination": "https://skillo-learn.vercel.app/:path*",
