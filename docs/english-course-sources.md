@@ -1,6 +1,6 @@
 # English path content sources
 
-The English path uses the level and interest selected during the level check. It assembles 24 modules across A1–C2, varies question order per learner, and gives extra review in the weakest assessed skill. Lesson and completion IDs stay stable for saved progress.
+The English path uses the level and interest selected during the level check. It assembles 24 modules across A1–C2, varies topic and question order per learner and level, and gives extra review in the weakest assessed skill. Lesson and completion IDs stay stable for saved progress.
 
 The user-provided Access 2 photos, summarized in `docs/access2-homework.md`, informed the choice of practical language situations. Course stories, prompts, examples, and questions were written for Skillo and include everything needed to answer. No lesson requires the source book or refers to its pages.
 

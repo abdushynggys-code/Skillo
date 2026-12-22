@@ -69,6 +69,9 @@ for(const interest of ['everyday','school','travel','stories']){
  assert.doesNotMatch(unit.lessons.map(l=>`${l.text??''} ${l.writing_prompt??''}`).join(' '),/\b(?:Access\s*2|page\s*\d|pp?\.\s*\d)/i,'course needs no physical textbook');
 }
 assert.equal(interestStories.size,4,'interest changes the reading and not only the question order');
+const learnerTopicOrders=new Set(Array.from({length:12},(_,index)=>buildCourseUnits('A2','stories',`learner-${index}`)
+ .map(unit=>unit.lessons[0].questions[0].passage).join('|')));
+assert.ok(learnerTopicOrders.size>1,'learners with the same interest receive distinct, stable topic orders');
 const mixed=[];for(let i=0;i<12;i++){const q=nextPlacementQuestion(mixed);mixed.push({question_id:q.id,skill:q.skill,level:q.level,correct:i<6,assisted:false,skipped:false});}assert.equal(placementLength(mixed),20);
 const profile={id:'one',level:'A1',settings:{interest:'everyday',daily_minutes:10}};assert.equal(nextCourseStep({placement:profile,completions:completed,reviews:[]}).href,'/course/A2-everyday-unit1-day1');assert.equal(nextCourseStep({placement:null,completions:[],reviews:[]}),null);assert.equal(nextCourseStep({placement:profile,completions:path.flatMap(u=>u.lessons).map(l=>completion(l.id)),reviews:[]}),null);
 let card;let date=new Date(2026,9,24,12);for(const days of [1,3,7,14,28,28]){card=nextReview(card,'word',true,date);const due=new Date(date);due.setDate(due.getDate()+days);assert.equal(card.due_at,due.toISOString());date=due;}assert.equal(nextReview(card,'word',false,date).stage,0);

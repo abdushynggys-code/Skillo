@@ -38,7 +38,7 @@ export function buildCourseUnits(level: CourseLevel, interest: CourseInterest, s
     const guide = moduleGuides[level][index];
     const workshop = getWorkshop(level, index + 1);
     const writingTask = transferTasks[level]?.[index];
-    const context = interestContext(interest, index);
+    const context = interestContext(interest, index, `${seed}-${level}`);
     const pool = bank
       .filter((q) => Math.floor(Number(q.id.match(/\d+$/)?.[0]) / 25) === index)
       .map((q) => ({ ...q, id: `${prefix}-${q.id.split("-bank-")[1]}` }));

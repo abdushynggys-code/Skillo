@@ -119,8 +119,8 @@ const contexts: Record<CourseInterest, InterestContext[]> = {
   ],
 };
 
-export function interestContext(interest: CourseInterest, moduleIndex: number) {
-  return contexts[interest][moduleIndex];
+export function interestContext(interest: CourseInterest, moduleIndex: number, seed: string) {
+  return shuffled(contexts[interest], `${seed}-${interest}`)[moduleIndex];
 }
 
 export function contextQuestion(context: InterestContext, level: CourseLevel, prefix: string): CourseQuestion {
