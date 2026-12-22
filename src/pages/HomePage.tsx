@@ -85,7 +85,7 @@ export function HomePage() {
     } catch { /* A blocked storage setting should not block Home. */ }
   }, [platform.wallet.xp, platformLoading, platformError, session?.user.id]);
   const name = profile?.full_name.trim().split(/\s+/)[0] || (demo ? 'Alex' : '');
-  return <main className="home-dashboard">
+  return <div className="home-dashboard">
     <header className="home-dashboard-heading">
       <h1>{name ? t('Welcome, {name}.', { name }) : t('Welcome back.')}</h1>
       <p>{t('Your learning, your choice.')}</p>
@@ -97,5 +97,5 @@ export function HomePage() {
       <DailyQuestionCard home />
     </div>
     <SparkReveal details={reveal} onClose={() => setReveal(null)} />
-  </main>;
+  </div>;
 }
