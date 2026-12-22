@@ -1,12 +1,13 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+import type { Language } from './preferences';
 
 export type HelpMessage = { role: 'user' | 'model'; text: string };
 type HelpResponse = { text?: unknown; remaining?: unknown; error?: unknown };
 
-export async function askStudentHelp(question: string, history: HelpMessage[]) {
+export async function askStudentHelp(question: string, history: HelpMessage[], language: Language) {
   const { data, error } = await supabase.functions.invoke<HelpResponse>('ai', {
-    body: { mode: 'student_help', question, history: history.slice(-8) },
+    body: { mode: 'student_help', question, history: history.slice(-8), language },
   });
   if (typeof data?.error === 'string') throw new Error(data.error);
   if (error instanceof FunctionsHttpError) {

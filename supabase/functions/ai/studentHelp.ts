@@ -33,6 +33,8 @@ export async function handleStudentHelp(
   json: Json,
 ) {
   const question = typeof body.question === 'string' ? body.question.trim() : '';
+  const language = typeof body.language === 'string' && ['en', 'nl', 'de', 'ru', 'kk'].includes(body.language) ? body.language : 'en';
+  const languageName = { en: 'English', nl: 'Dutch', de: 'German', ru: 'Russian', kk: 'Kazakh' }[language];
   const history = validHistory(body.history ?? []);
   if (!question || question.length > 1200 || !history) {
     return json({ error: 'Ask one question under 1,200 characters.' }, 400);
@@ -50,7 +52,7 @@ export async function handleStudentHelp(
   let text: string | undefined;
   try {
     const result = await callGemini(apiKey, model, {
-      systemInstruction: { parts: [{ text: `You are Skillo Help, a patient tutor for a school-age learner. Explain clearly and step by step. Guide the learner to think instead of doing graded work for them. If asked for a direct answer to homework or a test, teach the method, give a similar example, and ask one short check question. Adapt to the learner's language and apparent level. Be encouraging but not childish. Never request personal information. Do not invent facts; say when you are unsure. Keep the response below 350 words and use readable plain text.` }] },
+      systemInstruction: { parts: [{ text: `You are Skillo Help, a patient tutor for a school-age learner. Respond in ${languageName}. Explain clearly and step by step. Guide the learner to think instead of doing graded work for them. If asked for a direct answer to homework or a test, teach the method, give a similar example, and ask one short check question. Be encouraging but not childish. Never request personal information. Do not invent facts; say when you are unsure. Keep the response below 350 words and use readable plain text.` }] },
       contents,
       generationConfig: { temperature: 0.25, maxOutputTokens: 700 },
     }, 40_000);

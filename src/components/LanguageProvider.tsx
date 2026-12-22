@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { LanguageContext, loadTranslations, translate } from '../lib/i18n';
-import { cachePreferences, defaultPreferences, readPreferences, savePreferences } from '../lib/preferences';
+import { cachePreferences, defaultPreferences, isLanguage, readPreferences, savePreferences } from '../lib/preferences';
 import type { Preferences } from '../lib/preferences';
 import { useLearning } from '../lib/learningContext';
 import { useClickSound } from '../lib/useClickSound';
@@ -45,7 +45,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (demo || !id || id !== session?.user.id) return;
     const value: Preferences = {
-      language: language ?? defaultPreferences.language,
+      language: isLanguage(language) ? language : defaultPreferences.language,
       learning_track: learning_track ?? defaultPreferences.learning_track,
       learning_level: learning_level ?? defaultPreferences.learning_level,
       sound_effects: sound_effects ?? defaultPreferences.sound_effects,

@@ -20,7 +20,8 @@
     "test": "npm run test:course && npm run test:quick && npm run test:sparks && node scripts/check-economy.cjs",
     "test:course": "node scripts/test-course.cjs",
     "test:sparks": "node scripts/test-sparks.cjs",
-    "test:quick": "node scripts/test-quick-practice.cjs"
+    "test:quick": "node scripts/test-quick-practice.cjs",
+    "test:localization": "node scripts/test-localization.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.3",

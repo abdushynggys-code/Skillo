@@ -23,9 +23,10 @@ const russianWords: Record<string, string> = {
   practise: 'практиковаться',
 };
 export function wordMeaning(word: Word, language: Language) {
+  if (language === 'nl') return translate(language, word.definition);
   if (language === 'kk') return word.translation_kk || word.definition_kk || translate(language, word.definition);
-  if (language === 'de') return word.translation || word.definition_de || word.definition;
-  if (language === 'ru') return word.translation_ru || russianWords[word.word] || word.definition_ru || word.definition;
+  if (language === 'de') return word.translation || word.definition_de || translate(language, word.definition);
+  if (language === 'ru') return word.translation_ru || russianWords[word.word] || word.definition_ru || translate(language, word.definition);
   return word.definition;
 }
 export function wordDefinition(word: Word, language: Language) {

@@ -23,6 +23,8 @@ import { sparkCollectionPhrases } from "../locales/sparkCollections";
 import { summaryPhrases } from "../locales/summary";
 import { tutorPhrases } from "../locales/tutor";
 import { writingPhrases } from "../locales/writing";
+import { localizationFixes } from "../locales/localizationFixes";
+import { dutchPhrases } from "../locales/nl";
 import type { PhraseMap, TranslationCatalog } from "./i18n";
 
 const phrases: PhraseMap = {
@@ -56,7 +58,9 @@ export const translationCatalog: TranslationCatalog = {
       ...legendPhrases,
       ...subjectPhrases,
       ...handwritingPhrases,
-    }).map(([key, value]) => [key.toLowerCase(), value]),
+      ...localizationFixes,
+    }).map(([key, value]) => [key.toLowerCase(), value.length === 3 ? [key, ...value] : value]),
   ),
   kazakh: kazakhPhrases,
+  dutch: dutchPhrases,
 };

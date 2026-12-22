@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export type Language = 'en' | 'de' | 'ru' | 'kk';
+export type Language = 'en' | 'nl' | 'de' | 'ru' | 'kk';
 export type Preferences = {
   language: Language;
   learning_track: 'access2' | 'language_arts';
@@ -13,7 +13,7 @@ export const defaultPreferences: Preferences = {
   learning_level: 'A2',
   sound_effects: false,
 };
-export const languageNames: Record<Language, string> = { en: 'English', de: 'Deutsch', ru: 'Русский', kk: 'Қазақша' };
+export const languageNames: Record<Language, string> = { en: 'English', nl: 'Nederlands', de: 'Deutsch', ru: 'Русский', kk: 'Қазақша' };
 const preferenceKey = 'englishboost-preferences';
 
 export function isLanguage(value: unknown): value is Language {
