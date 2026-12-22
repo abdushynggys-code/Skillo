@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skillo Home · design board</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./board-polish.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand">skillo <span>✳</span></span><span class="divider"></span><strong>Home design board</strong><span class="draft">DRAFT · design only</span></div>
+    <div class="top-actions">
+      <span id="save-status" role="status">Ready</span>
+      <button id="save" title="Save to this browser">Save</button>
+      <button id="download" title="Download an editable JSON sketch">Download sketch</button>
+      <button id="open" title="Open a saved JSON sketch">Open sketch</button>
+      <button id="export" class="primary" title="Export the board as a PNG image">Export PNG</button>
+      <input id="file" type="file" accept="application/json,.json" hidden />
+    </div>
+  </header>
+  <main>
+    <aside class="sidebar" aria-label="Sketch tools">
+      <p class="section-label">DRAW</p>
+      <div id="tools" class="tool-grid"></div>
+      <p class="section-label">COLOR</p>
+      <div id="colors" class="colors"></div>
+      <label class="size-label">Stroke size <input id="size" type="range" min="1" max="14" value="3" /><output id="size-value">3</output></label>
+      <hr />
+      <p class="section-label">BOARD</p>
+      <div class="sidebar-actions"><button id="desktop">Focus desktop</button><button id="mobile">Focus mobile</button><button id="fit">Fit both</button></div>
+      <div class="sidebar-actions"><button id="first-draft" hidden>Download saved first draft</button></div>
+      <div class="sidebar-actions"><button id="second-draft" hidden>Download saved revision 2</button></div>
+      <div class="sidebar-actions"><button id="third-draft" hidden>Download saved revision 3</button></div>
+      <div class="sidebar-actions"><button id="fourth-draft" hidden>Download saved revision 4</button></div>
+      <div class="sidebar-actions"><button id="fifth-draft" hidden>Download saved revision 5</button></div>
+      <div class="sidebar-actions"><button id="unlock">Focus Spark unlock</button><button id="replay-unlock">Replay unlock reveal</button></div>
+      <div class="sidebar-actions two"><button id="undo" title="Ctrl+Z">↶ Undo</button><button id="redo" title="Ctrl+Y">↷ Redo</button></div>
+      <div class="sidebar-actions two"><button id="zoom-in">＋ Zoom</button><button id="zoom-out">－ Zoom</button></div>
+      <div class="hint"><strong>How to mark this up</strong><p>Draw, circle, cross out, or add notes directly on the boards. Select any item to move it. Drag its square handle to resize. Double click text to edit it, or a Spark to switch its artwork preview.</p><p>Hold <kbd>Space</kbd> and drag to pan. Use the mouse wheel to zoom. Press <kbd>Delete</kbd> to remove a selected item.</p></div>
+    </aside>
+    <section class="workspace" aria-label="Drawing board">
+      <div class="workspace-head"><div><strong>Home dashboard · revision 6</strong><span>Calm Home sketches with an editable Spark unlock concept below. Layout is open for feedback.</span></div><span id="zoom-label">100%</span></div>
+      <div class="mobile-view-controls" aria-label="Board view controls"><button id="mobile-desktop">Desktop</button><button id="mobile-mobile">Mobile</button><button id="mobile-unlock">Unlock</button><button id="mobile-fit">Both</button><button id="mobile-pan">Pan</button><button id="mobile-zoom-out" aria-label="Zoom out">−</button><button id="mobile-zoom-in" aria-label="Zoom in">+</button></div>
+      <div id="viewport" class="viewport"><svg id="board" xmlns="http://www.w3.org/2000/svg" aria-label="Editable Home dashboard sketches"><g id="content"></g></svg></div>
+      <div class="workspace-foot"><span>Saved sketches stay in this browser. Download JSON to share your edits with me.</span><span id="object-count"></span></div>
+    </section>
+  </main>
+  <script type="module" src="./board.js"></script>
+</body>
+</html>

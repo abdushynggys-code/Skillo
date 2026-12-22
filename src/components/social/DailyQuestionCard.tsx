@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { answerToday, getToday, type DailyQuestion } from '../../lib/social';
 
-export function DailyQuestionCard() {
+export function DailyQuestionCard({ home = false }: { home?: boolean }) {
   const { t } = useI18n();
   const [question, setQuestion] = useState<DailyQuestion | null>(null);
   const [selection, setSelection] = useState<number | null>(null);
@@ -38,8 +38,8 @@ export function DailyQuestionCard() {
   }
 
   const answered = question?.choice !== undefined;
-  return <section className="card social-card" aria-labelledby="daily-title">
-    <header><h2 id="daily-title">{t('Question of the day')}</h2>
+  return <section className={`card social-card ${home ? 'home-question-card' : ''}`} aria-labelledby="daily-title">
+    <header><h2 id="daily-title">{t(home ? 'Daily Question' : 'Question of the day')}</h2>
       <small>{t('Advanced English')}{question && ' · ' + question.day + ' UTC'}</small></header>
     {error && <div role="alert"><p>{t(error)}</p><button className="secondary" onClick={() => reload(v => v + 1)}>{t('Refresh question')}</button></div>}
     {!error && !question && <p role="status">{t('Preparing today’s question…')}</p>}

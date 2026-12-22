@@ -1,0 +1,61 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+svg text[data-id] { pointer-events: bounding-box; }
+.spark-motion { transform-box: fill-box; transform-origin: 50% 85%; }
+[data-context="unlock-star"] { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-spark[data-family="fire"] .spark-motion { animation: spark-flame 2.8s ease-in-out infinite; }
+  .sketch-spark[data-family="fire"] .spark-glow { animation: spark-halo 2.8s ease-in-out infinite; }
+  .sketch-spark[data-family="seed"] .spark-motion { animation: spark-sway 4s ease-in-out infinite; }
+  #board.unlock-play [data-context="unlock-spark"] .spark-motion { animation: unlock-spark-in 850ms cubic-bezier(.2, 0, 0, 1) both; }
+  #board.unlock-play [data-context="unlock-spark"] .spark-glow { transform-box: fill-box; transform-origin: center; animation: unlock-glow 950ms ease-out both; }
+  #board.unlock-play [data-context="unlock-star"] { animation: unlock-star-in 700ms ease-out both; }
+  #board.unlock-play [data-phase="2"] { animation-delay: 110ms; }
+  #board.unlock-play [data-phase="3"] { animation-delay: 220ms; }
+}
+@keyframes unlock-spark-in {
+  0% { opacity: .2; transform: translateY(6px) scale(.82); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.07); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes unlock-glow {
+  0% { opacity: 0; transform: scale(.65); }
+  55% { opacity: .34; transform: scale(1.2); }
+  100% { opacity: .12; transform: scale(1); }
+}
+@keyframes unlock-star-in {
+  0% { opacity: 0; transform: translateY(5px) scale(.7); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes spark-flame {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.07); }
+}
+@keyframes spark-halo {
+  0%, 100% { opacity: .08; }
+  50% { opacity: .24; }
+}
+@keyframes spark-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.mobile-view-controls { display: none; }
+@media (max-width: 850px) {
+  .mobile-view-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 8px;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 1px solid #e1e7f0;
+  }
+  .mobile-view-controls button { flex: 0 0 auto; min-height: 40px; padding: 8px 10px; font-size: 12px; }
+}

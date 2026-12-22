@@ -7,6 +7,7 @@ import { sparkTiers, sandboxSparkCatalog } from "../data/streakSparks";
 import { sparkCollections } from "../data/sparkCollections";
 import { ShopSparkCard } from "../components/ShopSparkCard";
 import { ShopWallet } from "../components/ShopWallet";
+import { SparkReveal, type SparkRevealDetails } from "../components/SparkReveal";
 export function ShopPage() {
   const { state, refresh, error: walletError } = usePlatform();
   const { preview } = useLearning();
@@ -17,6 +18,7 @@ export function ShopPage() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [reveal, setReveal] = useState<SparkRevealDetails | null>(null);
   const request = useRef(0);
   const unlocked = sparkTiers.filter((group) => state.wallet.xp >= group.xp).length;
   async function reload() {
@@ -43,6 +45,8 @@ export function ShopPage() {
     if (tier > unlocked) setTier(Math.max(1, unlocked));
   }, [unlocked, tier]);
   async function buy(item: string) {
+    const selected = items.find(entry => entry.id === item);
+    const alreadyOwned = state.owned.includes(item);
     setBusy(item);
     setError("");
     setMessage("");
@@ -50,6 +54,7 @@ export function ShopPage() {
       await purchaseStreaker(item);
       await refresh();
       setMessage("Streak Spark equipped.");
+      if (selected && !alreadyOwned) setReveal({ kind: 'purchase', itemId: item, title: selected.title, tier: selected.tier });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not purchase item.");
     } finally {
@@ -65,6 +70,7 @@ export function ShopPage() {
         <p>{t("A little character for every day you show up. Collect a Spark and make it yours.")}</p>
       </div>
       <ShopWallet />
+      <SparkReveal details={reveal} onClose={() => setReveal(null)} />
       <div className="spark-tier-tabs spaced" role="group" aria-label={t("Spark tiers")}>
         {sparkTiers.map((group, index) => (
           <button

@@ -1,0 +1,48 @@
+.home-dashboard { width: min(100%, 1120px); margin: 0 auto; display: grid; gap: 20px; color: var(--theme-ink); }
+.home-dashboard-heading { margin-bottom: 6px; }
+.home-dashboard-heading h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
+.home-dashboard-heading p { margin: 0; color: var(--theme-soft); }
+.home-kicker { display: block; font-size: .76rem; font-weight: 750; letter-spacing: .08em; }
+.home-streak, .home-lesson, .home-daily-card, .home-question-card { border-radius: 22px; border: 1px solid var(--theme-border); }
+.home-streak { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; padding: clamp(20px, 3vw, 28px); background: var(--theme-surface); border-color: color-mix(in srgb, #d18b37 42%, var(--theme-border)); position: relative; overflow: hidden; }
+.home-streak::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 7% 25%, #e5a04820, transparent 33%); pointer-events: none; }
+.home-streak > * { position: relative; }
+.home-streak-art { display: flex; align-items: center; justify-content: center; }
+.home-streak-art .streaker { transform-origin: center; animation: home-spark-breathe 3.4s ease-in-out infinite; }
+.home-streak-copy .home-kicker { color: #ae6820; }
+.home-streak h2 { margin: 5px 0 3px; font-size: clamp(1.65rem, 2.6vw, 2.35rem); letter-spacing: -.03em; }
+.home-streak p { margin: 0; color: var(--theme-soft); }
+.home-streak-link { color: var(--theme-accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.home-streak-link:hover { text-decoration: underline; }
+.home-streak-stats { grid-column: 2 / -1; display: grid; grid-template-columns: auto minmax(80px, 1fr) auto; gap: 14px; align-items: center; font-size: .84rem; }
+.home-streak-stats div { display: flex; gap: 9px; align-items: baseline; }
+.home-streak-stats div span, .home-streak-stats > span { color: var(--theme-soft); }
+.home-streak-stats progress { width: 100%; height: 9px; accent-color: var(--theme-accent); }
+.home-lesson { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 36px); background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-accent) 28%, var(--theme-border)); }
+.home-lesson .home-kicker { color: var(--theme-accent); }
+.home-lesson h2 { margin: 12px 0 7px; font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+.home-lesson p { margin: 0; color: var(--theme-soft); }
+.home-lesson .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; flex-shrink: 0; min-height: 56px; padding: 14px 24px; border-radius: 13px; font-weight: 700; }
+.home-lesson .button.primary { background: var(--theme-accent); color: var(--theme-on-accent); }
+.home-daily-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.home-daily-card, .home-question-card { background: var(--theme-surface); padding: clamp(22px, 3vw, 30px); min-width: 0; }
+.home-daily-card { min-height: 225px; }
+.home-daily-card h2, .home-question-card h2 { margin: 0 0 20px; font-size: 1.4rem; line-height: 1.25; }
+.home-daily-card p { color: var(--theme-soft); }
+.home-question-card.social-card { gap: 14px; }
+.home-question-card header h2 { margin: 0; }
+.home-question-card header small { color: var(--theme-soft); }
+@keyframes home-spark-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.04); } }
+@media (max-width: 740px) {
+  .home-dashboard { gap: 16px; }
+  .home-streak { grid-template-columns: 64px minmax(0, 1fr); gap: 10px 14px; }
+  .home-streak-link { grid-column: 2; white-space: normal; }
+  .home-streak-stats { grid-column: 1 / -1; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+  .home-streak-stats progress { grid-column: 1 / -1; grid-row: 2; }
+  .home-lesson { display: grid; gap: 18px; }
+  .home-lesson .button { width: 100%; }
+  .home-daily-grid { grid-template-columns: 1fr; gap: 16px; }
+  .home-question-card { grid-row: 1; }
+  .home-daily-card { grid-row: 2; min-height: 160px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-streak-art .streaker { animation: none; } }
