@@ -8,15 +8,13 @@ import { useLearning } from '../lib/learningContext';
 import { useI18n } from '../lib/i18n';
 
 export function PracticePage() {
-  const { t, preferences } = useI18n();
+  const { t } = useI18n();
   const { data } = useLearning();
   const search = useSearch();
   const params = new URLSearchParams(search);
   const lessonId = params.get('lesson');
   const [topic, setTopic] = useState(params.get('topic') || 'All topics');
-  const [difficulty, setDifficulty] = useState(
-    !lessonId && preferences.learning_track === 'access2' && preferences.learning_level === 'A2' ? 'Beginner' : 'All levels',
-  );
+  const [difficulty, setDifficulty] = useState('All levels');
   const [started, setStarted] = useState(false);
   const [run, setRun] = useState(0);
   const lessonQuestions = data.questions.filter((q) => !lessonId || q.lesson_id === lessonId);

@@ -7,29 +7,30 @@ import { buildCourseUnits } from "../data/course/units";
 import { shuffled } from "../data/course/questionBank";
 import { CourseQuestionCard } from "../components/course/CourseQuestionCard";
 import { useI18n } from "../lib/i18n";
-import { LearningAreaTabs } from "../components/LearningAreaTabs";
+import { useCourse } from "../lib/course/context";
 export function MaterialPage({ params }: { params: { level: string; module: string } }) {
   const { t } = useI18n();
+  const { state } = useCourse();
   const [seed] = useState(() => crypto.randomUUID());
   const [answers, setAnswers] = useState<boolean[]>([]);
   const level = courseLevels.find((l) => l === params.level);
   const search = useSearch();
   const workshop = level && getWorkshop(level, Number(params.module));
-  const unit = level ? buildCourseUnits(level, "everyday")[Number(params.module) - 1] : null;
+  const unit = level ? buildCourseUnits(level, state.placement?.settings.interest ?? "everyday")[Number(params.module) - 1] : null;
   if (!unit)
     return (
       <section className="card">
         <h1>{t("Material not found")}</h1>
-        <Link href="/course">{t("Back to my path")}</Link>
+        <Link href="/materials">{t("Materials")}</Link>
       </section>
     );
   if (level && workshop && new URLSearchParams(search).get("practice") === "workshop")
-    return <><LearningAreaTabs group="path" active="materials" /><WorkshopPractice key={unit.id} workshop={workshop} level={level} moduleNumber={Number(params.module)} /></>;
+    return <WorkshopPractice key={unit.id} workshop={workshop} level={level} moduleNumber={Number(params.module)} />;
   const pool = shuffled(unit.lessons[0].questions, seed);
   const question = pool[answers.length];
   return (
     <div className="stack">
-      <LearningAreaTabs group="path" active="materials" />
+      <Link href="/materials" className="back-link">← {t("Materials")}</Link>
       <section className="card">
         <span className="eyebrow">
           {t("Level")} {levelNumber(unit.level)} · {t("Module")} {params.module}

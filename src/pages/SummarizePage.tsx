@@ -21,9 +21,7 @@ export function SummarizePage() {
   const [scenarioId, setScenarioId] = useState(params.get('scenario') ?? '');
   const options = summaryScenarios.filter((scenario) => scenario.level === level);
   const scenario = summaryScenarios.find((s) => s.id === scenarioId) ?? options[0] ?? summaryScenarios[0];
-  const homeworkId = data.homework.some((h) => h.id === params.get('homework')) ? params.get('homework') : null;
-  const suffix = homeworkId ? `?homework=${homeworkId}` : '';
-  const onAgain = () => navigate(`/summarize${suffix}`);
+  const onAgain = () => navigate('/summarize');
   return (
     <>
       <PageHeading
@@ -33,7 +31,7 @@ export function SummarizePage() {
       />
       {mode ? (
         <>
-          <Link href={`/summarize${suffix}`} className="back-link">
+          <Link href="/summarize" className="back-link">
             <Icon name="back" size={16} />
             {t('Back to challenges')}
           </Link>
@@ -66,16 +64,16 @@ export function SummarizePage() {
             </div>
           )}
           {mode.id === 'styles' ? (
-            <ResponseStyleChallenge onAgain={onAgain} homeworkId={homeworkId} />
+            <ResponseStyleChallenge onAgain={onAgain} homeworkId={null} />
           ) : mode.id === 'relevance' ? (
-            <RelevanceChallenge key={scenario.id} scenario={scenario} onAgain={onAgain} homeworkId={homeworkId} />
+            <RelevanceChallenge key={scenario.id} scenario={scenario} onAgain={onAgain} homeworkId={null} />
           ) : (
             <SummaryWriter
               key={`${mode.id}-${scenario.id}`}
               mode={mode.id}
               scenario={scenario}
               onAgain={onAgain}
-              homeworkId={homeworkId}
+              homeworkId={null}
             />
           )}
         </>
@@ -94,7 +92,7 @@ export function SummarizePage() {
             {summaryModes.map((item, index) => (
               <Link
                 key={item.id}
-                href={`/summarize?mode=${item.id}${homeworkId ? `&homework=${homeworkId}` : ''}`}
+                href={`/summarize?mode=${item.id}`}
                 className="summary-mode-card"
               >
                 <span>{index + 1}</span>

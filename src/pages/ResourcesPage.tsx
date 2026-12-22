@@ -7,10 +7,10 @@ import type { IconName } from '../components/Icon';
 
 const resources: { title: string; description: string; icon: IconName; href: string; external?: boolean }[] = [
   {
-    title: 'Your grammar toolkit',
-    description: 'Tenses, articles, word order, and explanations you can come back to.',
+    title: 'Material library',
+    description: 'Explore self-contained English topics and examples.',
     icon: 'file',
-    href: '/lessons',
+    href: '/materials',
   },
   {
     title: 'Your vocabulary collection',

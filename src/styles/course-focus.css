@@ -1,0 +1,56 @@
+.course-page-focused { max-width: 760px; padding-bottom: 48px; }
+.course-path-header { display: flex; justify-content: space-between; align-items: start; gap: 18px; margin-bottom: 18px; }
+.course-path-header > div { min-width: 0; }
+.course-path-kicker { margin: 0 0 5px; color: var(--theme-soft); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.course-path-header h1 { margin: 0; color: var(--theme-ink); font-size: clamp(28px, 4vw, 36px); line-height: 1.15; }
+.course-path-context { margin: 7px 0 0; color: var(--theme-soft); font-size: 13px; }
+.course-path-context span { margin-inline: 5px; }
+.course-path-retake { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-height: 40px; padding: 8px 12px; border: 1px solid var(--theme-border); border-radius: 10px; color: var(--theme-ink); background: var(--theme-surface); font-size: 12px; font-weight: 650; text-align: center; }
+.course-path-retake:hover { border-color: var(--theme-accent); }
+.course-path-review { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 15px; color: var(--theme-ink); font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.course-path-review svg:last-child { margin-inline-start: 2px; }
+.course-page-focused .course-path { display: grid; gap: 12px; }
+.course-page-focused .course-unit { margin: 0; border: 1px solid var(--theme-border); border-radius: 16px; background: var(--theme-surface); box-shadow: none; }
+.course-page-focused .course-unit > summary { display: grid; gap: 4px; min-height: 75px; padding-block: 14px 13px; padding-inline: 17px 46px; color: var(--theme-ink); background: var(--theme-surface); }
+.course-page-focused .course-unit[open] > summary { background: color-mix(in srgb, var(--theme-accent) 5%, var(--theme-surface)); }
+.course-page-focused .course-unit > summary::after { top: 19px; right: auto; inset-inline-end: 18px; font-size: 19px; }
+.course-page-focused .course-unit-meta { color: var(--theme-soft); font-size: 11px; font-weight: 650; letter-spacing: .025em; }
+.course-page-focused .course-unit-title { min-width: 0; overflow-wrap: anywhere; font-size: 17px; line-height: 1.3; }
+.course-page-focused .course-unit-count { color: var(--theme-soft); font-size: 11px; }
+.course-page-focused .course-lesson-list { margin: 0; padding: 6px 12px 12px; overflow: visible; list-style: none; }
+.course-page-focused .course-lesson-list li { width: 100%; margin: 0 !important; padding: 0; background: none; box-shadow: none; transition: none; }
+.course-page-focused .course-lesson-list li:not(:last-child)::after { top: 66px; left: auto; inset-inline-start: 36px; height: 18px; border-inline-start: 2px dashed var(--theme-border); background: none; pointer-events: none; }
+.course-page-focused .course-lesson-list li > a,
+.course-page-focused .course-lesson-list li > div { display: flex; min-height: 78px; gap: 13px; padding: 9px 12px; border: 1px solid transparent; border-radius: 13px; color: var(--theme-ink); transform: none; }
+.course-page-focused .course-lesson-list li > a:hover { background: var(--theme-surface-soft); transform: none; }
+.course-page-focused .course-lesson-list li.lesson-next > a { border-color: var(--theme-border); background: var(--theme-surface-soft); }
+.course-page-focused .course-node { flex: 0 0 50px; width: 50px; height: 50px; border-radius: 14px; background: var(--theme-surface-soft); color: var(--theme-soft); border: 1px solid var(--theme-border); box-shadow: none; }
+.course-page-focused .course-node.available { color: var(--theme-on-accent); background: var(--theme-accent); border-color: var(--theme-accent); }
+.course-page-focused .course-node.complete { color: var(--theme-accent); background: color-mix(in srgb, var(--theme-accent) 11%, var(--theme-surface)); border-color: color-mix(in srgb, var(--theme-accent) 30%, var(--theme-border)); }
+.course-page-focused .course-lesson-copy { min-width: 0; }
+.course-page-focused .course-lesson-copy strong { display: block; overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; }
+.course-page-focused .course-lesson-copy small { display: block; margin-top: 4px; color: var(--theme-soft); font-size: 12px; line-height: 1.4; }
+.course-page-focused .course-module-group { border: 1px solid var(--theme-border); border-radius: 13px; background: var(--theme-surface); }
+.course-page-focused .course-module-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 11px 16px; cursor: pointer; color: var(--theme-ink); font-weight: 650; }
+.course-page-focused .course-module-group > summary span { color: var(--theme-soft); font-size: 12px; }
+.course-page-focused .course-module-group > div { display: grid; gap: 12px; padding: 0 12px 12px; }
+.course-page-focused .course-completed-lessons { margin: 0 12px 12px; border-top: 1px solid var(--theme-border); }
+.course-page-focused .course-completed-lessons > summary { min-height: 42px; padding: 10px 4px; cursor: pointer; color: var(--theme-soft); font-size: 12px; font-weight: 650; }
+.course-page-focused .course-completed-lessons > .course-lesson-list { padding: 0; }
+.course-page-focused .course-path-focus,
+.course-page-focused .course-skill-details { margin-top: 14px; border: 1px solid var(--theme-border); border-radius: 13px; background: var(--theme-surface); box-shadow: none; }
+.course-page-focused .course-path-focus { padding: 15px 18px; }
+.course-page-focused .course-path-focus summary { cursor: pointer; font-weight: 650; }
+.course-page-focused .course-path-focus p { margin: 12px 0; color: var(--theme-soft); line-height: 1.6; }
+.course-page-focused .course-path-focus div { display: flex; flex-wrap: wrap; gap: 7px; }
+.course-page-focused .course-path-focus span { padding: 5px 9px; border-radius: 20px; background: var(--theme-surface-soft); font-size: 12px; }
+.course-page-focused :is(a, summary):focus-visible { outline: 3px solid var(--theme-accent); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .course-path-header { display: block; }
+  .course-path-retake { margin-top: 9px; min-height: 36px; }
+  .course-page-focused .course-unit > summary { padding-block: 13px 12px; padding-inline: 14px 42px; }
+  .course-page-focused .course-lesson-list { padding: 5px 7px 9px; }
+  .course-page-focused .course-lesson-list li > a,
+  .course-page-focused .course-lesson-list li > div { padding: 8px; }
+  .course-page-focused .course-lesson-list li:not(:last-child)::after { inset-inline-start: 32px; }
+}

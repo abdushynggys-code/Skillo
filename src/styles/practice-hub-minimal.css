@@ -1,0 +1,12 @@
+.practice-hub-section + .practice-hub-section { margin-block-start: 32px; }
+.practice-hub-section > h2 { margin: 0 0 12px; color: var(--ink); font-size: 17px; }
+.practice-hub-grid { gap: 10px; }
+.practice-hub-card { min-height: 92px; padding: 16px 18px; gap: 14px; }
+.practice-hub-card h3 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.35; }
+.practice-hub-card p { margin-block-start: 4px; line-height: 1.45; }
+.practice-hub-card .hub-icon { width: 42px; height: 42px; }
+.practice-hub-card:hover { transform: none; }
+@media (max-width: 520px) {
+  .practice-hub-card { min-height: 78px; padding: 13px 14px; }
+  .practice-hub-card p { font-size: 12px; }
+}

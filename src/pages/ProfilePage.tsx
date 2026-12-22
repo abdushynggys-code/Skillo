@@ -1,4 +1,5 @@
 import { GameProgress } from '../components/GameProgress';
+import { HomeProgress } from '../components/HomeProgress';
 import { useI18n } from '../lib/i18n';
 import { Link } from 'wouter';
 import { ProfileCard } from '../components/ProfileCard';
@@ -6,18 +7,18 @@ import { useLearning } from '../lib/learningContext';
 import { PageHeading } from '../components/PageHeading';
 import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
+import { FollowSummary } from '../components/profile/FollowSummary';
 
 export function ProfilePage() {
   const { t } = useI18n();
   const { session, profile } = useLearning();
 
   return (
-    <>
+    <div className="profile-page">
       <PageHeading
-        title={t('A space that’s all yours.')}
-        description={t('Your profile and your place in the Skillo journey.')}
+        title={t('My profile')}
+        description={t('Your progress and your community, in one place.')}
       />
-      <GameProgress />
       {session ? (
         <>
           <ProfileCard
@@ -29,15 +30,12 @@ export function ProfilePage() {
               },
             }}
           />
-          <div className="profile-card">
-            <span className="status-badge blue">
-              {t('Student account')}
-            </span>
-            <p className="profile-detail">{profile?.goal ?? 'Improve school grades'}</p>
-            <Link className="text-link" href="/settings">
-              {t('Edit your learning profile')} <Icon name="arrow" size={15} />
-            </Link>
-          </div>
+          <section className="profile-learning-stats" aria-labelledby="profile-stats-title">
+            <h2 id="profile-stats-title">{t('Learning stats')}</h2>
+            <HomeProgress />
+            <GameProgress />
+          </section>
+          <FollowSummary />
         </>
       ) : (
         <Card className="profile-card">
@@ -49,6 +47,6 @@ export function ProfilePage() {
           </Link>
         </Card>
       )}
-    </>
+    </div>
   );
 }

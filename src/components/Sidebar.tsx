@@ -7,7 +7,7 @@ import { BrandMark } from "./BrandMark";
 
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [location] = useLocation();
-  const { t, preferences } = useI18n();
+  const { t } = useI18n();
   const drawer = useNavigationDrawer(open, onClose);
   return (
     <>
@@ -33,7 +33,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                 item.href === "/"
                   ? location === "/"
                   : item.href === "/course"
-                      ? location.startsWith("/course") || location.startsWith("/materials") || location === "/placement"
+                      ? location.startsWith("/course") || location === "/placement"
                       : item.href === "/learn"
                         ? isPracticePath(location)
                         : location.startsWith(item.href);
@@ -46,18 +46,12 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                   onClick={onClose}
                 >
                   <Icon name={item.icon} size={20} />
-                  <span>{t(item.href === "/book" && preferences.learning_track === "language_arts" ? "My learning" : item.label)}</span>
+                  <span>{t(item.label)}</span>
                   {active && <span className="active-dot" />}
                 </Link>
               );
             })}
         </nav>
-        <div className="sidebar-bottom">
-          <Link href="/settings" className={`nav-item ${location === "/settings" ? "active" : ""}`} onClick={onClose}>
-            <Icon name="settings" />
-            <span>{t("Settings")}</span>
-          </Link>
-        </div>
       </aside>
     </>
   );

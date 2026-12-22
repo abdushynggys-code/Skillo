@@ -33,23 +33,10 @@ export function PreferencesForm() {
       </button>)}
     </div>
     <p className="preference-hint">{t('English practice stays in English. You can change this any time.')}</p>
-    <div className="preference-focus">
-      <h2>{t('What would you like to work on?')}</h2>
-      <div className="focus-choices">
-        <button type="button" className={`focus-choice ${draft.learning_track === 'access2' ? 'selected' : ''}`}
-          onClick={() => setDraft({ ...draft, learning_track: 'access2' })} aria-pressed={draft.learning_track === 'access2'}>
-          <Icon name="book" /><span><strong>{t('Learning English')}</strong><small>{t('Your personal English course')}</small></span>
-        </button>
-        <button type="button" className={`focus-choice ${draft.learning_track === 'language_arts' ? 'selected' : ''}`}
-          onClick={() => setDraft({ ...draft, learning_track: 'language_arts' })} aria-pressed={draft.learning_track === 'language_arts'}>
-          <Icon name="pen" /><span><strong>{t('Clear writing & summarizing')}</strong><small>{t('Language arts · including native speakers')}</small></span>
-        </button>
-      </div>
-      <label className="sound-setting"><input type="checkbox" checked={draft.sound_effects}
-        onChange={(event) => setDraft({ ...draft, sound_effects: event.target.checked })} />
-        <span><strong>{t('Click sounds')}</strong><small>{t('Soft clicks and pops. Off by default.')}</small></span>
-      </label>
-    </div>
+    <label className="sound-setting"><input type="checkbox" checked={draft.sound_effects}
+      onChange={(event) => setDraft({ ...draft, sound_effects: event.target.checked })} />
+      <span><strong>{t('Click sounds')}</strong><small>{t('Soft clicks and pops. Off by default.')}</small></span>
+    </label>
     {error && <p className="message" role="alert">{error}</p>}
     {saved && <p role="status">{t('Settings saved.')}</p>}
     <div className="button-row spaced"><button disabled={busy} onClick={() => void submit()}>

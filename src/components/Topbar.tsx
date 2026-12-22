@@ -1,26 +1,22 @@
 import { useEffect } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Icon } from "./Icon";
 import { ProfileMenu } from "./ProfileMenu";
 import { useI18n } from "../lib/i18n";
-import { NotificationMenu } from "./NotificationMenu";
 import { Streaker } from "./Streaker";
 import { pageLabel } from "../lib/navigation";
 import { BrandMark } from "./BrandMark";
 
-export function Topbar({ onMenu }: { onMenu: () => void }) {
-  const { t, preferences } = useI18n();
+export function Topbar() {
+  const { t } = useI18n();
   const [location] = useLocation();
-  const label = t(location === "/book" && preferences.learning_track === "language_arts" ? "My learning" : pageLabel(location));
+  const label = t(pageLabel(location));
   useEffect(() => {
     document.title = "Skillo";
   }, []);
   return (
     <header className="topbar simple-topbar">
       <div className="topbar-title">
-        <button className="icon-button mobile-menu" aria-label={t("Open navigation")} onClick={onMenu}>
-          <Icon name="menu" />
-        </button>
         <span className="desktop-topbar-label">{label}</span>
         <span className="mobile-topbar-brand">
           <BrandMark size={26} />
@@ -29,8 +25,10 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
       </div>
       <div className="topbar-right">
         <Streaker />
-        <NotificationMenu />
         <ProfileMenu />
+        <Link href="/settings" className="icon-button topbar-settings" aria-label={t("Settings")} aria-current={location === '/settings' ? 'page' : undefined}>
+          <Icon name="settings" size={20} />
+        </Link>
       </div>
     </header>
   );

@@ -6,20 +6,13 @@ import { useLearning } from '../lib/learningContext';
 import { useI18n } from '../lib/i18n';
 
 export function ReadingPage() {
-  const { t, preferences } = useI18n();
+  const { t } = useI18n();
   const { data } = useLearning();
   return (
     <>
       <PageHeading title={t('Reading Room')} description={t('Read, notice, understand.')} />
       <div className="resource-grid">
-        {data.passages
-          .filter(
-            (p) =>
-              preferences.learning_track === 'language_arts' ||
-              preferences.learning_level !== 'A2' ||
-              p.level.startsWith('A2'),
-          )
-          .map((passage, i) => (
+        {data.passages.map((passage, i) => (
             <Card key={passage.id} className="reading-preview">
               <div className={`reading-cover cover-${i % 2}`}>
                 <Icon name={i % 2 ? 'sparkles' : 'book'} size={46} />

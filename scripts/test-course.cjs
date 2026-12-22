@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true}}).outputText,f);
 const {buildQuestionBank}=require('../src/data/course/questionBank.ts');
-const {buildCourseUnits,buildLearningPath}=require('../src/data/course/units.ts');
+const {buildCourseUnits,buildLearningPath,buildPersonalLearningPath}=require('../src/data/course/units.ts');
 const {courseLevels,questionCount,assessmentQuestionCount}=require('../src/lib/course/levels.ts');
 const {nextPlacementQuestion,placementLength}=require('../src/lib/course/placement.ts');
 const {estimatePlacement,nextReview,isLessonUnlocked,courseStats,shouldStretch}=require('../src/lib/course/progress.ts');
@@ -52,6 +52,23 @@ for(const level of courseLevels){const bank=buildQuestionBank(level);assert.equa
 function placement(mode){const answers=[];let question;while((question=nextPlacementQuestion(answers,'one'))){assert.ok(!answers.some(a=>a.question_id===question.id));answers.push({question_id:question.id,skill:question.skill,level:question.level,correct:mode!=='wrong',assisted:mode==='assisted',skipped:false});assert.ok(answers.length<=30);}assert.equal(answers.length,placementLength(answers));return {answers,...estimatePlacement(answers)};}
 assert.equal(placement('right').answers.length,15);assert.equal(placement('right').level,'C2');assert.equal(placement('wrong').answers.length,30);assert.equal(placement('wrong').level,'A1');assert.equal(placement('assisted').level,'A1');assert.notEqual(nextPlacementQuestion([],'one').id,nextPlacementQuestion([],'two').id);
 const path=buildLearningPath('A1','everyday','one');assert.equal(path.length,24);assert.equal(buildLearningPath('B2','travel').length,12);const completed=path.slice(0,4).flatMap(u=>u.lessons).map(l=>completion(l.id));assert.ok(isLessonUnlocked(path,completed,'A2-everyday-unit1-day1'));assert.ok(!isLessonUnlocked(path,completed.slice(0,-1),'A2-everyday-unit1-day1'));
+const personalPlacement={id:'personal-reader',level:'A2',settings:{interest:'stories',daily_minutes:10},skill_levels:{grammar:'A2',vocabulary:'A2',reading:'A1',listening:'B1'},answers:[]};
+const personalPath=buildPersonalLearningPath(personalPlacement);
+const focusedReading=personalPath[0].lessons[5].questions.filter(q=>q.skill==='reading').length;
+const balancedReading=buildCourseUnits('A2','stories','personal-reader')[0].lessons[5].questions.filter(q=>q.skill==='reading').length;
+assert.ok(focusedReading>balancedReading,`weakest skill gets more review practice (${focusedReading} versus ${balancedReading})`);
+assert.deepEqual(personalPath[0].lessons[5].questions.map(q=>q.id),buildPersonalLearningPath(personalPlacement)[0].lessons[5].questions.map(q=>q.id),'personal path stays stable for progress');
+const interestStories=new Set();
+for(const interest of ['everyday','school','travel','stories']){
+ const unit=buildCourseUnits('A1',interest,'topic-check')[0];
+ const intro=unit.lessons[0];
+ assert.match(intro.source_url,/^https:\/\/en\.wikipedia\.org\/wiki\//);
+ assert.ok(intro.text.includes(intro.questions[0].passage),'source-informed question has its answer in the lesson');
+ assert.ok(unit.lessons[4].writing_prompt.includes('You can '),'writing task adapts to the learner setting');
+ interestStories.add(intro.questions[0].passage);
+ assert.doesNotMatch(unit.lessons.map(l=>`${l.text??''} ${l.writing_prompt??''}`).join(' '),/\b(?:Access\s*2|page\s*\d|pp?\.\s*\d)/i,'course needs no physical textbook');
+}
+assert.equal(interestStories.size,4,'interest changes the reading and not only the question order');
 const mixed=[];for(let i=0;i<12;i++){const q=nextPlacementQuestion(mixed);mixed.push({question_id:q.id,skill:q.skill,level:q.level,correct:i<6,assisted:false,skipped:false});}assert.equal(placementLength(mixed),20);
 const profile={id:'one',level:'A1',settings:{interest:'everyday',daily_minutes:10}};assert.equal(nextCourseStep({placement:profile,completions:completed,reviews:[]}).href,'/course/A2-everyday-unit1-day1');assert.equal(nextCourseStep({placement:null,completions:[],reviews:[]}),null);assert.equal(nextCourseStep({placement:profile,completions:path.flatMap(u=>u.lessons).map(l=>completion(l.id)),reviews:[]}),null);
 let card;let date=new Date(2026,9,24,12);for(const days of [1,3,7,14,28,28]){card=nextReview(card,'word',true,date);const due=new Date(date);due.setDate(due.getDate()+days);assert.equal(card.due_at,due.toISOString());date=due;}assert.equal(nextReview(card,'word',false,date).stage,0);

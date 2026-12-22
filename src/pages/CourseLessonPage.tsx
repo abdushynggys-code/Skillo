@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { useCourse } from "../lib/course/context";
 import { useI18n } from "../lib/i18n";
-import { buildLearningPath } from "../data/course/units";
+import { buildPersonalLearningPath } from "../data/course/units";
 import { isLessonUnlocked, localDay, shouldStretch } from "../lib/course/progress";
 import type { CourseLesson } from "../lib/course/types";
 import { dueQuestions } from "../lib/course/reviews";
@@ -35,7 +35,7 @@ export function CourseLessonPage({ params }: { params: { id: string } }) {
         </Link>
       </section>
     );
-  const units = buildLearningPath(state.placement.level, state.placement.settings.interest, state.placement.id);
+  const units = buildPersonalLearningPath(state.placement);
   const review: CourseLesson = {
     id: `review:${localDay()}`,
     title: "Remember and review",

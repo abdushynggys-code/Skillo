@@ -4,15 +4,11 @@ import type { ConciseAttempt } from './summaryTypes';
 import type {
   Attempt,
   Draft,
-  Feedback,
-  Homework,
-  HomeworkSubmission,
   Lesson,
   LessonProgress,
   Passage,
   Profile,
   Question,
-  TutoringSession,
   Word,
   WordProgress,
   Workspace,
@@ -67,15 +63,6 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
       .returns<Attempt[]>(),
     supabase.from('student_vocabulary').select('*').eq('user_id', userId).returns<WordProgress[]>(),
     supabase.from('writing_submissions').select('*').eq('user_id', userId).returns<Draft[]>(),
-    supabase.from('homework_assignments').select('*').eq('user_id', userId).order('due_at').returns<Homework[]>(),
-    supabase.from('homework_submissions').select('*').eq('user_id', userId).returns<HomeworkSubmission[]>(),
-    supabase.from('tutor_feedback').select('*').eq('user_id', userId).returns<Feedback[]>(),
-    supabase
-      .from('tutoring_sessions')
-      .select('*')
-      .eq('user_id', userId)
-      .order('starts_at')
-      .returns<TutoringSession[]>(),
     supabase
       .from('concise_attempts')
       .select('*')
@@ -97,18 +84,19 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
     readings,
     wordProgress,
     drafts,
-    homework,
-    submissions,
-    feedback,
-    sessions,
     conciseAttempts,
   ] = results;
+  const visibleLessons = (lessons.data ?? []).filter((lesson) =>
+    !lesson.id.startsWith('access2-') && !lesson.book_unit && !lesson.book_page);
+  const visibleLessonIds = new Set(visibleLessons.map((lesson) => lesson.id));
   return {
-    lessons: lessons.data ?? [],
-    questions: questions.data ?? [],
-    vocabulary: vocabulary.data ?? [],
-    passages: passages.data ?? [],
-    writing: writing.data ?? [],
+    lessons: visibleLessons,
+    questions: (questions.data ?? []).filter((question) =>
+      !question.id.startsWith('access2-') && visibleLessonIds.has(question.lesson_id)),
+    vocabulary: (vocabulary.data ?? []).filter((word) => !word.id.startsWith('access2-')),
+    passages: (passages.data ?? []).filter((passage) =>
+      !passage.id.startsWith('access2-') && !passage.level.includes('Access 2')),
+    writing: (writing.data ?? []).filter((assignment) => !assignment.id.startsWith('access2-')),
     lessonProgress: lessonProgress.data ?? [],
     subjectProgress: subjectProgress.data ?? [],
     attempts: [
@@ -117,10 +105,10 @@ export async function loadWorkspace(userId: string): Promise<Workspace> {
     ].sort((a, b) => b.created_at.localeCompare(a.created_at)),
     wordProgress: wordProgress.data ?? [],
     drafts: drafts.data ?? [],
-    homework: homework.data ?? [],
-    submissions: submissions.data ?? [],
-    feedback: feedback.data ?? [],
-    sessions: sessions.data ?? [],
+    homework: [],
+    submissions: [],
+    feedback: [],
+    sessions: [],
     conciseAttempts: conciseAttempts.data ?? [],
   };
 }

@@ -9,7 +9,7 @@ export const sandboxProfile = (role: "student" | "tutor"): Profile => ({
   goal: "Test the learning experience",
   weekly_target: 3,
   language: "en",
-  learning_track: "access2",
+  learning_track: "language_arts",
   learning_level: "A2",
   sound_effects: false,
 });

@@ -7,15 +7,12 @@ import { useLearning } from '../lib/learningContext';
 import { useI18n } from '../lib/i18n';
 
 export function WritingPage() {
-  const { t, preferences } = useI18n();
+  const { t } = useI18n();
   const { data } = useLearning();
   const requested = new URLSearchParams(useSearch()).get('assignment');
   const [selected, setSelected] = useState('');
   const assignment =
     data.writing.find((w) => w.id === (selected || requested)) ??
-    (preferences.learning_track === 'access2' && preferences.learning_level === 'A2'
-      ? data.writing.find((w) => w.id === 'w3')
-      : undefined) ??
     data.writing[0];
   return (
     <>

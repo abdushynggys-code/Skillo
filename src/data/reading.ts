@@ -37,7 +37,7 @@ export const passages: Passage[] = [
         options: [],
         answer: 'He returned to help someone else.',
         explanation:
-          'At first he needed help. On his second visit he became a helper. Your tutor can discuss other ways to express this answer.',
+          'At first he needed help. On his second visit he became a helper. You can explain this change in your own words.',
       },
       {
         id: 'r1q4',
@@ -70,7 +70,7 @@ export const passages: Passage[] = [
         id: 'r2q2',
         prompt: 'What starts the conversation?',
         options: [
-          'A homework question',
+          'A question about the weather',
           'Mila’s comment about the drawing',
           'The teacher’s instructions',
           'An argument about a chair',
@@ -97,11 +97,11 @@ export const passages: Passage[] = [
 export const writingAssignments: WritingAssignment[] = [
   {
     id: 'w1',
-    title: 'Should students have less homework?',
+    title: 'What would you choose to learn next?',
     format: 'Opinion paragraph',
     min_words: 120,
     instructions:
-      'Write 120–150 words explaining your opinion. Start with a clear topic sentence, give two reasons and one example, use a linking word, and finish with a conclusion.',
+      'Write 120–150 words about a skill or topic you want to explore. Explain your choice with two reasons and one example, then finish with a conclusion.',
   },
   {
     id: 'w2',

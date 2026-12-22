@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { Link, Redirect, useLocation, useSearch } from "wouter";
+import { Redirect, useLocation, useSearch } from "wouter";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { Icon } from "./Icon";
@@ -12,21 +12,37 @@ import { PageLoading } from "./PageLoading";
 import { ExperimentalTools } from "./ExperimentalTools";
 import { LegendBar } from "./LegendBar";
 import { activateSavedAppearance, applyPublicAppearance } from "../lib/appearance";
+import { readDeviceSettings, pulseHaptic } from "../lib/deviceSettings";
+import { usePlatform } from "../lib/platform";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
   const search = useSearch();
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const { t } = useI18n();
   const { data, loading, error, refresh, session, profile, demo, preview, notice, setNotice } = useLearning();
+  const { state: platform, loading: platformLoading } = usePlatform();
+  const latestNotification = useRef<string | null>(null);
   const dataAvailable = data.lessons.length > 0;
+  useEffect(() => {
+    const hapticOnTap = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !(event.target instanceof Element)) return;
+      if (event.target.closest('button:not(:disabled), a[href], input[type="checkbox"]:not(:disabled)')) pulseHaptic();
+    };
+    document.addEventListener("pointerup", hapticOnTap, true);
+    return () => document.removeEventListener("pointerup", hapticOnTap, true);
+  }, []);
+  useEffect(() => {
+    if (platformLoading) return;
+    const newest = platform.notifications.find((item) => !item.read_at);
+    if (latestNotification.current !== null && newest && newest.id !== latestNotification.current
+      && readDeviceSettings().inAppAlerts) setNotice(t(newest.title));
+    latestNotification.current = newest?.id ?? "";
+  }, [platform.notifications, platformLoading, setNotice, t]);
   useEffect(() => {
     if (session) activateSavedAppearance();
     else applyPublicAppearance();
   }, [session]);
   useEffect(() => {
-    setMenuOpen(false);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [location]);
@@ -42,9 +58,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         {t("Skip to content")}
       </a>
-      <Sidebar open={menuOpen} onClose={closeMenu} />
+      <Sidebar open={false} onClose={() => undefined} />
       <div className="main-shell">
-        <Topbar onMenu={() => setMenuOpen(true)} />
+        <Topbar />
         <main className="main-content" id="main-content" tabIndex={-1}>
           {!loading && <LegendBar />}
           {loading ? (
@@ -73,14 +89,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="demo-notice">
               <Icon name="shield" size={15} />
               <span>{t("Developer sandbox · Sample learning data. Changes last for this visit.")}</span>
-              <Link href="/settings">
-                {t("Settings")} <Icon name="arrow" size={13} />
-              </Link>
             </div>
           )}
         </main>
       </div>
-      <MobileNavigation onMore={() => setMenuOpen(!menuOpen)} onNavigate={closeMenu} moreOpen={menuOpen} />
+      <MobileNavigation />
       {notice && (
         <div className="toast" role="status">
           <Icon name="bell" size={18} />

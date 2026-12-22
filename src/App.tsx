@@ -1,7 +1,7 @@
 import { PlatformProvider } from "./components/PlatformProvider";
 import { lazy, Suspense } from "react";
 import { PageLoading } from "./components/PageLoading";
-import { Route, Switch, useLocation } from "wouter";
+import { Redirect, Route, Switch, useLocation } from "wouter";
 import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import { LearningProvider } from "./components/LearningProvider";
 import { AppShell } from "./components/AppShell";
@@ -20,18 +20,14 @@ const MaterialPage = lazy(() => import("./pages/MaterialPage").then((module) => 
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })));
 const SignInPage = lazy(() => import("./pages/SignInPage").then((module) => ({ default: module.SignInPage })));
 const ProfilePage = lazy(() => import("./pages/ProfilePage").then((module) => ({ default: module.ProfilePage })));
-const LessonsPage = lazy(() => import("./pages/LessonsPage").then((module) => ({ default: module.LessonsPage })));
-const LessonPage = lazy(() => import("./pages/LessonPage").then((module) => ({ default: module.LessonPage })));
 const PracticePage = lazy(() => import("./pages/PracticePage").then((module) => ({ default: module.PracticePage })));
 const VocabularyPage = lazy(() => import("./pages/VocabularyPage").then((module) => ({ default: module.VocabularyPage })));
 const ReadingPage = lazy(() => import("./pages/ReadingPage").then((module) => ({ default: module.ReadingPage })));
 const ReadingActivityPage = lazy(() => import("./pages/ReadingActivityPage").then((module) => ({ default: module.ReadingActivityPage })));
 const WritingPage = lazy(() => import("./pages/WritingPage").then((module) => ({ default: module.WritingPage })));
-const HomeworkPage = lazy(() => import("./pages/HomeworkPage").then((module) => ({ default: module.HomeworkPage })));
 const ProgressPage = lazy(() => import("./pages/ProgressPage").then((module) => ({ default: module.ProgressPage })));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage").then((module) => ({ default: module.ResourcesPage })));
 const SettingsPage = lazy(() => import("./pages/SettingsPage").then((module) => ({ default: module.SettingsPage })));
-const BookPage = lazy(() => import("./pages/BookPage").then((module) => ({ default: module.BookPage })));
 const PracticeHubPage = lazy(() => import("./pages/PracticeHubPage").then((module) => ({ default: module.PracticeHubPage })));
 const SummarizePage = lazy(() => import("./pages/SummarizePage").then((module) => ({ default: module.SummarizePage })));
 const SpeakingPage = lazy(() => import("./pages/SpeakingPage").then(module => ({ default: module.SpeakingPage })));
@@ -62,20 +58,20 @@ export default function App() {
                   <Route path="/scan" component={StudentScanPage} />
                   <Route path="/sign-in" component={SignInPage} />
                   <Route path="/profile" component={ProfilePage} />
-                  <Route path="/book" component={BookPage} />
+                  <Route path="/book"><Redirect to="/course" replace /></Route>
                   <Route path="/learn" component={PracticeHubPage} />
                   <Route path="/summarize" component={SummarizePage} />
                   <Route path="/speaking" component={SpeakingPage} />
                   <Route path="/social" component={SocialPage} />
                   <Route path="/help" component={HelpPage} />
-                  <Route path="/lessons" component={LessonsPage} />
-                  <Route path="/lessons/:id" component={LessonPage} />
+                  <Route path="/lessons"><Redirect to="/course" replace /></Route>
+                  <Route path="/lessons/:id"><Redirect to="/course" replace /></Route>
                   <Route path="/practice" component={PracticePage} />
                   <Route path="/vocabulary" component={VocabularyPage} />
                   <Route path="/reading" component={ReadingPage} />
                   <Route path="/reading/:id" component={ReadingActivityPage} />
                   <Route path="/writing" component={WritingPage} />
-                  <Route path="/homework" component={HomeworkPage} />
+                  <Route path="/homework"><Redirect to="/learn" replace /></Route>
                   <Route path="/progress" component={ProgressPage} />
                   <Route path="/resources" component={ResourcesPage} />
                   <Route path="/settings" component={SettingsPage} />

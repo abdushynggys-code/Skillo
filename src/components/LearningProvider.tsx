@@ -66,10 +66,6 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     userId,
     preview || authLoading,
     [
-      "homework_assignments",
-      "homework_submissions",
-      "tutor_feedback",
-      "tutoring_sessions",
       "lessons",
       "subject_progress",
       "quiz_questions",
@@ -95,7 +91,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  const exploreDemo = async (role: "student" | "tutor" = "student") => {
+  const exploreDemo = async () => {
     if (!userId) throw new Error("Developer access required");
     const access = await supabase.from("developer_accounts").select("user_id").eq("user_id", userId).maybeSingle();
     if (access.error || !access.data) throw new Error("Developer access required");
@@ -106,7 +102,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
       if (version !== request.current) return;
       setSandboxMode(true);
       setPreview(true);
-      setProfile(sandboxProfile(role));
+      setProfile(sandboxProfile("student"));
       setData(demoWorkspace());
       setError("");
       setLoadedUserId(userId);

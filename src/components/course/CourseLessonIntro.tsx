@@ -10,7 +10,7 @@ export function CourseLessonIntro({ lesson, onContinue }: { lesson: CourseLesson
       </div>
       {lesson.source_url && (
         <a href={lesson.source_url} target="_blank" rel="noreferrer">
-          {t("Explore the grammar reference")} ↗
+          {t(lesson.kind === "story" ? "Explore the topic on Wikipedia" : "Explore the grammar reference")} ↗
         </a>
       )}
       <button className="spaced" onClick={onContinue}>

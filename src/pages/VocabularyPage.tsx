@@ -25,9 +25,6 @@ export function VocabularyPage() {
   const themes = [...new Set(data.vocabulary.map((w) => w.theme))];
   const words = data.vocabulary.filter(
     (w) =>
-      (preferences.learning_track === 'language_arts' ||
-        preferences.learning_level !== 'A2' ||
-        w.difficulty === 'A2') &&
       (theme === 'All themes' || w.theme === theme) &&
       (!review ||
         data.wordProgress.some((p) => p.vocabulary_id === w.id && (!p.known || new Date(p.review_at) <= new Date()))),

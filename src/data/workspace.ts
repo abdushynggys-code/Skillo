@@ -6,19 +6,14 @@ import { starterWords } from './starterWords';
 import { starterQuestions } from './starterQuestions';
 import { starterReading } from './starterReading';
 import type { Workspace } from '../lib/types';
-import { accessLessons } from './access2/lessons';
-import { accessQuestions } from './access2/questions';
-import { accessWords } from './access2/vocabulary';
-import { accessPassages } from './access2/reading';
-import { accessWriting } from './access2/writing';
 
 export function emptyWorkspace(): Workspace {
   return {
-    lessons: [...accessLessons, ...lessons],
-    questions: [...accessQuestions, ...starterQuestions, ...questions],
-    vocabulary: [...accessWords, ...starterWords, ...vocabulary],
-    passages: [...accessPassages, starterReading, ...passages],
-    writing: [...accessWriting, ...writingAssignments],
+    lessons,
+    questions: [...starterQuestions, ...questions],
+    vocabulary: [...starterWords, ...vocabulary],
+    passages: [starterReading, ...passages],
+    writing: writingAssignments,
     lessonProgress: [],
     subjectProgress: [],
     attempts: [],
@@ -36,9 +31,6 @@ export function demoWorkspace(): Workspace {
   const data = emptyWorkspace();
   const today = new Date();
   const daysAgo = (days: number) => new Date(today.getTime() - days * 86400000).toISOString();
-  const sessionDate = new Date(today);
-  sessionDate.setDate(today.getDate() + 1);
-  sessionDate.setHours(16, 0, 0, 0);
   return {
     ...data,
     lessonProgress: [
@@ -71,21 +63,5 @@ export function demoWorkspace(): Workspace {
     wordProgress: vocabulary
       .slice(0, 4)
       .map((word) => ({ vocabulary_id: word.id, known: true, review_at: daysAgo(-3), updated_at: daysAgo(2) })),
-    sessions: [
-      { id: 'demo-session', user_id: 'demo', starts_at: sessionDate.toISOString(), duration: 60, meeting_url: '' },
-    ],
-    homework: [
-      {
-        id: 'demo-h1',
-        user_id: 'demo',
-        lesson_id: 'week-3',
-        title: 'A day at your school',
-        instructions:
-          'Write eight sentences about your school day. Include two questions and two negatives. Try the Sentence Structure quiz first.',
-        due_at: daysAgo(-3).slice(0, 10),
-        material_url: '',
-        practice_path: '/practice?lesson=week-3',
-      },
-    ],
   };
 }

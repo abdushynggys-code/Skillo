@@ -3,7 +3,6 @@ import { PageHeading } from '../components/PageHeading';
 import { Icon } from '../components/Icon';
 import type { IconName } from '../components/Icon';
 import { useI18n } from '../lib/i18n';
-import { LearningAreaTabs } from '../components/LearningAreaTabs';
 
 const activities: { path: string; title: string; description: string; icon: IconName }[] = [
   { path: '/speaking', title: 'Speaking practice', description: 'Have a conversation and try your answer again.', icon: 'headphones' },
@@ -14,30 +13,41 @@ const activities: { path: string; title: string; description: string; icon: Icon
   { path: '/writing', title: 'Writing Workshop', description: 'Put an idea into words.', icon: 'pen' },
 ];
 
+const tools: typeof activities = [
+  { path: '/help', title: 'AI Tutor', description: 'Ask for an explanation when you need one.', icon: 'help' },
+  { path: '/materials', title: 'Material library', description: 'Explore a topic without changing your path.', icon: 'book' },
+  { path: '/scan', title: 'Scan my notes', description: 'Turn your own pages into practice.', icon: 'camera' },
+];
+
+function PracticeLinks({ items }: { items: typeof activities }) {
+  const { t } = useI18n();
+  return <div className="practice-hub-grid">
+    {items.map((activity) => (
+      <Link key={activity.path} className="practice-hub-card" href={activity.path}>
+        <span className="hub-icon"><Icon name={activity.icon} size={25} /></span>
+        <div><h3>{t(activity.title)}</h3><p>{t(activity.description)}</p></div>
+        <Icon name="arrow" size={19} />
+      </Link>
+    ))}
+  </div>;
+}
+
 export function PracticeHubPage() {
   const { t } = useI18n();
   return (
     <>
       <PageHeading
-        eyebrow="SKILLO"
-        title={t('Choose your practice.')}
-        description={t('One skill at a time, at your own pace.')}
+        title={t('Practice')}
+        description={t('Choose what helps you today.')}
       />
-      <LearningAreaTabs group="practice" active="practice" />
-      <div className="practice-hub-grid">
-        {activities.map((activity) => (
-          <Link key={activity.path} className="practice-hub-card" href={activity.path}>
-            <span className="hub-icon">
-              <Icon name={activity.icon} size={25} />
-            </span>
-            <div>
-              <h2>{t(activity.title)}</h2>
-              <p>{t(activity.description)}</p>
-            </div>
-            <Icon name="arrow" size={19} />
-          </Link>
-        ))}
-      </div>
+      <section className="practice-hub-section" aria-labelledby="practice-skills-title">
+        <h2 id="practice-skills-title">{t('Skills')}</h2>
+        <PracticeLinks items={activities} />
+      </section>
+      <section className="practice-hub-section" aria-labelledby="practice-tools-title">
+        <h2 id="practice-tools-title">{t('Study tools')}</h2>
+        <PracticeLinks items={tools} />
+      </section>
     </>
   );
 }

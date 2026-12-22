@@ -16,6 +16,8 @@ import { handwritingPhrases } from "../locales/handwriting";
 import { lessonPolishPhrases } from "../locales/lessonPolish";
 import { platformPhrases } from "../locales/platform";
 import { polishedPhrases } from "../locales/polish";
+import { practiceHubPhrases } from "../locales/practiceHub";
+import { studentExperiencePhrases } from "../locales/studentExperience";
 import { readingPhrases } from "../locales/reading";
 import { sparkCollectionPhrases } from "../locales/sparkCollections";
 import { summaryPhrases } from "../locales/summary";
@@ -41,6 +43,8 @@ export const translationCatalog: TranslationCatalog = {
   polished: Object.fromEntries(
     Object.entries({
       ...polishedPhrases,
+      ...practiceHubPhrases,
+      ...studentExperiencePhrases,
       ...coursePhrases,
       ...flowPhrases,
       ...platformPhrases,

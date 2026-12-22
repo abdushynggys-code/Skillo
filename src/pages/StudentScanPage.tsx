@@ -160,13 +160,13 @@ export function StudentScanPage() {
 
   return (
     <div className="student-scan-page">
-      <PageHeading eyebrow="STUDY FROM YOUR PHOTOS" title="Scan my work"
-        description="Take photos of your own homework or notes. Get a short explanation, practice questions, and useful words." />
+      <PageHeading eyebrow="STUDY FROM YOUR PHOTOS" title="Scan my notes"
+        description="Take photos of your own notes or study pages. Get a short explanation, practice questions, and useful words." />
 
       <div className="student-scan-layout">
         <Card title="Add study photos" className="student-scan-input">
           <p className="student-scan-intro">Photograph a page in good light with all the text visible. You can add up to six photos.</p>
-          {!canScan && <p className="student-scan-notice" role="status">Sign in with an approved student account to scan your work.</p>}
+          {!canScan && <p className="student-scan-notice" role="status">Sign in to scan your own pages.</p>}
           <div className="student-scan-actions">
             <button type="button" className="secondary" onClick={() => setCameraOpen(true)} disabled={!canScan || busy || cameraOpen || files.length >= MAX_PHOTOS}>
               Open camera
